@@ -962,101 +962,77 @@ export default function NewHomePageDynamic() {
                 </motion.div>
               </div>
 
-              {/* Cards Flotantes — patrón dado: logo al centro, 4 cards en esquinas */}
-              {/* self-stretch hace que esta columna tome la altura exacta de la columna izquierda */}
-              <div className="hidden lg:block self-stretch relative" style={{ minHeight: "400px" }}>
-              <div className="absolute inset-0">
+              {/* Cards Flotantes — flex 3 filas: [top row] [logo] [bottom row] */}
+              <div className="hidden lg:flex flex-col justify-between gap-4" style={{ height: "460px" }}>
 
-                {/* CENTRO: Logo OTEC — box recortado, logo mismo tamaño */}
-                <motion.div className="absolute rounded-2xl shadow-2xl overflow-hidden"
-                  style={{
-                    backgroundColor: "white",
-                    border: `2px solid ${CorporateColors.borderLight}`,
-                    width: "130px", height: "130px",
-                    top: "50%", left: "50%",
-                    transform: "translate(-50%, -50%)",
-                    zIndex: 10,
-                    padding: "6px",
-                  }}
-                  animate={{ scale: [1, 1.03, 1] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  <img src="/logo-otec.png" alt="El Poder de Crear - OTEC"
-                    style={{ width: "100%", height: "100%", objectFit: "contain" }} />
-                </motion.div>
+                {/* FILA 1: cards arriba */}
+                <div className="flex justify-between gap-4">
+                  <motion.div className="flex-1 p-4 rounded-2xl shadow-xl"
+                    style={{ background: "rgba(255, 107, 53, 0.15)", backdropFilter: "blur(10px)", border: "1px solid rgba(255, 107, 53, 0.3)" }}
+                    animate={{ y: [0, -6, 0] }}
+                    transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0 }}
+                  >
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-2 mx-auto" style={{ backgroundColor: "rgba(255, 107, 53, 0.3)" }}>
+                      <Star className="w-5 h-5" style={{ color: "#FF6B35" }} />
+                    </div>
+                    <div className="text-xl font-bold text-white text-center mb-0.5">95%</div>
+                    <div className="text-xs text-white/80 text-center leading-tight mb-1">Satisfacción</div>
+                    <div className="text-xs text-white/70 text-center leading-tight">Relatores especializados</div>
+                  </motion.div>
 
-                {/* ESQUINA arriba-izquierda — 95% Satisfacción (naranja) */}
-                <motion.div className="absolute p-4 rounded-2xl shadow-xl"
-                  style={{
-                    background: "rgba(255, 107, 53, 0.15)", backdropFilter: "blur(10px)",
-                    border: "1px solid rgba(255, 107, 53, 0.3)", width: "148px",
-                    top: "0", left: "0", zIndex: 5,
-                  }}
-                  animate={{ y: [0, -6, 0] }}
-                  transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0 }}
-                >
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-2 mx-auto" style={{ backgroundColor: "rgba(255, 107, 53, 0.3)" }}>
-                    <Star className="w-5 h-5" style={{ color: "#FF6B35" }} />
-                  </div>
-                  <div className="text-xl font-bold text-white text-center mb-0.5">95%</div>
-                  <div className="text-xs text-white/80 text-center leading-tight mb-1">Satisfacción</div>
-                  <div className="text-xs text-white/70 text-center leading-tight">Relatores especializados</div>
-                </motion.div>
+                  <motion.div className="flex-1 p-4 rounded-2xl shadow-xl"
+                    style={{ background: "rgba(107, 92, 231, 0.15)", backdropFilter: "blur(10px)", border: "1px solid rgba(107, 92, 231, 0.3)" }}
+                    animate={{ y: [0, -6, 0] }}
+                    transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
+                  >
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-2 mx-auto" style={{ backgroundColor: "rgba(107, 92, 231, 0.3)" }}>
+                      <Users className="w-5 h-5" style={{ color: "#6B5CE7" }} />
+                    </div>
+                    <div className="text-base font-bold text-white text-center mb-0.5 leading-tight">Soporte Continuo</div>
+                    <div className="text-xs text-white/80 text-center leading-tight">Acompañamiento permanente</div>
+                  </motion.div>
+                </div>
 
-                {/* ESQUINA arriba-derecha — Soporte Continuo (púrpura) */}
-                <motion.div className="absolute p-4 rounded-2xl shadow-xl"
-                  style={{
-                    background: "rgba(107, 92, 231, 0.15)", backdropFilter: "blur(10px)",
-                    border: "1px solid rgba(107, 92, 231, 0.3)", width: "148px",
-                    top: "0", right: "0", zIndex: 5,
-                  }}
-                  animate={{ y: [0, -6, 0] }}
-                  transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
-                >
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-2 mx-auto" style={{ backgroundColor: "rgba(107, 92, 231, 0.3)" }}>
-                    <Users className="w-5 h-5" style={{ color: "#6B5CE7" }} />
-                  </div>
-                  <div className="text-base font-bold text-white text-center mb-0.5 leading-tight">Soporte Continuo</div>
-                  <div className="text-xs text-white/80 text-center leading-tight">Acompañamiento permanente</div>
-                </motion.div>
+                {/* FILA 2: logo centrado */}
+                <div className="flex justify-center items-center">
+                  <motion.div className="rounded-2xl shadow-2xl overflow-hidden"
+                    style={{ backgroundColor: "white", border: `2px solid ${CorporateColors.borderLight}`, width: "130px", height: "130px", padding: "6px", flexShrink: 0 }}
+                    animate={{ scale: [1, 1.03, 1] }}
+                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  >
+                    <img src="/logo-otec.png" alt="El Poder de Crear - OTEC"
+                      style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+                  </motion.div>
+                </div>
 
-                {/* ESQUINA abajo-izquierda — Metodologías (cyan) */}
-                <motion.div className="absolute p-4 rounded-2xl shadow-xl"
-                  style={{
-                    background: "rgba(0, 217, 255, 0.15)", backdropFilter: "blur(10px)",
-                    border: "1px solid rgba(0, 217, 255, 0.3)", width: "148px",
-                    bottom: "0", left: "0", zIndex: 5,
-                  }}
-                  animate={{ y: [0, 6, 0] }}
-                  transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                >
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-2 mx-auto" style={{ backgroundColor: "rgba(0, 217, 255, 0.3)" }}>
-                    <Target className="w-5 h-5" style={{ color: "#00D9FF" }} />
-                  </div>
-                  <div className="text-base font-bold text-white text-center mb-0.5 leading-tight">Metodologías aplicadas</div>
-                  <div className="text-xs text-white/80 text-center leading-tight">Enfoque práctico</div>
-                </motion.div>
+                {/* FILA 3: cards abajo */}
+                <div className="flex justify-between gap-4">
+                  <motion.div className="flex-1 p-4 rounded-2xl shadow-xl"
+                    style={{ background: "rgba(0, 217, 255, 0.15)", backdropFilter: "blur(10px)", border: "1px solid rgba(0, 217, 255, 0.3)" }}
+                    animate={{ y: [0, 6, 0] }}
+                    transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                  >
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-2 mx-auto" style={{ backgroundColor: "rgba(0, 217, 255, 0.3)" }}>
+                      <Target className="w-5 h-5" style={{ color: "#00D9FF" }} />
+                    </div>
+                    <div className="text-base font-bold text-white text-center mb-0.5 leading-tight">Metodologías aplicadas</div>
+                    <div className="text-xs text-white/80 text-center leading-tight">Enfoque práctico</div>
+                  </motion.div>
 
-                {/* ESQUINA abajo-derecha — Experiencia multisectorial (rosa) */}
-                <motion.div className="absolute p-4 rounded-2xl shadow-xl"
-                  style={{
-                    background: "rgba(230, 62, 150, 0.15)", backdropFilter: "blur(10px)",
-                    border: "1px solid rgba(230, 62, 150, 0.3)", width: "148px",
-                    bottom: "0", right: "0", zIndex: 5,
-                  }}
-                  animate={{ y: [0, 6, 0] }}
-                  transition={{ duration: 3.3, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-                >
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-2 mx-auto" style={{ backgroundColor: "rgba(230, 62, 150, 0.3)" }}>
-                    <Building2 className="w-5 h-5" style={{ color: "#E63E96" }} />
-                  </div>
-                  <div className="text-base font-bold text-white text-center mb-0.5 leading-tight">Experiencia multisectorial</div>
-                  <div className="text-xs text-white/80 text-center leading-tight">
-                    Público y privado
-                  </div>
-                </motion.div>
-              </div>{/* cierre absolute inset-0 */}
-              </div>{/* cierre self-stretch wrapper */}
+                  <motion.div className="flex-1 p-4 rounded-2xl shadow-xl"
+                    style={{ background: "rgba(230, 62, 150, 0.15)", backdropFilter: "blur(10px)", border: "1px solid rgba(230, 62, 150, 0.3)" }}
+                    animate={{ y: [0, 6, 0] }}
+                    transition={{ duration: 3.3, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+                  >
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-2 mx-auto" style={{ backgroundColor: "rgba(230, 62, 150, 0.3)" }}>
+                      <Building2 className="w-5 h-5" style={{ color: "#E63E96" }} />
+                    </div>
+                    <div className="text-base font-bold text-white text-center mb-0.5 leading-tight">Experiencia multisectorial</div>
+                    <div className="text-xs text-white/80 text-center leading-tight">Público y privado</div>
+                  </motion.div>
+                </div>
+
+              </div>{/* cierre flex container */}
             </div>
           </div>
         </div>
