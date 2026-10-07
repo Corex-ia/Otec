@@ -120,7 +120,7 @@ export default function InstructorDashboard() {
       router.push('/auth/login?redirect=/dashboard/instructor');
       return;
     }
-    if (profile && !['admin', 'instructor'].includes(profile.role)) {
+    if (profile && !['superadmin', 'admin', 'instructor'].includes(profile.role)) {
       router.push('/');
       return;
     }

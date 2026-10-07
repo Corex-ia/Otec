@@ -143,7 +143,7 @@ export default function CRMDashboard() {
       router.push('/auth/login?redirect=/crm');
       return;
     }
-    if (profile && !['admin', 'ejecutivo', 'vendedor'].includes(profile.role)) {
+    if (profile && !['superadmin', 'admin', 'ejecutivo', 'vendedor'].includes(profile.role)) {
       router.push('/');
       return;
     }

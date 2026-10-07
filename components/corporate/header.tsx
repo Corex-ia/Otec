@@ -37,8 +37,8 @@ function AuthSection() {
   const loading = useAuthStore((state) => state.loading);
 
   const isInstructor = profile?.role === 'instructor';
-  const isAdmin = profile?.role && ['admin', 'ejecutivo', 'vendedor'].includes(profile.role);
-  const isAdminOrInstructor = profile?.role === 'admin' || isInstructor;
+  const isAdmin = profile?.role && ['superadmin', 'admin', 'ejecutivo', 'vendedor'].includes(profile.role);
+  const isAdminOrInstructor = ['superadmin', 'admin'].includes(profile?.role || '') || isInstructor;
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
@@ -192,8 +192,8 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
     href === '/' ? pathname === '/' : pathname.startsWith(href);
 
   const isInstructor = profile?.role === 'instructor';
-  const isAdmin = profile?.role && ['admin', 'ejecutivo', 'vendedor'].includes(profile.role);
-  const isAdminOrInstructor = profile?.role === 'admin' || isInstructor;
+  const isAdmin = profile?.role && ['superadmin', 'admin', 'ejecutivo', 'vendedor'].includes(profile.role);
+  const isAdminOrInstructor = ['superadmin', 'admin'].includes(profile?.role || '') || isInstructor;
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();

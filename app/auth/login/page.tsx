@@ -13,7 +13,7 @@ import { toast } from 'sonner';
 
 function getRoleRedirect(role: string | undefined): string {
   if (!role) return '/lumen';
-  if (['admin', 'ejecutivo', 'contable', 'ejecutor', 'vendedor'].includes(role)) return '/crm';
+  if (['superadmin', 'admin', 'ejecutivo', 'contable', 'ejecutor', 'vendedor'].includes(role)) return '/crm';
   if (role === 'instructor') return '/dashboard/instructor';
   return '/lumen';
 }

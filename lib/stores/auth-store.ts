@@ -33,6 +33,6 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
 
   isCRMUser: () => {
     const profile = get().profile;
-    return ['admin', 'ejecutivo', 'vendedor'].includes(profile?.role || '');
+    return ['superadmin', 'admin', 'ejecutivo', 'vendedor'].includes(profile?.role || '');
   },
 }));
