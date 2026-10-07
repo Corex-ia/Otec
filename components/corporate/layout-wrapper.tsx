@@ -1,13 +1,18 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { supabase } from '@/lib/supabase/client';
 import { getProfile } from '@/lib/supabase/data';
 import { useAuthStore } from '@/lib/stores/auth-store';
 import { CorporateHeader } from './header';
 import { CorporateFooter } from './footer';
 
+const INTERNAL_ROUTES = ['/crm', '/lumen', '/dashboard', '/auth'];
+
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const isInternal = INTERNAL_ROUTES.some((r) => pathname.startsWith(r));
   const setSession = useAuthStore((state) => state.setSession);
   const setProfile = useAuthStore((state) => state.setProfile);
   const setLoading = useAuthStore((state) => state.setLoading);
@@ -43,6 +48,10 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
 
     return () => listener.subscription.unsubscribe();
   }, [setSession, setProfile, setLoading]);
+
+  if (isInternal) {
+    return <>{children}</>;
+  }
 
   return (
     <>
