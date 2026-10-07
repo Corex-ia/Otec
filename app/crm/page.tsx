@@ -9,9 +9,9 @@ import {
   getCompanies,
   getPendingTasks,
   getClosedDealsRevenue,
-  DealDoc,
-  TaskDoc,
-} from '@/lib/firebase/firestore';
+  type Deal as DealDoc,
+  type Task as TaskDoc,
+} from '@/lib/supabase/crm';
 import { Button } from '@/components/ui/button';
 import { DollarSign, Building2, SquareCheck as CheckSquare, TrendingUp, Chrome as Home, ChevronRight, Search, Sun, LogOut, ChartBar as BarChart2, Settings } from 'lucide-react';
 import { ContentUploadForm } from '@/components/crm/content-upload-form';
