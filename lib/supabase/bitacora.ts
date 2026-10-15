@@ -1,0 +1,253 @@
+import { supabase } from './client';
+
+// ─── Types ───────────────────────────────────────────────────────────────────
+
+export interface ProcessTemplate {
+  id: string;
+  title: string;
+  description: string | null;
+  category: string;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+  steps?: ProcessStep[];
+}
+
+export interface ProcessStep {
+  id: string;
+  template_id: string;
+  title: string;
+  description: string | null;
+  order_index: number;
+  default_assignee_role: string | null;
+  estimated_days: number | null;
+  created_at: string;
+}
+
+export interface ProcessRun {
+  id: string;
+  template_id: string | null;
+  title: string;
+  deal_id: string | null;
+  status: 'active' | 'completed' | 'cancelled';
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+  template?: ProcessTemplate;
+  steps?: ProcessRunStep[];
+  entries?: BitacoraEntry[];
+}
+
+export interface ProcessRunStep {
+  id: string;
+  run_id: string;
+  step_id: string | null;
+  title: string;
+  description: string | null;
+  order_index: number;
+  assigned_to: string | null;
+  status: 'pending' | 'in_progress' | 'completed';
+  due_date: string | null;
+  completed_at: string | null;
+  completed_by: string | null;
+  created_at: string;
+  assignee?: { full_name: string | null; email: string } | null;
+}
+
+export interface BitacoraEntry {
+  id: string;
+  run_id: string;
+  user_id: string | null;
+  body: string;
+  category: 'general' | 'gestion' | 'incidencia' | 'comunicacion';
+  created_at: string;
+  author?: { full_name: string | null; email: string } | null;
+}
+
+// ─── Templates ───────────────────────────────────────────────────────────────
+
+export async function getTemplates(): Promise<ProcessTemplate[]> {
+  const { data, error } = await supabase
+    .from('process_templates')
+    .select('*, steps:process_steps(*)')
+    .order('created_at', { ascending: false });
+  if (error) throw error;
+  return data ?? [];
+}
+
+export async function createTemplate(
+  title: string,
+  description: string,
+  category: string
+): Promise<ProcessTemplate> {
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data, error } = await supabase
+    .from('process_templates')
+    .insert({ title, description, category, created_by: user?.id })
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function addStep(
+  templateId: string,
+  step: { title: string; description?: string; order_index: number; default_assignee_role?: string; estimated_days?: number }
+): Promise<ProcessStep> {
+  const { data, error } = await supabase
+    .from('process_steps')
+    .insert({ template_id: templateId, ...step })
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function deleteStep(stepId: string): Promise<void> {
+  const { error } = await supabase.from('process_steps').delete().eq('id', stepId);
+  if (error) throw error;
+}
+
+// ─── Runs ─────────────────────────────────────────────────────────────────────
+
+export async function getRuns(status?: string): Promise<ProcessRun[]> {
+  let q = supabase
+    .from('process_runs')
+    .select('*, template:process_templates(title, category)')
+    .order('created_at', { ascending: false });
+  if (status) q = q.eq('status', status);
+  const { data, error } = await q;
+  if (error) throw error;
+  return data ?? [];
+}
+
+export async function getRunDetail(runId: string): Promise<ProcessRun | null> {
+  const { data, error } = await supabase
+    .from('process_runs')
+    .select(`
+      *,
+      template:process_templates(title, category),
+      steps:process_run_steps(*, assignee:profiles(full_name, email)),
+      entries:bitacora_entries(*, author:profiles(full_name, email))
+    `)
+    .eq('id', runId)
+    .single();
+  if (error) return null;
+  if (data?.steps) data.steps.sort((a: ProcessRunStep, b: ProcessRunStep) => a.order_index - b.order_index);
+  if (data?.entries) data.entries.sort((a: BitacoraEntry, b: BitacoraEntry) => b.created_at.localeCompare(a.created_at));
+  return data;
+}
+
+export async function createRun(
+  title: string,
+  templateId: string | null,
+  dealId?: string | null
+): Promise<ProcessRun> {
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data, error } = await supabase
+    .from('process_runs')
+    .insert({ title, template_id: templateId, deal_id: dealId ?? null, created_by: user?.id, status: 'active' })
+    .select()
+    .single();
+  if (error) throw error;
+
+  // Copy steps from template
+  if (templateId) {
+    const { data: steps } = await supabase
+      .from('process_steps')
+      .select('*')
+      .eq('template_id', templateId)
+      .order('order_index');
+    if (steps?.length) {
+      await supabase.from('process_run_steps').insert(
+        steps.map((s: ProcessStep) => ({
+          run_id: data.id,
+          step_id: s.id,
+          title: s.title,
+          description: s.description,
+          order_index: s.order_index,
+        }))
+      );
+    }
+  }
+  return data;
+}
+
+export async function updateRunStatus(runId: string, status: 'active' | 'completed' | 'cancelled'): Promise<void> {
+  const { error } = await supabase.from('process_runs').update({ status, updated_at: new Date().toISOString() }).eq('id', runId);
+  if (error) throw error;
+}
+
+// ─── Run Steps ────────────────────────────────────────────────────────────────
+
+export async function updateRunStep(
+  stepId: string,
+  updates: { status?: 'pending' | 'in_progress' | 'completed'; assigned_to?: string | null; due_date?: string | null }
+): Promise<void> {
+  const payload: Record<string, unknown> = { ...updates };
+  if (updates.status === 'completed') {
+    const { data: { user } } = await supabase.auth.getUser();
+    payload.completed_at = new Date().toISOString();
+    payload.completed_by = user?.id;
+  }
+  const { error } = await supabase.from('process_run_steps').update(payload).eq('id', stepId);
+  if (error) throw error;
+}
+
+export async function addRunStep(
+  runId: string,
+  title: string,
+  orderIndex: number
+): Promise<ProcessRunStep> {
+  const { data, error } = await supabase
+    .from('process_run_steps')
+    .insert({ run_id: runId, title, order_index: orderIndex, status: 'pending' })
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+// ─── Bitácora Entries ─────────────────────────────────────────────────────────
+
+export async function getEntries(runId: string): Promise<BitacoraEntry[]> {
+  const { data, error } = await supabase
+    .from('bitacora_entries')
+    .select('*, author:profiles(full_name, email)')
+    .eq('run_id', runId)
+    .order('created_at', { ascending: false });
+  if (error) throw error;
+  return data ?? [];
+}
+
+export async function addEntry(
+  runId: string,
+  body: string,
+  category: BitacoraEntry['category']
+): Promise<BitacoraEntry> {
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data, error } = await supabase
+    .from('bitacora_entries')
+    .insert({ run_id: runId, user_id: user?.id, body, category })
+    .select('*, author:profiles(full_name, email)')
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function deleteEntry(entryId: string): Promise<void> {
+  const { error } = await supabase.from('bitacora_entries').delete().eq('id', entryId);
+  if (error) throw error;
+}
+
+// ─── Profiles for assignee picker ────────────────────────────────────────────
+
+export async function getCRMProfiles(): Promise<{ id: string; full_name: string | null; email: string; role: string }[]> {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('id, full_name, email, role')
+    .in('role', ['superadmin', 'admin', 'ejecutivo', 'vendedor'])
+    .order('full_name');
+  if (error) return [];
+  return data ?? [];
+}

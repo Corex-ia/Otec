@@ -13,7 +13,7 @@ import {
   type Task as TaskDoc,
 } from '@/lib/supabase/crm';
 import { Button } from '@/components/ui/button';
-import { DollarSign, Building2, SquareCheck as CheckSquare, TrendingUp, Chrome as Home, ChevronRight, Search, Sun, LogOut, ChartBar as BarChart2, Settings } from 'lucide-react';
+import { DollarSign, Building2, SquareCheck as CheckSquare, TrendingUp, Chrome as Home, ChevronRight, Search, Sun, LogOut, ChartBar as BarChart2, Settings, BookMarked } from 'lucide-react';
 import { ContentUploadForm } from '@/components/crm/content-upload-form';
 import { SeedPanel } from '@/components/crm/seed-panel';
 import { LessonMeetForm } from '@/components/crm/lesson-meet-form';
@@ -318,6 +318,25 @@ export default function CRMDashboard() {
                 </Link>
               ))}
             </div>
+
+            {/* Acceso rápido Bitácora */}
+            <Link href="/crm/bitacora">
+              <div
+                className="p-5 rounded-xl border cursor-pointer hover:shadow-md transition-all flex items-center justify-between"
+                style={{ background: '#fff', borderColor: '#C8D3EE' }}
+              >
+                <div className="flex items-center gap-4">
+                  <div className="h-11 w-11 rounded-xl flex items-center justify-center" style={{ background: '#EBF0FF' }}>
+                    <BookMarked className="h-5 w-5 text-[#1E2E8C]" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-[#0D1A4A]">Bitácora & Procesos</div>
+                    <div className="text-xs text-[#7A8AB0] mt-0.5">Plantillas de proceso, ejecuciones y registro de operaciones</div>
+                  </div>
+                </div>
+                <ChevronRight className="h-5 w-5 text-[#C8D3EE]" />
+              </div>
+            </Link>
 
             <div className="grid lg:grid-cols-2 gap-4">
               <div
