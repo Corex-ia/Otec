@@ -71,39 +71,34 @@ export default function NosotrosPage() {
 
   const milestones = [
     {
-      year: '2009',
-      title: 'Fundación',
-      description: 'Inicio de operaciones como OTEC certificada en Santiago'
+      year: 'Paso 01',
+      title: 'Acreditación SENCE',
+      description: 'Registro vigente como Organismo Técnico de Capacitación ante SENCE'
     },
     {
-      year: '2012',
-      title: 'Expansión Nacional',
-      description: 'Presencia en las principales regiones de Chile'
+      year: 'Paso 02',
+      title: 'Certificación NCh 2728:2015',
+      description: 'Sistema de Gestión de Calidad certificado bajo norma chilena vigente'
     },
     {
-      year: '2015',
-      title: 'Campus Virtual',
-      description: 'Lanzamiento de nuestra plataforma LMS propia'
+      year: 'Paso 03',
+      title: 'Plataforma E-Learning Propia',
+      description: 'Campus virtual integrado para formación online, blended y sincrónica'
     },
     {
-      year: '2018',
-      title: 'Expansión de Servicios',
-      description: 'Consolidación de programas presenciales y online'
+      year: 'Paso 04',
+      title: 'Cobertura Nacional',
+      description: 'Capacitaciones presenciales y online en todo Chile'
     },
     {
-      year: '2020',
-      title: 'Transformación Digital',
-      description: 'Adaptación completa a modalidades online y blended'
+      year: 'Paso 05',
+      title: 'Programas Sectoriales',
+      description: 'Oferta formativa especializada para sector público y privado'
     },
     {
-      year: '2023',
-      title: 'Certificación NCh 2728',
-      description: 'Obtención de certificación de calidad vigente'
-    },
-    {
-      year: '2026',
-      title: 'Líderes en Innovación',
-      description: 'Reconocidos como referentes en e-learning corporativo'
+      year: 'Paso 06',
+      title: 'Equipo Profesional',
+      description: 'Relatores con experiencia sectorial comprobable y formación pedagógica'
     }
   ];
 
