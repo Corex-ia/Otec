@@ -48,6 +48,7 @@ import { SenceSessionGuard } from '@/components/lms/sence-session-guard';
 import { SenceSurvey } from '@/components/lms/sence-survey';
 import { ExamPlayer } from '@/components/lms/exam-player';
 import { CertificateGenerator } from '@/components/lms/certificate-generator';
+import { LessonQA } from '@/components/lms/LessonQA';
 import { LessonNotes } from '@/components/lms/LessonNotes';
 import Link from 'next/link';
 import { toast } from 'sonner';
@@ -777,41 +778,43 @@ export default function CourseViewPage() {
                         }
 
                         return (
-                          <Link
-                            key={lesson.id}
-                            href={`/aula-virtual/cursos/${course.id}/lecciones/${lesson.id}`}
-                            onClick={() => setNotesLessonId(lesson.id)}
-                          >
-                            <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-muted transition-colors cursor-pointer">
-                              {isCompleted ? (
-                                <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0" />
-                              ) : (
-                                <Circle className="h-5 w-5 text-muted-foreground flex-shrink-0" />
-                              )}
-                              <div className="flex-1">
-                                <div className="flex items-center gap-2 flex-wrap">
-                                  <p className="font-medium">{lesson.title}</p>
-                                  {lesson.points != null && lesson.points > 0 && (
-                                    <span className="flex items-center gap-0.5 text-[10px] text-yellow-700 font-semibold">
-                                      <Zap className="h-3 w-3 fill-yellow-400 text-yellow-500" />
-                                      {lesson.points} pts
-                                    </span>
+                          <div key={lesson.id} className="rounded-lg border" style={{ borderColor: '#C8D3EE' }}>
+                            <Link href={`/aula-virtual/cursos/${course.id}/lecciones/${lesson.id}`}>
+                              <div className="flex items-center gap-3 p-3 hover:bg-muted transition-colors cursor-pointer rounded-t-lg">
+                                {isCompleted ? (
+                                  <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0" />
+                                ) : (
+                                  <Circle className="h-5 w-5 text-muted-foreground flex-shrink-0" />
+                                )}
+                                <div className="flex-1">
+                                  <div className="flex items-center gap-2 flex-wrap">
+                                    <p className="font-medium">{lesson.title}</p>
+                                    {lesson.points != null && lesson.points > 0 && (
+                                      <span className="flex items-center gap-0.5 text-[10px] text-yellow-700 font-semibold">
+                                        <Zap className="h-3 w-3 fill-yellow-400 text-yellow-500" />
+                                        {lesson.points} pts
+                                      </span>
+                                    )}
+                                  </div>
+                                  {lesson.description && (
+                                    <p className="text-sm text-muted-foreground line-clamp-1">
+                                      {lesson.description}
+                                    </p>
+                                  )}
+                                  {hasPdfs && (
+                                    <p className="text-xs text-muted-foreground mt-0.5">
+                                      Incluye recursos descargables
+                                    </p>
                                   )}
                                 </div>
-                                {lesson.description && (
-                                  <p className="text-sm text-muted-foreground line-clamp-1">
-                                    {lesson.description}
-                                  </p>
-                                )}
-                                {hasPdfs && (
-                                  <p className="text-xs text-muted-foreground mt-0.5">
-                                    Incluye recursos descargables
-                                  </p>
-                                )}
+                                <PlayCircle className="h-5 w-5 text-muted-foreground" />
                               </div>
-                              <PlayCircle className="h-5 w-5 text-muted-foreground" />
+                            </Link>
+                            <div className="px-3 pb-3 space-y-1">
+                              <LessonQA lessonId={lesson.id} />
+                              <LessonNotes lessonId={lesson.id} />
                             </div>
-                          </Link>
+                          </div>
                         );
                       })}
                     </div>
@@ -824,6 +827,10 @@ export default function CourseViewPage() {
           <div className="space-y-4">
             {notesLessonId && (
               <LessonNotes lessonId={notesLessonId} />
+            )}
+
+            {notesLessonId && (
+              <LessonQA lessonId={notesLessonId} />
             )}
 
             {(course.instructor_name || course.instructor_id) && (
