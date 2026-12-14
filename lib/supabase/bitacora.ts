@@ -54,14 +54,35 @@ export interface ProcessRunStep {
   assignee?: { full_name: string | null; email: string } | null;
 }
 
+export interface BitacoraBlock {
+  id: string;
+  type: 'paragraph' | 'checklist' | 'divider';
+  content?: string;
+  checked?: boolean;
+}
+
+export interface BitacoraComment {
+  id: string;
+  entry_id: string;
+  user_id: string | null;
+  body: string;
+  created_at: string;
+  author?: { full_name: string | null; email: string } | null;
+}
+
 export interface BitacoraEntry {
   id: string;
   run_id: string;
   user_id: string | null;
   body: string;
   category: 'general' | 'gestion' | 'incidencia' | 'comunicacion';
+  priority: 'alta' | 'media' | 'baja';
+  due_date: string | null;
+  linked_url: string | null;
+  blocks: BitacoraBlock[] | null;
   created_at: string;
   author?: { full_name: string | null; email: string } | null;
+  comments?: BitacoraComment[];
 }
 
 // ─── Templates ───────────────────────────────────────────────────────────────
@@ -231,20 +252,64 @@ export async function getEntries(runId: string): Promise<BitacoraEntry[]> {
 export async function addEntry(
   runId: string,
   body: string,
-  category: BitacoraEntry['category']
+  category: BitacoraEntry['category'],
+  options?: { priority?: BitacoraEntry['priority']; due_date?: string | null; linked_url?: string | null; blocks?: BitacoraBlock[] | null }
 ): Promise<BitacoraEntry> {
   const { data: { user } } = await supabase.auth.getUser();
   const { data, error } = await supabase
     .from('bitacora_entries')
-    .insert({ run_id: runId, user_id: user?.id, body, category })
+    .insert({
+      run_id: runId,
+      user_id: user?.id,
+      body,
+      category,
+      priority: options?.priority ?? 'media',
+      due_date: options?.due_date ?? null,
+      linked_url: options?.linked_url ?? null,
+      blocks: options?.blocks ?? null,
+    })
     .select('*, author:profiles(full_name, email)')
     .single();
   if (error) throw error;
   return data;
 }
 
+export async function updateEntry(
+  entryId: string,
+  updates: Partial<Pick<BitacoraEntry, 'body' | 'category' | 'priority' | 'due_date' | 'linked_url' | 'blocks'>>
+): Promise<void> {
+  const { error } = await supabase.from('bitacora_entries').update(updates).eq('id', entryId);
+  if (error) throw error;
+}
+
 export async function deleteEntry(entryId: string): Promise<void> {
   const { error } = await supabase.from('bitacora_entries').delete().eq('id', entryId);
+  if (error) throw error;
+}
+
+export async function getComments(entryId: string): Promise<BitacoraComment[]> {
+  const { data, error } = await supabase
+    .from('bitacora_comments')
+    .select('*, author:profiles(full_name, email)')
+    .eq('entry_id', entryId)
+    .order('created_at');
+  if (error) return [];
+  return data ?? [];
+}
+
+export async function addComment(entryId: string, body: string): Promise<BitacoraComment> {
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data, error } = await supabase
+    .from('bitacora_comments')
+    .insert({ entry_id: entryId, user_id: user?.id, body })
+    .select('*, author:profiles(full_name, email)')
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function deleteComment(commentId: string): Promise<void> {
+  const { error } = await supabase.from('bitacora_comments').delete().eq('id', commentId);
   if (error) throw error;
 }
 
