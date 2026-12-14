@@ -38,7 +38,7 @@ const nextConfig = {
               // 'unsafe-eval' requerido por el SDK de Jitsi (8x8.vc) que evalúa
               // código dinámicamente. Eliminar si se migra a una integración sin eval.
               // 'unsafe-inline' requerido por scripts de Jitsi y Firebase.
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://8x8.vc",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://8x8.vc https://www.googletagmanager.com https://www.google-analytics.com",
               "frame-src 'self' https://8x8.vc",
               "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firestore.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.supabase.co wss://*.supabase.co https://8x8.vc wss://8x8.vc",
               "media-src 'self' blob: https:",
