@@ -148,7 +148,6 @@ export default function CourseViewPage() {
   const [examResults, setExamResults] = useState<Record<string, ExamResultDoc | null>>({});
   const [courseCompleted, setCourseCompleted] = useState(false);
   const [examPassed, setExamPassed] = useState(false);
-  const [notesLessonId, setNotesLessonId] = useState<string | null>(null);
   const profile = useAuthStore((state) => state.profile);
   const user = useAuthStore((state) => state.user);
 
@@ -825,14 +824,6 @@ export default function CourseViewPage() {
           </div>
 
           <div className="space-y-4">
-            {notesLessonId && (
-              <LessonNotes lessonId={notesLessonId} />
-            )}
-
-            {notesLessonId && (
-              <LessonQA lessonId={notesLessonId} />
-            )}
-
             {(course.instructor_name || course.instructor_id) && (
               <Card>
                 <CardHeader className="pb-3">
