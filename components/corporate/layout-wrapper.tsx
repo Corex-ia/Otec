@@ -8,7 +8,7 @@ import { useAuthStore } from '@/lib/stores/auth-store';
 import { CorporateHeader } from './header';
 import { CorporateFooter } from './footer';
 
-const INTERNAL_ROUTES = ['/crm', '/lumen', '/dashboard', '/auth'];
+const INTERNAL_ROUTES = ['/crm', '/aula-virtual', '/dashboard', '/auth'];
 
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

@@ -7,7 +7,8 @@
 // El RetornoURL está configurado en SENCE por curso; no se pasa como parámetro.
 
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
+import { createServerClient } from '@supabase/ssr';
+import { cookies } from 'next/headers';
 import { buildIniciarForm, buildAutoSubmitHtml, isPending } from '@/lib/sence/client';
 
 export const dynamic = 'force-dynamic';
@@ -21,17 +22,19 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'courseId y lessonId son requeridos' }, { status: 400 });
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-  const supabase = createClient(supabaseUrl, supabaseKey);
+  // Use SSR client so auth.getUser() reads the session from cookies (works on GET redirects)
+  const cookieStore = cookies();
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        get(name: string) { return cookieStore.get(name)?.value },
+      },
+    }
+  );
 
-  // Autenticar al usuario desde la cookie de Supabase
-  const authHeader = request.headers.get('authorization') ?? '';
-  const accessToken = authHeader.replace('Bearer ', '').trim();
-
-  const { data: { user }, error: authError } = accessToken
-    ? await supabase.auth.getUser(accessToken)
-    : await supabase.auth.getUser();
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
 
   if (authError || !user) {
     const origin = request.nextUrl.origin;
@@ -58,6 +61,9 @@ export async function GET(request: NextRequest) {
 
   // Generar ID de sesión único (CodigoCurso) — min 7 chars, SENCE lo devolverá como IdSesionAlumno
   const idSesionAlumno = crypto.randomUUID();
+  // Token CSRF: evita que un tercero active la sesión SENCE de otro usuario
+  // enviando un IdSesionAlumno ajeno al endpoint /retorno.
+  const csrfToken = crypto.randomUUID();
 
   // Crear registro en sence_sessions
   const { error: insertError } = await supabase.from('sence_sessions').insert({
@@ -67,6 +73,7 @@ export async function GET(request: NextRequest) {
     lesson_id:        lessonId,
     cod_sence:        course.cod_sence,
     status:           'initiated',
+    csrf_token:       csrfToken,
   });
 
   if (insertError) {
@@ -74,17 +81,21 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Error interno al crear sesión' }, { status: 500 });
   }
 
+  const origin = request.nextUrl.origin;
+
   // Si las credenciales SENCE aún son placeholder, simular retorno directo (modo dev)
   if (isPending()) {
-    const origin = request.nextUrl.origin;
-    const devRetorno = `${origin}/api/sence/retorno?IdSesionAlumno=${idSesionAlumno}&IdSesionSence=DEV_SIMULADO&RunAlumno=00000000-0&FechaHora=${encodeURIComponent(new Date().toISOString())}&ZonaHoraria=America%2FSantiago&dev=1`;
+    const devRetorno = `${origin}/api/sence/retorno?IdSesionAlumno=${idSesionAlumno}&IdSesionSence=DEV_SIMULADO&RunAlumno=00000000-0&FechaHora=${encodeURIComponent(new Date().toISOString())}&ZonaHoraria=America%2FSantiago&csrf_token=${csrfToken}&dev=1`;
     return NextResponse.redirect(devRetorno);
   }
 
   // Construir formulario auto-submit hacia SENCE
+  // El csrf_token se incrusta en la UrlRetoma para que SENCE lo devuelva en el retorno.
   const { url, fields } = buildIniciarForm({
     codSence:    course.cod_sence,
     codigoCurso: idSesionAlumno,
+    csrfToken:   csrfToken,
+    returnUrl:   `${origin}/api/sence/retorno`,
   });
 
   const html = buildAutoSubmitHtml(url, fields);

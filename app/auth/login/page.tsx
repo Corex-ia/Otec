@@ -12,10 +12,10 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { toast } from 'sonner';
 
 function getRoleRedirect(role: string | undefined): string {
-  if (!role) return '/lumen';
+  if (!role) return '/aula-virtual';
   if (['superadmin', 'admin', 'ejecutivo', 'contable', 'ejecutor', 'vendedor'].includes(role)) return '/crm';
   if (role === 'instructor') return '/dashboard/instructor';
-  return '/lumen';
+  return '/aula-virtual';
 }
 
 export default function LoginPage() {
@@ -35,8 +35,7 @@ export default function LoginPage() {
       const destination = getRoleRedirect(profile?.role);
 
       toast.success('Sesión iniciada correctamente');
-      router.push(destination);
-      router.refresh();
+      window.location.href = destination;
     } catch (error: any) {
       toast.error(error.message || 'Error al iniciar sesión');
     } finally {
@@ -48,8 +47,8 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">Corex Academia</h1>
-          <p className="text-slate-500 mt-1">Plataforma de Capacitación Empresarial</p>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900">El Poder de Crear</h1>
+          <p className="text-slate-500 mt-1">Aula Virtual — Plataforma de Capacitación</p>
         </div>
 
         <Card className="shadow-lg">

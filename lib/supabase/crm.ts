@@ -57,6 +57,15 @@ export async function getDeals(limitCount = 5): Promise<Deal[]> {
   return data ?? [];
 }
 
+export async function getDealsCount(): Promise<number> {
+  const { count, error } = await supabase
+    .from('deals')
+    .select('*', { count: 'exact', head: true })
+    .neq('status', 'cerrado');
+  if (error) throw error;
+  return count ?? 0;
+}
+
 export async function getCompanies(limitCount = 5): Promise<Company[]> {
   const { data, error } = await supabase
     .from('companies')
@@ -145,4 +154,67 @@ export async function completeTask(id: string): Promise<void> {
     .update({ completed: true, completed_at: new Date().toISOString(), updated_at: new Date().toISOString() })
     .eq('id', id);
   if (error) throw error;
+}
+
+// ─── Enrollment helpers ───────────────────────────────────────────────────────
+
+export interface StudentProfile {
+  id: string;
+  full_name: string;
+  email: string;
+  role: string;
+}
+
+export interface CourseOption {
+  id: string;
+  title: string;
+  slug: string;
+}
+
+/** Returns students (profiles) belonging to a company */
+export async function getStudentsByCompany(companyId: string): Promise<StudentProfile[]> {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('id, full_name, email, role')
+    .eq('company_id', companyId)
+    .eq('role', 'student');
+  if (error) throw error;
+  return data ?? [];
+}
+
+/** Returns all published courses for the enrollment selector */
+export async function getPublishedCourses(): Promise<CourseOption[]> {
+  const { data, error } = await supabase
+    .from('courses')
+    .select('id, title, slug')
+    .eq('is_published', true)
+    .order('title');
+  if (error) throw error;
+  return data ?? [];
+}
+
+/** Returns user_ids already enrolled in a course */
+export async function getEnrolledUserIds(courseId: string): Promise<string[]> {
+  const { data, error } = await supabase
+    .from('enrollments')
+    .select('user_id')
+    .eq('course_id', courseId);
+  if (error) throw error;
+  return (data ?? []).map((r: { user_id: string }) => r.user_id);
+}
+
+/** Enrolls a list of user IDs in a course; skips already-enrolled ones. Returns count enrolled. */
+export async function enrollStudentsInCourse(
+  userIds: string[],
+  courseId: string,
+): Promise<number> {
+  if (userIds.length === 0) return 0;
+  const rows = userIds.map(uid => ({ user_id: uid, course_id: courseId }));
+  // onConflict ignore so duplicates don't cause errors
+  const { data, error } = await supabase
+    .from('enrollments')
+    .upsert(rows, { onConflict: 'user_id,course_id', ignoreDuplicates: true })
+    .select('user_id');
+  if (error) throw error;
+  return (data ?? []).length;
 }

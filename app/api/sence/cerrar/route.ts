@@ -23,6 +23,19 @@ export async function POST(request: NextRequest) {
     process.env.SUPABASE_SERVICE_ROLE_KEY!
   );
 
+  // Verificar que el usuario autenticado es dueño de la sesión.
+  // Evita que un usuario cierre la sesión SENCE de otra persona enviando
+  // un senceSessionId ajeno (escalación de privilegios).
+  const authHeader = request.headers.get('authorization') ?? '';
+  const accessToken = authHeader.replace('Bearer ', '').trim();
+  const { data: { user }, error: authError } = accessToken
+    ? await supabase.auth.getUser(accessToken)
+    : await supabase.auth.getUser();
+
+  if (authError || !user) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   const { data: session, error: fetchError } = await supabase
     .from('sence_sessions')
     .select('*')
@@ -31,6 +44,11 @@ export async function POST(request: NextRequest) {
 
   if (fetchError || !session) {
     return NextResponse.json({ error: 'Sesión SENCE no encontrada' }, { status: 404 });
+  }
+
+  // Verificar que la sesión pertenece al usuario autenticado
+  if (session.user_id !== user.id) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
   if (session.status === 'closed') {

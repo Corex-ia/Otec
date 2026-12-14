@@ -1,11 +1,10 @@
 // Route protection middleware.
-// /lumen/* and /admin/* require an authenticated Supabase session.
-// /checkout/* requires auth too (prevents anonymous order creation).
+// /crm/*, /aula-virtual/*, /dashboard/*, /admin/* and /checkout/* require an authenticated Supabase session.
 
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 
-const PROTECTED = ['/lumen', '/admin', '/checkout'];
+const PROTECTED = ['/crm', '/aula-virtual', '/dashboard', '/admin', '/checkout'];
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -49,7 +48,7 @@ export async function middleware(request: NextRequest) {
       .single();
 
     if (profile?.role !== 'admin') {
-      return NextResponse.redirect(new URL('/lumen', request.url));
+      return NextResponse.redirect(new URL('/aula-virtual', request.url));
     }
   }
 
@@ -57,5 +56,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/lumen/:path*', '/admin/:path*', '/checkout/:path*'],
+  matcher: ['/crm/:path*', '/aula-virtual/:path*', '/dashboard/:path*', '/admin/:path*', '/checkout/:path*'],
 };

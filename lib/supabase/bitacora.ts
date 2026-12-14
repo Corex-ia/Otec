@@ -124,17 +124,25 @@ export async function getRuns(status?: string): Promise<ProcessRun[]> {
 export async function getRunDetail(runId: string): Promise<ProcessRun | null> {
   const { data, error } = await supabase
     .from('process_runs')
-    .select(`
-      *,
-      template:process_templates(title, category),
-      steps:process_run_steps(*, assignee:profiles(full_name, email)),
-      entries:bitacora_entries(*, author:profiles(full_name, email))
-    `)
+    .select(`*, template:process_templates(title, category)`)
     .eq('id', runId)
     .single();
-  if (error) return null;
-  if (data?.steps) data.steps.sort((a: ProcessRunStep, b: ProcessRunStep) => a.order_index - b.order_index);
-  if (data?.entries) data.entries.sort((a: BitacoraEntry, b: BitacoraEntry) => b.created_at.localeCompare(a.created_at));
+  if (error || !data) return null;
+
+  const { data: steps } = await supabase
+    .from('process_run_steps')
+    .select('*')
+    .eq('run_id', runId)
+    .order('order_index');
+
+  const { data: entries } = await supabase
+    .from('bitacora_entries')
+    .select('*')
+    .eq('run_id', runId)
+    .order('created_at', { ascending: false });
+
+  data.steps = (steps ?? []) as ProcessRunStep[];
+  data.entries = (entries ?? []) as BitacoraEntry[];
   return data;
 }
 
@@ -238,6 +246,46 @@ export async function addEntry(
 export async function deleteEntry(entryId: string): Promise<void> {
   const { error } = await supabase.from('bitacora_entries').delete().eq('id', entryId);
   if (error) throw error;
+}
+
+export async function getRunsByDeal(dealId: string): Promise<ProcessRun[]> {
+  const { data, error } = await supabase
+    .from('process_runs')
+    .select('*, template:process_templates(title, category)')
+    .eq('deal_id', dealId)
+    .order('created_at', { ascending: false });
+  if (error) return [];
+  return data ?? [];
+}
+
+export async function getAllRunsWithSteps(): Promise<(ProcessRun & { steps_total: number; steps_done: number; last_entry: string | null })[]> {
+  const { data: runs } = await supabase
+    .from('process_runs')
+    .select('*, template:process_templates(title, category)')
+    .order('created_at', { ascending: false });
+  if (!runs?.length) return [];
+
+  const runIds = runs.map((r: ProcessRun) => r.id);
+  const { data: steps } = await supabase
+    .from('process_run_steps')
+    .select('run_id, status')
+    .in('run_id', runIds);
+  const { data: entries } = await supabase
+    .from('bitacora_entries')
+    .select('run_id, created_at')
+    .in('run_id', runIds)
+    .order('created_at', { ascending: false });
+
+  return runs.map((r: ProcessRun) => {
+    const runSteps = (steps ?? []).filter((s: { run_id: string; status: string }) => s.run_id === r.id);
+    const lastEntry = (entries ?? []).find((e: { run_id: string; created_at: string }) => e.run_id === r.id);
+    return {
+      ...r,
+      steps_total: runSteps.length,
+      steps_done: runSteps.filter((s: { run_id: string; status: string }) => s.status === 'completed').length,
+      last_entry: lastEntry?.created_at ?? null,
+    };
+  });
 }
 
 // ─── Profiles for assignee picker ────────────────────────────────────────────

@@ -1,6 +1,7 @@
 // @ts-nocheck
 'use client';
 
+import DOMPurify from 'isomorphic-dompurify';
 import { useEffect, useState } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import {
@@ -94,7 +95,10 @@ function InteractiveLessonBlock({
       <div className="relative w-full px-4 pb-4 pt-3" style={{ minHeight: '400px' }}>
         <div
           className="w-full [&_iframe]:w-full [&_iframe]:rounded-lg [&_iframe]:border-0 [&_iframe]:min-h-[400px]"
-          dangerouslySetInnerHTML={{ __html: lesson.embed_code }}
+          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(lesson.embed_code, {
+            ADD_TAGS: ['iframe'],
+            ADD_ATTR: ['allow', 'allowfullscreen', 'frameborder', 'scrolling', 'src', 'width', 'height'],
+          }) }}
         />
       </div>
 
@@ -155,7 +159,7 @@ export default function CourseViewPage() {
       const enrollmentData = await getEnrollment(user.id, params.courseId as string);
 
       if (!enrollmentData) {
-        router.push('/lumen');
+        router.push('/aula-virtual');
         return;
       }
 
@@ -773,7 +777,7 @@ export default function CourseViewPage() {
                         return (
                           <Link
                             key={lesson.id}
-                            href={`/lumen/cursos/${course.id}/lecciones/${lesson.id}`}
+                            href={`/aula-virtual/cursos/${course.id}/lecciones/${lesson.id}`}
                           >
                             <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-muted transition-colors cursor-pointer">
                               {isCompleted ? (

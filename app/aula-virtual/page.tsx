@@ -39,7 +39,7 @@ export default function LumenDashboard() {
     if (loading) return;
 
     if (!user) {
-      router.push('/auth/login?redirect=/lumen');
+      router.push('/auth/login?redirect=/aula-virtual');
       return;
     }
 
@@ -142,7 +142,7 @@ export default function LumenDashboard() {
                   </CardContent>
                   <CardFooter>
                     <Button asChild className="w-full">
-                      <Link href={`/lumen/cursos/${enrollment.course_id}`}>
+                      <Link href={`/aula-virtual/cursos/${enrollment.course_id}`}>
                         {enrollment.progress === 0 ? 'Comenzar' : 'Continuar'}
                       </Link>
                     </Button>
@@ -160,47 +160,25 @@ export default function LumenDashboard() {
                 style={{ background: 'linear-gradient(135deg, #F8F7FF 0%, #EBF0FF 100%)' }}
               >
                 <div
-                  className="h-20 w-20 rounded-2xl flex items-center justify-center mb-6"
-                  style={{ background: 'linear-gradient(135deg, #1E2E8C, #2A3FA8)', boxShadow: '0 8px 24px rgba(93,63,211,0.25)' }}
+                  className="h-20 w-20 rounded-full flex items-center justify-center mb-6"
+                  style={{ background: '#EBF0FF' }}
                 >
-                  <BookOpen className="h-10 w-10 text-white" />
+                  <BookOpen className="h-10 w-10" style={{ color: '#1E2E8C' }} />
                 </div>
-                <h3 className="text-xl font-bold mb-2" style={{ color: '#0D1A4A' }}>
-                  Comienza tu capacitación
+                <h3 className="text-xl font-semibold mb-2" style={{ color: '#0D1A4A' }}>
+                  Aún no tienes cursos asignados
                 </h3>
-                <p className="text-sm leading-relaxed max-w-sm mb-6" style={{ color: '#3A4A7A' }}>
-                  Aún no estás inscrito en ningún curso. Explora nuestro catálogo con más de 70 cursos
-                  certificados SENCE y comienza hoy.
+                <p className="text-sm leading-relaxed max-w-md mb-6" style={{ color: '#7A8AB0' }}>
+                  Tu matrícula está siendo procesada. En breve tendrás acceso a tus cursos.
+                  Si crees que esto es un error, contacta a tu coordinador.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <Button
-                    asChild
-                    className="font-semibold text-white px-6"
-                    style={{ background: '#1E2E8C', boxShadow: '0 4px 12px rgba(93,63,211,0.3)' }}
-                  >
-                    <Link href="/cursos">Ver catálogo de cursos</Link>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="font-semibold px-6"
-                    style={{ borderColor: '#C8D3EE', color: '#1E2E8C' }}
-                  >
-                    <Link href="/contacto">Hablar con un asesor</Link>
-                  </Button>
-                </div>
-                <div className="mt-8 flex items-center gap-6">
-                  {[
-                    { label: '+70 cursos', sub: 'certificados SENCE' },
-                    { label: '3 modalidades', sub: 'Online · Presencial · Híbrido' },
-                    { label: 'Certificado', sub: 'al completar el curso' },
-                  ].map((item) => (
-                    <div key={item.label} className="text-center">
-                      <p className="text-sm font-bold" style={{ color: '#0D1A4A' }}>{item.label}</p>
-                      <p className="text-xs" style={{ color: '#7A8AB0' }}>{item.sub}</p>
-                    </div>
-                  ))}
-                </div>
+                <Link
+                  href="/contacto"
+                  className="px-6 py-3 rounded-lg font-semibold text-white transition-colors hover:opacity-90"
+                  style={{ background: '#1E2E8C' }}
+                >
+                  Contactar coordinador
+                </Link>
               </div>
             </div>
           )}

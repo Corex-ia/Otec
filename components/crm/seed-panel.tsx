@@ -45,7 +45,7 @@ const TEST_USERS = [
     full_name: 'Alumno de Prueba',
     role: 'student' as const,
     label: 'Alumno',
-    redirect: '/lumen',
+    redirect: '/aula-virtual',
   },
 ];
 
@@ -97,6 +97,8 @@ interface StepState {
 }
 
 export function SeedPanel() {
+  if (process.env.NODE_ENV === 'production') return null;
+
   const currentUser = useAuthStore((state) => state.user);
   const [seedStatus, setSeedStatus] = useState<SeedStatus>('idle');
   const [steps, setSteps] = useState<StepState[]>([]);

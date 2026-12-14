@@ -24,9 +24,13 @@ export async function GET(request: NextRequest) {
   const fechaHora      = searchParams.get('FechaHora');
   const zonaHoraria    = searchParams.get('ZonaHoraria');
   const errorCode      = searchParams.get('CodError') ?? searchParams.get('Codigo');
+  // Token CSRF generado en /api/sence/iniciar e incrustado en la UrlRetoma.
+  // Previene que un tercero active la sesión SENCE de otro usuario enviando
+  // un IdSesionAlumno ajeno (fraude normativo / suplantación de asistencia).
+  const csrfToken      = searchParams.get('csrf_token');
 
   if (!idSesionAlumno) {
-    return NextResponse.redirect(`${origin}/lumen?sence_error=missing_session`);
+    return NextResponse.redirect(`${origin}/aula-virtual?sence_error=missing_session`);
   }
 
   const supabase = createClient(
@@ -43,7 +47,15 @@ export async function GET(request: NextRequest) {
 
   if (fetchError || !session) {
     console.error('[sence/retorno] Sesión no encontrada:', idSesionAlumno);
-    return NextResponse.redirect(`${origin}/lumen?sence_error=session_not_found`);
+    return NextResponse.redirect(`${origin}/aula-virtual?sence_error=session_not_found`);
+  }
+
+  // Validación CSRF: el token recibido debe coincidir con el guardado al iniciar.
+  // Si la sesión tiene csrf_token registrado y el recibido no coincide → 403.
+  // (Sesiones legacy sin csrf_token en DB se permiten para retrocompatibilidad.)
+  if (session.csrf_token && session.csrf_token !== csrfToken) {
+    console.error('[sence/retorno] CSRF token inválido para sesión:', idSesionAlumno);
+    return new NextResponse('Forbidden: invalid CSRF token', { status: 403 });
   }
 
   // Si SENCE devolvió error
@@ -54,7 +66,7 @@ export async function GET(request: NextRequest) {
       .eq('id_sesion_alumno', idSesionAlumno);
 
     return NextResponse.redirect(
-      `${origin}/lumen/cursos/${session.course_id}?sence_error=${errorCode}`
+      `${origin}/aula-virtual/cursos/${session.course_id}?sence_error=${errorCode}`
     );
   }
 
@@ -71,7 +83,7 @@ export async function GET(request: NextRequest) {
     .eq('id_sesion_alumno', idSesionAlumno);
 
   // Redirigir al curso con la sesión activa para que auto-ingrese a la clase
-  const retornoUrl = new URL(`${origin}/lumen/cursos/${session.course_id}`);
+  const retornoUrl = new URL(`${origin}/aula-virtual/cursos/${session.course_id}`);
   retornoUrl.searchParams.set('sence_session', session.id);
   retornoUrl.searchParams.set('lesson_id', session.lesson_id);
 

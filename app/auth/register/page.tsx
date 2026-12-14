@@ -38,7 +38,7 @@ export default function RegisterPage() {
       });
 
       toast.success('Cuenta creada correctamente');
-      router.push('/lumen');
+      router.push('/aula-virtual');
       router.refresh();
     } catch (error: any) {
       toast.error(error.message || 'Error al crear la cuenta');

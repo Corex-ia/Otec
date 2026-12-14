@@ -25,8 +25,10 @@ const NAV_LINKS = [
   { name: 'Empresas', href: '/empresas' },
   { name: 'ATE', href: '/sence' },
   { name: 'Educación Continua', href: '/educacion-continua' },
+  { name: 'Modalidades', href: '/modalidades' },
   { name: 'Cursos', href: '/cursos' },
   { name: 'Eventos', href: '/eventos' },
+  { name: 'Agendar', href: '/agendar' },
 ];
 
 function AuthSection() {
@@ -96,7 +98,7 @@ function AuthSection() {
         </Link>
       )}
 
-      <Link href="/checkout">
+      <Link href="/checkout" aria-label="Ver carrito de compras">
         <Button variant="ghost" size="icon" className="relative hover:bg-[#EBF0FF]">
           <ShoppingCart className="h-5 w-5 text-[#3A4A7A]" />
           {itemCount > 0 && (
@@ -149,7 +151,7 @@ function AuthSection() {
             Como Alumno
           </DropdownMenuLabel>
           <DropdownMenuItem asChild>
-            <Link href="/lumen" className="cursor-pointer gap-2 text-[#0D1A4A]">
+            <Link href="/aula-virtual" className="cursor-pointer gap-2 text-[#0D1A4A]">
               <BookOpen className="h-4 w-4 text-[#1E2E8C]" />
               Mis Cursos
             </Link>
@@ -313,7 +315,7 @@ export function CorporateHeader() {
               </a>
             </div>
             <div className="hidden md:flex items-center gap-5">
-              <Link href="/lumen" className="flex items-center gap-1.5 font-medium hover:text-white transition-colors">
+              <Link href="/aula-virtual" className="flex items-center gap-1.5 font-medium hover:text-white transition-colors">
                 <GraduationCap className="h-3.5 w-3.5" />
                 Acceso Aula Virtual
               </Link>
@@ -385,7 +387,8 @@ export function CorporateHeader() {
             <button
               className="md:hidden p-2 rounded-lg text-[#3A4A7A] hover:text-[#1E2E8C] hover:bg-[#EBF0FF] transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Menú"
+              aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

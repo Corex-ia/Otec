@@ -33,16 +33,28 @@ export function isPending() {
 export function buildIniciarForm(params: {
   codSence: string;    // Código SENCE del curso (asignado por SENCE al aprobar)
   codigoCurso: string; // ID único de esta sesión (≥7 chars, lo generamos nosotros)
+  csrfToken?: string;  // Token CSRF para validar la autenticidad del retorno
+  returnUrl?: string;  // URL de retorno base (si SENCE permite sobrescribir la configurada)
 }): { url: string; fields: Record<string, string> } {
+  const fields: Record<string, string> = {
+    RutOtec:           SENCE_CONFIG.rutOtec,
+    Token:             SENCE_CONFIG.token,
+    CodSence:          params.codSence,
+    CodigoCurso:       params.codigoCurso,
+    LineaCapacitacion: String(SENCE_CONFIG.lineaCapacitacion),
+  };
+
+  // Si SENCE acepta UrlRetoma dinámica, la incluimos con el csrf_token embebido.
+  // Esto permite validar la autenticidad del retorno en /api/sence/retorno.
+  if (params.returnUrl && params.csrfToken) {
+    const retornoUrl = new URL(params.returnUrl);
+    retornoUrl.searchParams.set('csrf_token', params.csrfToken);
+    fields['UrlRetoma'] = retornoUrl.toString();
+  }
+
   return {
     url: `${senceBaseUrl()}/Registro/IniciarSesion`,
-    fields: {
-      RutOtec:           SENCE_CONFIG.rutOtec,
-      Token:             SENCE_CONFIG.token,
-      CodSence:          params.codSence,
-      CodigoCurso:       params.codigoCurso,
-      LineaCapacitacion: String(SENCE_CONFIG.lineaCapacitacion),
-    },
+    fields,
   };
 }
 

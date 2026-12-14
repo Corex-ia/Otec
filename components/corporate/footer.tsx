@@ -13,9 +13,9 @@ const QUICK_LINKS = [
 const SERVICES = [
   { name: 'Capacitación Empresarial', href: '/empresas' },
   { name: 'Educación Continua', href: '/educacion-continua' },
-  { name: 'Modalidades', href: '/cursos' },
-  { name: 'Campus Virtual Aula Virtual', href: '/lumen' },
-  { name: 'Agendar Reunión', href: '/contacto' },
+  { name: 'Modalidades', href: '/modalidades' },
+  { name: 'Aula Virtual', href: '/aula-virtual' },
+  { name: 'Agendar Reunión', href: '/agendar' },
 ];
 
 export function CorporateFooter() {

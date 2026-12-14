@@ -65,6 +65,7 @@ Deno.serve(async (req: Request) => {
       'https://campus.elpoderdecrear.cl',
       'http://localhost:3000',
       'http://localhost:3001',
+      'http://localhost:3005',
     ];
     const parsedReturn = (() => { try { return new URL(returnUrl); } catch { return null; } })();
     if (!parsedReturn || !ALLOWED_ORIGINS.some((o) => returnUrl.startsWith(o))) {

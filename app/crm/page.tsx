@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useAuthStore } from '@/lib/stores/auth-store';
 import {
   getDeals,
+  getDealsCount,
   getCompanies,
   getPendingTasks,
   getClosedDealsRevenue,
@@ -13,7 +14,7 @@ import {
   type Task as TaskDoc,
 } from '@/lib/supabase/crm';
 import { Button } from '@/components/ui/button';
-import { DollarSign, Building2, SquareCheck as CheckSquare, TrendingUp, Chrome as Home, ChevronRight, Search, Sun, LogOut, ChartBar as BarChart2, Settings, BookMarked } from 'lucide-react';
+import { DollarSign, Building2, SquareCheck as CheckSquare, TrendingUp, Chrome as Home, ChevronRight, Search, Sun, LogOut, ChartBar as BarChart2, Settings, BookMarked, BarChart3 } from 'lucide-react';
 import { ContentUploadForm } from '@/components/crm/content-upload-form';
 import { SeedPanel } from '@/components/crm/seed-panel';
 import { LessonMeetForm } from '@/components/crm/lesson-meet-form';
@@ -149,15 +150,16 @@ export default function CRMDashboard() {
     }
 
     const loadData = async () => {
-      const [dealsData, companiesData, tasksData, revenue] = await Promise.all([
+      const [dealsData, companiesData, tasksData, revenue, totalDeals] = await Promise.all([
         getDeals(5),
         getCompanies(5),
         getPendingTasks(5),
         getClosedDealsRevenue(),
+        getDealsCount(),
       ]);
       setDeals(dealsData);
       setTasks(tasksData);
-      setDealsCount(dealsData.length);
+      setDealsCount(totalDeals);
       setCompaniesCount(companiesData.length);
       setTasksCount(tasksData.length);
       setTotalRevenue(revenue);
@@ -319,24 +321,45 @@ export default function CRMDashboard() {
               ))}
             </div>
 
-            {/* Acceso rápido Bitácora */}
-            <Link href="/crm/bitacora">
-              <div
-                className="p-5 rounded-xl border cursor-pointer hover:shadow-md transition-all flex items-center justify-between"
-                style={{ background: '#fff', borderColor: '#C8D3EE' }}
-              >
-                <div className="flex items-center gap-4">
-                  <div className="h-11 w-11 rounded-xl flex items-center justify-center" style={{ background: '#EBF0FF' }}>
+            {/* Accesos rápidos: Bitácora + Reportería + Deals */}
+            <div className="grid gap-3 sm:grid-cols-3">
+              <Link href="/crm/bitacora">
+                <div className="p-4 rounded-xl border cursor-pointer hover:shadow-md transition-all flex items-center gap-3 bg-white" style={{ borderColor: '#C8D3EE' }}>
+                  <div className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#EBF0FF' }}>
                     <BookMarked className="h-5 w-5 text-[#1E2E8C]" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-sm font-bold text-[#0D1A4A]">Bitácora & Procesos</div>
-                    <div className="text-xs text-[#7A8AB0] mt-0.5">Plantillas de proceso, ejecuciones y registro de operaciones</div>
+                    <div className="text-xs text-[#7A8AB0] mt-0.5">Plantillas, ejecuciones y notas</div>
                   </div>
+                  <ChevronRight className="h-4 w-4 text-[#C8D3EE] ml-auto shrink-0" />
                 </div>
-                <ChevronRight className="h-5 w-5 text-[#C8D3EE]" />
-              </div>
-            </Link>
+              </Link>
+              <Link href="/crm/reporteria">
+                <div className="p-4 rounded-xl border cursor-pointer hover:shadow-md transition-all flex items-center gap-3 bg-white" style={{ borderColor: '#C8D3EE' }}>
+                  <div className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#FFF7ED' }}>
+                    <BarChart3 className="h-5 w-5 text-[#FF8C42]" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-bold text-[#0D1A4A]">Reportería</div>
+                    <div className="text-xs text-[#7A8AB0] mt-0.5">Estado en tiempo real</div>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-[#C8D3EE] ml-auto shrink-0" />
+                </div>
+              </Link>
+              <Link href="/crm/deals">
+                <div className="p-4 rounded-xl border cursor-pointer hover:shadow-md transition-all flex items-center gap-3 bg-white" style={{ borderColor: '#C8D3EE' }}>
+                  <div className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#ECFDF5' }}>
+                    <Building2 className="h-5 w-5 text-[#059669]" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-bold text-[#0D1A4A]">Oportunidades</div>
+                    <div className="text-xs text-[#7A8AB0] mt-0.5">Deals y cursos contratados</div>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-[#C8D3EE] ml-auto shrink-0" />
+                </div>
+              </Link>
+            </div>
 
             <div className="grid lg:grid-cols-2 gap-4">
               <div
