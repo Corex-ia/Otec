@@ -14,7 +14,7 @@ import {
   type Task as TaskDoc,
 } from '@/lib/supabase/crm';
 import { Button } from '@/components/ui/button';
-import { DollarSign, Building2, SquareCheck as CheckSquare, TrendingUp, Chrome as Home, ChevronRight, Search, Sun, LogOut, ChartBar as BarChart2, Settings, BookMarked, BarChart3 } from 'lucide-react';
+import { DollarSign, Building2, SquareCheck as CheckSquare, TrendingUp, Chrome as Home, ChevronRight, Search, Sun, LogOut, ChartBar as BarChart2, Settings, BookMarked, BarChart3, Users } from 'lucide-react';
 import { ContentUploadForm } from '@/components/crm/content-upload-form';
 import { SeedPanel } from '@/components/crm/seed-panel';
 import { LessonMeetForm } from '@/components/crm/lesson-meet-form';
@@ -321,8 +321,8 @@ export default function CRMDashboard() {
               ))}
             </div>
 
-            {/* Accesos rápidos: Bitácora + Reportería + Deals */}
-            <div className="grid gap-3 sm:grid-cols-3">
+            {/* Accesos rápidos: Bitácora + Reportería + Deals + Leads */}
+            <div className="grid gap-3 sm:grid-cols-4">
               <Link href="/crm/bitacora">
                 <div className="p-4 rounded-xl border cursor-pointer hover:shadow-md transition-all flex items-center gap-3 bg-white" style={{ borderColor: '#C8D3EE' }}>
                   <div className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#EBF0FF' }}>
@@ -355,6 +355,18 @@ export default function CRMDashboard() {
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-[#0D1A4A]">Oportunidades</div>
                     <div className="text-xs text-[#7A8AB0] mt-0.5">Deals y cursos contratados</div>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-[#C8D3EE] ml-auto shrink-0" />
+                </div>
+              </Link>
+              <Link href="/crm/leads">
+                <div className="p-4 rounded-xl border cursor-pointer hover:shadow-md transition-all flex items-center gap-3 bg-white" style={{ borderColor: '#C8D3EE' }}>
+                  <div className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#EEF2FF' }}>
+                    <Users className="h-5 w-5 text-[#4F46E5]" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-bold text-[#0D1A4A]">Leads</div>
+                    <div className="text-xs text-[#7A8AB0] mt-0.5">Solicitudes de contacto</div>
                   </div>
                   <ChevronRight className="h-4 w-4 text-[#C8D3EE] ml-auto shrink-0" />
                 </div>
