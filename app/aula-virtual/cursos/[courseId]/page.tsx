@@ -48,6 +48,7 @@ import { SenceSessionGuard } from '@/components/lms/sence-session-guard';
 import { SenceSurvey } from '@/components/lms/sence-survey';
 import { ExamPlayer } from '@/components/lms/exam-player';
 import { CertificateGenerator } from '@/components/lms/certificate-generator';
+import { LessonNotes } from '@/components/lms/LessonNotes';
 import Link from 'next/link';
 import { toast } from 'sonner';
 
@@ -146,6 +147,7 @@ export default function CourseViewPage() {
   const [examResults, setExamResults] = useState<Record<string, ExamResultDoc | null>>({});
   const [courseCompleted, setCourseCompleted] = useState(false);
   const [examPassed, setExamPassed] = useState(false);
+  const [notesLessonId, setNotesLessonId] = useState<string | null>(null);
   const profile = useAuthStore((state) => state.profile);
   const user = useAuthStore((state) => state.user);
 
@@ -778,6 +780,7 @@ export default function CourseViewPage() {
                           <Link
                             key={lesson.id}
                             href={`/aula-virtual/cursos/${course.id}/lecciones/${lesson.id}`}
+                            onClick={() => setNotesLessonId(lesson.id)}
                           >
                             <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-muted transition-colors cursor-pointer">
                               {isCompleted ? (
@@ -819,6 +822,10 @@ export default function CourseViewPage() {
           </div>
 
           <div className="space-y-4">
+            {notesLessonId && (
+              <LessonNotes lessonId={notesLessonId} />
+            )}
+
             {(course.instructor_name || course.instructor_id) && (
               <Card>
                 <CardHeader className="pb-3">
