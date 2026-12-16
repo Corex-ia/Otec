@@ -456,7 +456,7 @@ export default function EmpresasPage() {
           </motion.div>
 
           <motion.div
-            className="grid md:grid-cols-4 gap-8 max-w-6xl mx-auto"
+            className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 max-w-6xl mx-auto"
             variants={staggerChildren}
             initial="hidden"
             whileInView="visible"

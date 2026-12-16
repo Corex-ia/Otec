@@ -133,7 +133,7 @@ export default function ContactoPage() {
               Contacto
             </Badge>
 
-            <h1 className="text-5xl lg:text-6xl font-bold mb-6" style={{ color: 'white' }}>
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6" style={{ color: 'white' }}>
               Hablemos sobre tu proyecto
             </h1>
 
@@ -147,7 +147,7 @@ export default function ContactoPage() {
       {/* Métodos de contacto */}
       <section className="py-20" style={{ backgroundColor: CorporateColors.bgLight }}>
         <div className="container mx-auto px-4 lg:px-8">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {contactMethods.map((method, index) => (
               <Card
                 key={index}
@@ -206,7 +206,7 @@ export default function ContactoPage() {
                     </label>
                     <input
                       type="text"
-                      className="w-full px-4 py-3 rounded-lg"
+                      className="w-full px-4 py-3 md:py-3 rounded-lg min-h-[48px] text-base"
                       style={{
                         border: `2px solid ${CorporateColors.border}`,
                         backgroundColor: CorporateColors.bgLight
@@ -224,7 +224,7 @@ export default function ContactoPage() {
                     </label>
                     <input
                       type="text"
-                      className="w-full px-4 py-3 rounded-lg"
+                      className="w-full px-4 py-3 md:py-3 rounded-lg min-h-[48px] text-base"
                       style={{
                         border: `2px solid ${CorporateColors.border}`,
                         backgroundColor: CorporateColors.bgLight
@@ -243,7 +243,7 @@ export default function ContactoPage() {
                     </label>
                     <input
                       type="email"
-                      className="w-full px-4 py-3 rounded-lg"
+                      className="w-full px-4 py-3 md:py-3 rounded-lg min-h-[48px] text-base"
                       style={{
                         border: `2px solid ${CorporateColors.border}`,
                         backgroundColor: CorporateColors.bgLight
@@ -261,7 +261,7 @@ export default function ContactoPage() {
                     </label>
                     <input
                       type="tel"
-                      className="w-full px-4 py-3 rounded-lg"
+                      className="w-full px-4 py-3 md:py-3 rounded-lg min-h-[48px] text-base"
                       style={{
                         border: `2px solid ${CorporateColors.border}`,
                         backgroundColor: CorporateColors.bgLight
@@ -283,7 +283,7 @@ export default function ContactoPage() {
                     </label>
                     <input
                       type="text"
-                      className="w-full px-4 py-3 rounded-lg"
+                      className="w-full px-4 py-3 md:py-3 rounded-lg min-h-[48px] text-base"
                       style={{
                         border: `2px solid ${CorporateColors.border}`,
                         backgroundColor: CorporateColors.bgLight
@@ -301,7 +301,7 @@ export default function ContactoPage() {
                     </label>
                     <input
                       type="text"
-                      className="w-full px-4 py-3 rounded-lg"
+                      className="w-full px-4 py-3 md:py-3 rounded-lg min-h-[48px] text-base"
                       style={{
                         border: `2px solid ${CorporateColors.border}`,
                         backgroundColor: CorporateColors.bgLight
@@ -317,7 +317,7 @@ export default function ContactoPage() {
                     ¿Qué te interesa? *
                   </label>
                   <select
-                    className="w-full px-4 py-3 rounded-lg"
+                    className="w-full px-4 py-3 md:py-3 rounded-lg min-h-[48px] text-base"
                     style={{
                       border: `2px solid ${CorporateColors.border}`,
                       backgroundColor: CorporateColors.bgLight
@@ -339,7 +339,7 @@ export default function ContactoPage() {
                     Número de colaboradores a capacitar
                   </label>
                   <select
-                    className="w-full px-4 py-3 rounded-lg"
+                    className="w-full px-4 py-3 md:py-3 rounded-lg min-h-[48px] text-base"
                     style={{
                       border: `2px solid ${CorporateColors.border}`,
                       backgroundColor: CorporateColors.bgLight
@@ -360,7 +360,7 @@ export default function ContactoPage() {
                     Mensaje *
                   </label>
                   <textarea
-                    className="w-full px-4 py-3 rounded-lg h-32 resize-none"
+                    className="w-full px-4 py-3 rounded-lg h-32 resize-none text-base"
                     style={{
                       border: `2px solid ${CorporateColors.border}`,
                       backgroundColor: CorporateColors.bgLight

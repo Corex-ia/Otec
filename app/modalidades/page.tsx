@@ -135,7 +135,7 @@ export default function ModalidadesPage() {
               <Button
                 asChild
                 size="lg"
-                className="font-semibold bg-[#FE6E02] hover:bg-[#E5722A] text-white border-0 px-8 py-6 text-base"
+                className="font-semibold bg-[#FE6E02] hover:bg-[#E5722A] text-white border-0 px-5 py-3 md:px-8 md:py-5 text-sm md:text-base"
               >
                 <Link href="/contacto">Solicitar Información <ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
@@ -143,7 +143,7 @@ export default function ModalidadesPage() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="font-semibold bg-transparent border-white/40 text-white hover:bg-white/10 px-8 py-6 text-base"
+                className="font-semibold bg-transparent border-white/40 text-white hover:bg-white/10 px-5 py-3 md:px-8 md:py-5 text-sm md:text-base"
               >
                 <Link href="/cursos">Ver Cursos</Link>
               </Button>
@@ -370,7 +370,7 @@ export default function ModalidadesPage() {
               <Button
                 asChild
                 size="lg"
-                className="font-bold bg-white hover:bg-white/90 text-[#1E2E8C] border-0 px-10 py-6 text-base"
+                className="font-bold bg-white hover:bg-white/90 text-[#1E2E8C] border-0 px-6 py-3 md:px-10 md:py-5 text-sm md:text-base"
               >
                 <Link href="/contacto">Agendar reunión</Link>
               </Button>
@@ -378,7 +378,7 @@ export default function ModalidadesPage() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="font-semibold bg-transparent border-white/40 text-white hover:bg-white/10 px-10 py-6 text-base"
+                className="font-semibold bg-transparent border-white/40 text-white hover:bg-white/10 px-6 py-3 md:px-10 md:py-5 text-sm md:text-base"
               >
                 <Link href="/cursos">Ver catálogo de cursos</Link>
               </Button>

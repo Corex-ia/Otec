@@ -319,7 +319,7 @@ function GalleryCarousel() {
             ))}
           </div>
 
-          <div className="grid grid-cols-3 md:grid-cols-6 gap-4 mt-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 mt-8">
             {galleryItems.map((item, index) => (
               <button
                 key={index}
@@ -790,7 +790,7 @@ export default function NewHomePageDynamic() {
     >
       {/* HERO SECTION - ESTILO DINÁMICO */}
       <motion.section
-        className="relative pt-32 pb-24 overflow-hidden"
+        className="relative pt-20 pb-14 md:pt-32 md:pb-24 overflow-hidden"
         style={{
           backgroundColor: CorporateColors.primary,
         }}
@@ -860,7 +860,7 @@ export default function NewHomePageDynamic() {
                   transition={{ delay: 0.2, duration: 0.6 }}
                 >
                   <h1
-                    className="text-5xl md:text-6xl lg:text-7xl font-bold mb-4 leading-tight"
+                    className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 leading-tight"
                     style={{ color: "white" }}
                   >
                     El Poder de
@@ -889,7 +889,7 @@ export default function NewHomePageDynamic() {
 
                 {/* Slogan */}
                 <motion.p
-                  className="text-2xl mb-8 italic"
+                  className="text-lg md:text-2xl mb-6 md:mb-8 italic"
                   style={{ color: "rgba(255, 255, 255, 0.9)" }}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -900,7 +900,7 @@ export default function NewHomePageDynamic() {
 
                 {/* Descripción */}
                 <motion.p
-                  className="text-lg mb-10 max-w-xl"
+                  className="text-base md:text-lg mb-6 md:mb-10 max-w-xl"
                   style={{ color: "rgba(255, 255, 255, 0.85)" }}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
