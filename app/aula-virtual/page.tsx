@@ -24,7 +24,7 @@ import Image from 'next/image';
 
 const C = {
   primary: '#1E2E8C',
-  accent: '#FF8C42',
+  accent: '#FE6E02',
   bg: '#F8F7FF',
   border: '#C8D3EE',
   text: '#0D1A4A',
@@ -156,7 +156,7 @@ export default function LumenDashboard() {
           { icon: <CheckCircle2 className="h-5 w-5 text-emerald-600" />, value: stats.completedLessons, label: 'Lecciones completadas', bg: '#ECFDF5' },
           { icon: <TrendingUp className="h-5 w-5" style={{ color: C.accent }} />, value: `${stats.avgProgress}%`, label: 'Progreso promedio', bg: '#FFF7ED' },
           {
-            icon: <Calendar className="h-5 w-5 text-violet-600" />,
+            icon: <Calendar className="h-5 w-5 text-[#111298]" />,
             value: stats.nextEvent
               ? new Date(stats.nextEvent.start_date).toLocaleDateString('es-CL', { day: '2-digit', month: 'short' })
               : '—',
@@ -268,7 +268,7 @@ export default function LumenDashboard() {
               .filter(t => t.status !== 'finalizada' && t.status !== 'cancelada')
               .map((task) => {
                 const isOverdue = task.due_date && new Date(task.due_date) < new Date();
-                const statusColor = task.status === 'en_proceso' ? '#1E2E8C' : '#FF8C42';
+                const statusColor = task.status === 'en_proceso' ? '#1E2E8C' : '#FE6E02';
                 const statusLabel = task.status === 'en_proceso' ? 'En Proceso' : 'Pendiente';
                 return (
                   <div

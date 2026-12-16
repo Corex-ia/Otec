@@ -51,7 +51,7 @@ function AuthSection() {
     return (
       <div className="flex items-center gap-3">
         <div className="h-9 w-20 rounded-lg bg-[#EBF0FF] animate-pulse" />
-        <div className="h-9 w-24 rounded-lg bg-[#FF8C42]/20 animate-pulse" />
+        <div className="h-9 w-24 rounded-lg bg-[#FE6E02]/20 animate-pulse" />
       </div>
     );
   }
@@ -62,13 +62,13 @@ function AuthSection() {
         <Button
           variant="outline"
           asChild
-          className="text-sm font-medium text-[#5D3FD3] border-[#5D3FD3] hover:bg-[#F0ECFF] hover:text-[#4A2FB8]"
+          className="text-sm font-medium text-[#111298] border-[#111298] hover:bg-[#F0ECFF] hover:text-[#4A2FB8]"
         >
           <Link href="/contacto">Cotizar</Link>
         </Button>
         <Button
           asChild
-          className="text-sm font-semibold bg-[#FF8C42] hover:bg-[#E5722A] text-white border-0 px-6"
+          className="text-sm font-semibold bg-[#FE6E02] hover:bg-[#E5722A] text-white border-0 px-6"
           style={{ boxShadow: '0 4px 12px rgba(255, 140, 66, 0.35)' }}
         >
           <Link href="/contacto">Contactar</Link>
@@ -102,7 +102,7 @@ function AuthSection() {
         <Button variant="ghost" size="icon" className="relative hover:bg-[#EBF0FF]">
           <ShoppingCart className="h-5 w-5 text-[#3A4A7A]" />
           {itemCount > 0 && (
-            <span className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center rounded-full bg-[#FF8C42] text-white text-[10px] font-bold">
+            <span className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center rounded-full bg-[#FE6E02] text-white text-[10px] font-bold">
               {itemCount}
             </span>
           )}
@@ -271,7 +271,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             </Button>
             <Button
               asChild
-              className="bg-[#FF8C42] hover:bg-[#E5722A] text-white border-0"
+              className="bg-[#FE6E02] hover:bg-[#E5722A] text-white border-0"
             >
               <Link href="/contacto" onClick={onClose}>Contactar</Link>
             </Button>
@@ -301,7 +301,7 @@ export function CorporateHeader() {
   return (
     <header className="sticky top-0 z-50 w-full transition-all duration-300">
       {/* Barra superior */}
-      <div style={{ background: '#5D3FD3' }}>
+      <div style={{ background: '#111298' }}>
         <div className="container mx-auto px-4 lg:px-8">
           <div className="flex items-center justify-between h-9 text-xs text-white/90">
             <div className="flex items-center gap-5">
@@ -380,7 +380,7 @@ export function CorporateHeader() {
             {!mounted && (
               <div className="hidden md:flex items-center gap-3">
                 <div className="h-9 w-20 rounded-lg bg-[#EBF0FF] animate-pulse" />
-                <div className="h-9 w-24 rounded-lg bg-[#FF8C42]/20 animate-pulse" />
+                <div className="h-9 w-24 rounded-lg bg-[#FE6E02]/20 animate-pulse" />
               </div>
             )}
 

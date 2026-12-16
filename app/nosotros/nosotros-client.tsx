@@ -12,10 +12,10 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 
 const CorporateColors = {
-  primary: '#5D3FD3',
+  primary: '#111298',
   primaryLight: '#E8EAFF',
-  secondary: '#6B5CE7',
-  accent: '#FF8C42',
+  secondary: '#111298',
+  accent: '#FE6E02',
   accentLight: '#FFF0E6',
   textPrimary: '#1F2937',
   textSecondary: '#6B7280',
@@ -161,7 +161,7 @@ export default function NosotrosPage() {
       <section
         className="pt-32 pb-20 relative overflow-hidden"
         style={{
-          background: '#6B5CE7',
+          background: '#111298',
           minHeight: '600px'
         }}
       >
@@ -183,12 +183,12 @@ export default function NosotrosPage() {
             className="absolute inset-0"
             style={{
               background: `linear-gradient(to right,
-                #6B5CE7 0%,
-                #6B5CE7F8 15%,
-                #6B5CE7E8 25%,
-                #6B5CE7B8 35%,
-                #6B5CE780 45%,
-                #6B5CE740 55%,
+                #111298 0%,
+                #111298F8 15%,
+                #111298E8 25%,
+                #111298B8 35%,
+                #11129880 45%,
+                #11129840 55%,
                 transparent 70%)`
             }}
           />

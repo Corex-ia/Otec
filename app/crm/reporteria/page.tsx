@@ -12,7 +12,7 @@ import {
 import type { ProcessRun, ProcessTemplate } from '@/lib/supabase/bitacora';
 
 const C = {
-  primary: '#1E2E8C', accent: '#FF8C42', bg: '#F8F7FF',
+  primary: '#1E2E8C', accent: '#FE6E02', bg: '#F8F7FF',
   white: '#fff', border: '#C8D3EE', text: '#0D1A4A',
   muted: '#7A8AB0', lightBg: '#EBF0FF',
 };

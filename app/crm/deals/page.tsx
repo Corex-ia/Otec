@@ -20,7 +20,7 @@ import { toast } from 'sonner';
 import { supabase } from '@/lib/supabase/client';
 
 const C = {
-  primary: '#1E2E8C', accent: '#FF8C42', bg: '#F8F7FF',
+  primary: '#1E2E8C', accent: '#FE6E02', bg: '#F8F7FF',
   white: '#fff', border: '#C8D3EE', text: '#0D1A4A',
   muted: '#7A8AB0', lightBg: '#EBF0FF',
 };
@@ -37,7 +37,7 @@ const STATUS_COLORS: Record<string, { bg: string; color: string }> = {
   negociacion: { bg: '#FEF3C7', color: '#D97706' },
   contrato:    { bg: '#EBF0FF', color: '#1E2E8C' },
   ejecucion:   { bg: '#F0FDF4', color: '#16A34A' },
-  facturado:   { bg: '#E8E8FF', color: '#101198' },
+  facturado:   { bg: '#E8E8FF', color: '#111298' },
   cerrado:     { bg: '#ECFDF5', color: '#059669' },
 };
 

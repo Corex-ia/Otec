@@ -8,10 +8,10 @@ import { Badge } from '@/components/ui/badge';
 import { createClient } from '@/lib/supabase/client';
 
 const CorporateColors = {
-  primary: '#5D3FD3',
+  primary: '#111298',
   primaryLight: '#E8EAFF',
-  secondary: '#6B5CE7',
-  accent: '#FF8C42',
+  secondary: '#111298',
+  accent: '#FE6E02',
   accentLight: '#FFF0E6',
   textPrimary: '#1F2937',
   textSecondary: '#6B7280',
@@ -117,7 +117,7 @@ export default function ContactoPage() {
       <section
         className="pt-32 pb-20"
         style={{
-          background: 'linear-gradient(135deg, #FF8C42 0%, #6B5CE7 100%)'
+          background: 'linear-gradient(135deg, #FE6E02 0%, #111298 100%)'
         }}
       >
         <div className="container mx-auto px-4 lg:px-8">

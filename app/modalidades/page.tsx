@@ -11,7 +11,7 @@ import { Badge } from '@/components/ui/badge';
 
 const colors = {
   primary: '#1E2E8C',
-  accent: '#FF8C42',
+  accent: '#FE6E02',
   bg: '#F8F7FF',
   border: '#C8D3EE',
   text: '#0D1A4A',
@@ -55,8 +55,8 @@ const modalidades = [
     icon: Monitor,
     title: 'Online — Aula Virtual',
     badge: 'Flexible',
-    badgeColor: '#FF8C42',
-    gradient: 'linear-gradient(135deg, #FF8C42 0%, #E5722A 100%)',
+    badgeColor: '#FE6E02',
+    gradient: 'linear-gradient(135deg, #FE6E02 0%, #E5722A 100%)',
     description:
       'Nuestra plataforma de Aula Virtual permite a los participantes aprender a su propio ritmo desde cualquier lugar. Contenidos multimedia de alta calidad, evaluaciones interactivas y seguimiento de progreso en tiempo real.',
     ventajas: [
@@ -76,7 +76,7 @@ const modalidades = [
     title: 'Híbrido',
     badge: 'Recomendado',
     badgeColor: '#10B981',
-    gradient: 'linear-gradient(135deg, #1E2E8C 0%, #FF8C42 100%)',
+    gradient: 'linear-gradient(135deg, #1E2E8C 0%, #FE6E02 100%)',
     description:
       'La modalidad híbrida combina lo mejor de ambos mundos: sesiones presenciales para los contenidos más prácticos y críticos, complementadas con módulos online que permiten flexibilidad total al participante.',
     ventajas: [
@@ -99,14 +99,14 @@ export default function ModalidadesPage() {
       {/* Hero */}
       <motion.section
         className="relative overflow-hidden py-20 lg:py-28"
-        style={{ background: 'linear-gradient(135deg, #1E2E8C 0%, #2A3FA8 60%, #FF8C42 100%)' }}
+        style={{ background: 'linear-gradient(135deg, #1E2E8C 0%, #2A3FA8 60%, #FE6E02 100%)' }}
         initial="hidden"
         animate="visible"
       >
         <div className="absolute inset-0 opacity-10">
           <motion.div
             className="absolute top-10 right-10 w-96 h-96 rounded-full blur-3xl"
-            style={{ backgroundColor: '#FF8C42' }}
+            style={{ backgroundColor: '#FE6E02' }}
             animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.6, 0.3] }}
             transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
           />
@@ -126,7 +126,7 @@ export default function ModalidadesPage() {
             </Badge>
             <h1 className="text-4xl lg:text-6xl font-extrabold text-white mb-6 leading-tight">
               Aprende como<br />
-              <span style={{ color: '#FF8C42' }}>tú lo necesitas</span>
+              <span style={{ color: '#FE6E02' }}>tú lo necesitas</span>
             </h1>
             <p className="text-xl text-white/85 max-w-2xl mx-auto leading-relaxed mb-10">
               Ofrecemos tres modalidades de capacitación para adaptarnos a las necesidades de cada empresa y equipo. Presencial, Online y Híbrido — tú eliges.
@@ -135,7 +135,7 @@ export default function ModalidadesPage() {
               <Button
                 asChild
                 size="lg"
-                className="font-semibold bg-[#FF8C42] hover:bg-[#E5722A] text-white border-0 px-8 py-6 text-base"
+                className="font-semibold bg-[#FE6E02] hover:bg-[#E5722A] text-white border-0 px-8 py-6 text-base"
               >
                 <Link href="/contacto">Solicitar Información <ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
@@ -323,7 +323,7 @@ export default function ModalidadesPage() {
                 <tr style={{ background: colors.lightBg }}>
                   <th className="text-left p-4 font-bold" style={{ color: colors.text }}>Característica</th>
                   <th className="text-center p-4 font-bold" style={{ color: '#1E2E8C' }}>Presencial</th>
-                  <th className="text-center p-4 font-bold" style={{ color: '#FF8C42' }}>Online</th>
+                  <th className="text-center p-4 font-bold" style={{ color: '#FE6E02' }}>Online</th>
                   <th className="text-center p-4 font-bold" style={{ color: '#10B981' }}>Híbrido</th>
                 </tr>
               </thead>
@@ -339,7 +339,7 @@ export default function ModalidadesPage() {
                   <tr key={feat} style={{ background: i % 2 === 0 ? '#fff' : colors.bg }}>
                     <td className="p-4 font-medium" style={{ color: colors.text }}>{feat}</td>
                     <td className="p-4 text-center" style={{ color: '#1E2E8C' }}>{pres}</td>
-                    <td className="p-4 text-center" style={{ color: '#FF8C42' }}>{online}</td>
+                    <td className="p-4 text-center" style={{ color: '#FE6E02' }}>{online}</td>
                     <td className="p-4 text-center" style={{ color: '#10B981' }}>{hibrido}</td>
                   </tr>
                 ))}
@@ -352,7 +352,7 @@ export default function ModalidadesPage() {
       {/* CTA Final */}
       <motion.section
         className="py-20"
-        style={{ background: 'linear-gradient(135deg, #1E2E8C 0%, #FF8C42 100%)' }}
+        style={{ background: 'linear-gradient(135deg, #1E2E8C 0%, #FE6E02 100%)' }}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}

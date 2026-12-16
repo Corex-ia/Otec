@@ -15,7 +15,7 @@ import { CheckSquare, Plus, X, ChevronRight, Calendar, User, ArrowRight, Search 
 
 const C = {
   primary: '#1E2E8C',
-  accent: '#FF8C42',
+  accent: '#FE6E02',
   bg: '#F8F7FF',
   border: '#C8D3EE',
   text: '#0D1A4A',
@@ -37,7 +37,7 @@ const NEXT_STATUS: Record<string, Task['status']> = {
 
 const PRIORITY_CONFIG = {
   alta: { label: 'Alta', color: '#DC2626', bg: '#FEF2F2' },
-  media: { label: 'Media', color: '#FF8C42', bg: '#FFF7ED' },
+  media: { label: 'Media', color: '#FE6E02', bg: '#FFF7ED' },
   baja: { label: 'Baja', color: '#16A34A', bg: '#F0FDF4' },
 };
 

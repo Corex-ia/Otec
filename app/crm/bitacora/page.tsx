@@ -23,7 +23,7 @@ import { toast } from 'sonner';
 // ─── Colores del CRM ──────────────────────────────────────────────────────────
 const C = {
   primary: '#1E2E8C',
-  accent: '#FF8C42',
+  accent: '#FE6E02',
   bg: '#F8F7FF',
   white: '#fff',
   border: '#C8D3EE',
@@ -738,7 +738,7 @@ function KanbanView({ runs, onOpen, onStatusChange }: {
                           <span>{prog}%</span>
                         </div>
                         <div className="h-1 rounded-full bg-[#EBF0FF] overflow-hidden">
-                          <div className="h-full rounded-full" style={{ width: `${prog}%`, background: 'linear-gradient(90deg, #1E2E8C, #FF8C42)' }} />
+                          <div className="h-full rounded-full" style={{ width: `${prog}%`, background: 'linear-gradient(90deg, #1E2E8C, #FE6E02)' }} />
                         </div>
                       </div>
                     )}
@@ -863,7 +863,7 @@ function RunDetail({ runId, onBack }: { runId: string; onBack: () => void }) {
             <span className="text-sm font-bold text-[#0D1A4A]">{completed}/{steps.length} pasos</span>
           </div>
           <div className="h-2 rounded-full bg-[#EBF0FF] overflow-hidden">
-            <div className="h-full rounded-full transition-all duration-500" style={{ width: `${progress}%`, background: 'linear-gradient(90deg, #1E2E8C, #FF8C42)' }} />
+            <div className="h-full rounded-full transition-all duration-500" style={{ width: `${progress}%`, background: 'linear-gradient(90deg, #1E2E8C, #FE6E02)' }} />
           </div>
           <div className="text-right text-xs text-[#7A8AB0] mt-1">{progress}%</div>
         </div>
@@ -1115,7 +1115,7 @@ function RunsTab() {
                         <span>{progress}%</span>
                       </div>
                       <div className="h-1.5 rounded-full bg-[#EBF0FF] overflow-hidden">
-                        <div className="h-full rounded-full" style={{ width: `${progress}%`, background: 'linear-gradient(90deg, #1E2E8C, #FF8C42)' }} />
+                        <div className="h-full rounded-full" style={{ width: `${progress}%`, background: 'linear-gradient(90deg, #1E2E8C, #FE6E02)' }} />
                       </div>
                     </div>
                   )}
@@ -1285,7 +1285,7 @@ export default function BitacoraPage() {
           </div>
           <div className="leading-none">
             <div className="text-sm font-bold text-[#0D1A4A]">BITÁCORA & PROCESOS</div>
-            <div className="text-[11px] text-[#FF8C42] font-medium">El Poder de Crear</div>
+            <div className="text-[11px] text-[#FE6E02] font-medium">El Poder de Crear</div>
           </div>
         </div>
         <button onClick={() => router.push('/crm')} className="flex items-center gap-1.5 text-xs font-medium text-[#7A8AB0] hover:text-[#1E2E8C] transition-colors px-3 py-1.5 rounded-lg hover:bg-[#EBF0FF]">

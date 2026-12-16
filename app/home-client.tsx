@@ -33,19 +33,19 @@ import {
 } from "lucide-react";
 
 const CorporateColors = {
-  primary: '#5D3FD3',
+  primary: '#111298',
   primaryLight: '#E8EAFF',
-  secondary: '#6B5CE7',
-  accent: '#FF8C42',
+  secondary: '#111298',
+  accent: '#FE6E02',
   accentLight: '#FFF0E6',
   textPrimary: '#1F2937',
   textSecondary: '#6B7280',
   bgLight: '#F9FAFB',
-  bgGradient: 'linear-gradient(135deg, #E8EAFF 0%, #FFF0E6 100%)',
+  bgGradient: 'linear-gradient(135deg, #E8EAFF 0%, #FFF3E6 100%)',
   border: '#E5E7EB',
   borderLight: 'rgba(229, 231, 235, 0.5)',
   white: '#FFFFFF',
-  purple: '#101198',
+  purple: '#111298',
   blue: '#4A90E2',
   pink: '#E63E96',
 };
@@ -986,7 +986,7 @@ export default function NewHomePageDynamic() {
                     transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
                   >
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-2 mx-auto" style={{ backgroundColor: "rgba(107, 92, 231, 0.3)" }}>
-                      <Users className="w-5 h-5" style={{ color: "#6B5CE7" }} />
+                      <Users className="w-5 h-5" style={{ color: "#111298" }} />
                     </div>
                     <div className="text-base font-bold text-white text-center mb-0.5 leading-tight">Soporte Continuo</div>
                     <div className="text-xs text-white/80 text-center leading-tight">Acompañamiento permanente</div>

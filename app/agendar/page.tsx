@@ -14,7 +14,7 @@ import { createClient } from '@/lib/supabase/client';
 
 const colors = {
   primary: '#1E2E8C',
-  accent: '#FF8C42',
+  accent: '#FE6E02',
   bg: '#F8F7FF',
   border: '#C8D3EE',
   text: '#0D1A4A',
@@ -102,14 +102,14 @@ export default function AgendarPage() {
       {/* Hero */}
       <motion.section
         className="relative overflow-hidden py-20 lg:py-28"
-        style={{ background: 'linear-gradient(135deg, #FF8C42 0%, #1E2E8C 100%)' }}
+        style={{ background: 'linear-gradient(135deg, #FE6E02 0%, #1E2E8C 100%)' }}
         initial="hidden"
         animate="visible"
       >
         <div className="absolute inset-0 opacity-10">
           <motion.div
             className="absolute top-10 left-10 w-80 h-80 rounded-full blur-3xl"
-            style={{ backgroundColor: '#FF8C42' }}
+            style={{ backgroundColor: '#FE6E02' }}
             animate={{ scale: [1, 1.4, 1], opacity: [0.3, 0.6, 0.3] }}
             transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
           />
@@ -294,7 +294,7 @@ export default function AgendarPage() {
                         type="submit"
                         disabled={loading}
                         size="lg"
-                        className="w-full font-bold bg-[#FF8C42] hover:bg-[#E5722A] text-white border-0 py-6 text-base"
+                        className="w-full font-bold bg-[#FE6E02] hover:bg-[#E5722A] text-white border-0 py-6 text-base"
                         style={{ boxShadow: '0 4px 16px rgba(255,140,66,0.35)' }}
                       >
                         {loading ? (
@@ -394,11 +394,11 @@ export default function AgendarPage() {
               <motion.div variants={fadeInUp}>
                 <Card
                   className="p-5 rounded-2xl border"
-                  style={{ borderColor: '#FF8C42', backgroundColor: '#FFF7F0' }}
+                  style={{ borderColor: '#FE6E02', backgroundColor: '#FFF7F0' }}
                 >
                   <div className="flex items-center gap-3 mb-2">
-                    <MessageSquare className="h-5 w-5" style={{ color: '#FF8C42' }} />
-                    <p className="text-sm font-bold" style={{ color: '#FF8C42' }}>Respuesta garantizada</p>
+                    <MessageSquare className="h-5 w-5" style={{ color: '#FE6E02' }} />
+                    <p className="text-sm font-bold" style={{ color: '#FE6E02' }}>Respuesta garantizada</p>
                   </div>
                   <p className="text-sm" style={{ color: colors.text }}>
                     Respondemos todas las consultas en un máximo de <strong>24 horas hábiles</strong>. Si es urgente, llámanos directamente.

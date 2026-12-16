@@ -22,7 +22,7 @@ export function CorporateFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer style={{ background: '#1a1040', color: '#fff' }}>
+    <footer style={{ background: '#090B6E', color: '#fff' }}>
       <div className="container mx-auto px-4 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
 
@@ -44,7 +44,7 @@ export function CorporateFooter() {
               <span className="text-[10px] font-semibold px-2 py-1 rounded-full" style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.8)' }}>
                 NCh 2728:2015
               </span>
-              <span className="text-[10px] font-semibold px-2 py-1 rounded-full" style={{ background: 'rgba(255,140,66,0.2)', color: '#FF8C42' }}>
+              <span className="text-[10px] font-semibold px-2 py-1 rounded-full" style={{ background: 'rgba(255,140,66,0.2)', color: '#FE6E02' }}>
                 SENCE
               </span>
             </div>
@@ -62,7 +62,7 @@ export function CorporateFooter() {
                   href={link.href}
                   className="text-sm transition-colors"
                   style={{ color: 'rgba(255,255,255,0.65)' }}
-                  onMouseOver={(e) => (e.currentTarget.style.color = '#FF8C42')}
+                  onMouseOver={(e) => (e.currentTarget.style.color = '#FE6E02')}
                   onMouseOut={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.65)')}
                 >
                   {link.name}
@@ -83,7 +83,7 @@ export function CorporateFooter() {
                   href={link.href}
                   className="text-sm transition-colors"
                   style={{ color: 'rgba(255,255,255,0.65)' }}
-                  onMouseOver={(e) => (e.currentTarget.style.color = '#FF8C42')}
+                  onMouseOver={(e) => (e.currentTarget.style.color = '#FE6E02')}
                   onMouseOut={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.65)')}
                 >
                   {link.name}
@@ -99,19 +99,19 @@ export function CorporateFooter() {
             </h4>
             <div className="flex flex-col gap-3">
               <a href="tel:+56955222430" className="flex items-start gap-2 text-sm transition-colors" style={{ color: 'rgba(255,255,255,0.65)' }}>
-                <Phone className="h-4 w-4 mt-0.5 shrink-0 text-[#FF8C42]" />
+                <Phone className="h-4 w-4 mt-0.5 shrink-0 text-[#FE6E02]" />
                 +56 9 5522 2430
               </a>
               <a href="mailto:contacto@elpoderdecrear.cl" className="flex items-start gap-2 text-sm transition-colors" style={{ color: 'rgba(255,255,255,0.65)' }}>
-                <Mail className="h-4 w-4 mt-0.5 shrink-0 text-[#FF8C42]" />
+                <Mail className="h-4 w-4 mt-0.5 shrink-0 text-[#FE6E02]" />
                 contacto@elpoderdecrear.cl
               </a>
               <span className="flex items-start gap-2 text-sm" style={{ color: 'rgba(255,255,255,0.65)' }}>
-                <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-[#FF8C42]" />
+                <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-[#FE6E02]" />
                 Santiago, Chile — Cobertura Nacional
               </span>
               <span className="flex items-start gap-2 text-sm" style={{ color: 'rgba(255,255,255,0.65)' }}>
-                <Clock className="h-4 w-4 mt-0.5 shrink-0 text-[#FF8C42]" />
+                <Clock className="h-4 w-4 mt-0.5 shrink-0 text-[#FE6E02]" />
                 Lun - Vie: 9:00 - 18:00<br />Soporte 24/7 online
               </span>
             </div>

@@ -39,8 +39,8 @@ function CourseCard({ course, audience }: { course: CourseDoc; audience: Audienc
   const modalityColor: Record<string, string> = {
     online: '#1E2E8C',
     Online: '#1E2E8C',
-    presencial: '#FF8C42',
-    Presencial: '#FF8C42',
+    presencial: '#FE6E02',
+    Presencial: '#FE6E02',
     hibrido: '#059669',
     Híbrido: '#059669',
   };
@@ -133,7 +133,7 @@ function CourseCard({ course, audience }: { course: CourseDoc; audience: Audienc
               <Button
                 size="sm"
                 className="text-xs font-semibold text-white"
-                style={{ background: '#FF8C42', boxShadow: '0 2px 8px rgba(255,140,66,0.3)' }}
+                style={{ background: '#FE6E02', boxShadow: '0 2px 8px rgba(255,140,66,0.3)' }}
               >
                 Cotizar
               </Button>
@@ -231,7 +231,7 @@ function CursosContent() {
             </span>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight">
               Encuentra tu{' '}
-              <span style={{ color: '#FF8C42' }}>próximo curso</span>
+              <span style={{ color: '#FE6E02' }}>próximo curso</span>
             </h1>
             <p className="text-base text-white/80 leading-relaxed max-w-2xl">
               Más de 70 cursos certificados SENCE en modalidades presencial, online e híbrida.
@@ -320,7 +320,7 @@ function CursosContent() {
               className="mb-8 p-5 rounded-2xl border flex items-start gap-4"
               style={{ background: '#FFF3E8', borderColor: '#FFD4A8' }}
             >
-              <Building2 className="h-5 w-5 shrink-0 mt-0.5" style={{ color: '#FF8C42' }} />
+              <Building2 className="h-5 w-5 shrink-0 mt-0.5" style={{ color: '#FE6E02' }} />
               <div className="flex-1">
                 <p className="text-sm font-semibold mb-1" style={{ color: '#0D1A4A' }}>
                   Modo Empresa activado
@@ -331,7 +331,7 @@ function CursosContent() {
                 </p>
               </div>
               <Link href="/empresas">
-                <button className="text-xs font-semibold shrink-0 flex items-center gap-1" style={{ color: '#FF8C42' }}>
+                <button className="text-xs font-semibold shrink-0 flex items-center gap-1" style={{ color: '#FE6E02' }}>
                   Saber más <ArrowRight className="h-3 w-3" />
                 </button>
               </Link>
@@ -427,7 +427,7 @@ function CursosContent() {
       {audience === 'b2b' && (
         <section
           className="py-16 text-white"
-          style={{ background: 'linear-gradient(135deg, #FF8C42, #E5722A)' }}
+          style={{ background: 'linear-gradient(135deg, #FE6E02, #E5722A)' }}
         >
           <div className="container mx-auto px-4 lg:px-8 text-center">
             <h2 className="text-2xl md:text-3xl font-bold mb-3">

@@ -87,11 +87,11 @@ function CRMTopbar() {
         </div>
         <div className="leading-none">
           <div className="text-sm font-bold text-[#0D1A4A]">PORTAL CRM</div>
-          <div className="text-[11px] text-[#FF8C42] font-medium">El Poder de Crear</div>
+          <div className="text-[11px] text-[#FE6E02] font-medium">El Poder de Crear</div>
         </div>
         <span
           className="ml-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border"
-          style={{ color: '#FF8C42', borderColor: '#FF8C42', background: '#FFF3E8' }}
+          style={{ color: '#FE6E02', borderColor: '#FE6E02', background: '#FFF3E8' }}
         >
           Interno
         </span>
@@ -232,7 +232,7 @@ export default function CRMDashboard() {
       title: 'Tareas Pendientes',
       value: tasksCount,
       icon: CheckSquare,
-      color: '#FF8C42',
+      color: '#FE6E02',
       bg: '#FFF3E8',
       href: '/crm/tasks',
     },
@@ -367,7 +367,7 @@ export default function CRMDashboard() {
                 <Link href="/crm/reporteria">
                   <div className="p-4 rounded-xl border cursor-pointer hover:shadow-md transition-all flex items-center gap-3 bg-white" style={{ borderColor: '#C8D3EE' }}>
                     <div className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#FFF7ED' }}>
-                      <BarChart3 className="h-5 w-5 text-[#FF8C42]" />
+                      <BarChart3 className="h-5 w-5 text-[#FE6E02]" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-sm font-bold text-[#0D1A4A]">Reportería</div>
@@ -404,7 +404,7 @@ export default function CRMDashboard() {
               <Link href="/crm/tareas">
                 <div className="p-4 rounded-xl border cursor-pointer hover:shadow-md transition-all flex items-center gap-3 bg-white" style={{ borderColor: '#C8D3EE' }}>
                   <div className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#FFF7ED' }}>
-                    <CheckSquare className="h-5 w-5 text-[#FF8C42]" />
+                    <CheckSquare className="h-5 w-5 text-[#FE6E02]" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-[#0D1A4A]">Mis Tareas</div>
@@ -484,7 +484,7 @@ export default function CRMDashboard() {
                 style={{ background: '#fff', borderColor: '#C8D3EE' }}
               >
                 <div className="flex items-center gap-2 mb-4">
-                  <CheckSquare className="h-4 w-4 text-[#FF8C42]" />
+                  <CheckSquare className="h-4 w-4 text-[#FE6E02]" />
                   <h3 className="font-semibold text-[#0D1A4A]">Tareas Pendientes</h3>
                 </div>
                 <div className="divide-y divide-[#F3F1FC]">
@@ -492,7 +492,7 @@ export default function CRMDashboard() {
                     <div key={task.id} className="flex items-start gap-3 py-2.5">
                       <div
                         className="h-5 w-5 rounded-full border-2 mt-0.5 shrink-0"
-                        style={{ borderColor: '#FF8C42' }}
+                        style={{ borderColor: '#FE6E02' }}
                       />
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium text-[#0D1A4A] truncate">{task.title}</p>
