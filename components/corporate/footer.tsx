@@ -28,15 +28,27 @@ export function CorporateFooter() {
 
           {/* Logo + descripción */}
           <div className="md:col-span-1 space-y-4">
-            <Link href="/" className="inline-block">
-              <Image
-                src="/logo-otec.png"
-                alt="OTEC El Poder de Crear"
-                width={160}
-                height={52}
-                className="h-12 w-auto object-contain"
-              />
-            </Link>
+            {/* Panel blanco para el logo */}
+            <div style={{
+              background: '#fff',
+              borderRadius: '16px',
+              padding: '20px 24px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              boxShadow: '0 4px 24px rgba(0,0,0,0.18)',
+              border: '1px solid rgba(255,255,255,0.08)',
+            }}>
+              <Link href="/" className="inline-block">
+                <Image
+                  src="/logo-otec.png"
+                  alt="OTEC El Poder de Crear"
+                  width={200}
+                  height={68}
+                  className="h-16 w-auto object-contain"
+                />
+              </Link>
+            </div>
             <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)' }}>
               Organismo Técnico de Capacitación certificado bajo la Norma Chilena NCh 2728:2015 y acreditado por el SENCE.
             </p>
