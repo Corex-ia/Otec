@@ -32,10 +32,9 @@ export function CorporateFooter() {
             <div style={{
               background: '#fff',
               borderRadius: '16px',
-              padding: '20px 24px',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
+              padding: '16px',
+              display: 'block',
+              width: '100%',
               boxShadow: '0 4px 24px rgba(0,0,0,0.18)',
               border: '1px solid rgba(255,255,255,0.08)',
             }}>
@@ -43,9 +42,9 @@ export function CorporateFooter() {
                 <Image
                   src="/logo-otec.png"
                   alt="OTEC El Poder de Crear"
-                  width={200}
-                  height={68}
-                  className="h-16 w-auto object-contain"
+                  width={220}
+                  height={80}
+                  className="w-full h-auto object-contain"
                 />
               </Link>
             </div>
