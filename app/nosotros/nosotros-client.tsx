@@ -132,6 +132,12 @@ export default function NosotrosPage() {
       role: 'Coordinadora Académica',
       bio: '',
       icon: 'DN'
+    },
+    {
+      name: 'Cristel Reyes',
+      role: 'Coordinadora Académica',
+      bio: '',
+      icon: 'CR'
     }
   ];
 
