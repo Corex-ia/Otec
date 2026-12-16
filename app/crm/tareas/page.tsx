@@ -11,7 +11,8 @@ import {
   Task,
   UserProfile,
 } from '@/lib/supabase/tasks';
-import { CheckSquare, Plus, X, ChevronRight, Calendar, User, ArrowRight, Search } from 'lucide-react';
+import { CheckSquare, Plus, X, ChevronRight, Calendar, User, ArrowRight, Search, List, Columns } from 'lucide-react';
+import { MobileBottomNav } from '@/components/ui/MobileBottomNav';
 
 const C = {
   primary: '#1E2E8C',
@@ -187,41 +188,105 @@ export default function TareasPage() {
 
   const columns = ['pendiente', 'en_proceso', 'finalizada'] as const;
 
+  const [viewMode, setViewMode] = useState<'list' | 'kanban'>('list');
+
   return (
-    <div className="min-h-screen" style={{ background: C.bg }}>
+    <div className="min-h-screen pb-16 md:pb-0" style={{ background: C.bg }}>
       {/* Topbar */}
       <div
-        className="flex items-center justify-between px-6 h-14 border-b shrink-0 sticky top-0 z-10"
+        className="flex items-center justify-between px-3 md:px-6 h-14 border-b shrink-0 sticky top-0 z-10"
         style={{ borderColor: C.border, background: '#fff' }}
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 md:gap-3">
           <button
             onClick={() => router.push('/crm')}
-            className="text-sm font-medium flex items-center gap-1.5 hover:opacity-70 transition-opacity"
+            className="text-sm font-medium flex items-center gap-1 hover:opacity-70 transition-opacity"
             style={{ color: C.muted }}
           >
-            ← Volver al CRM
+            ← <span className="hidden sm:inline ml-0.5">Volver al CRM</span>
           </button>
-          <span style={{ color: C.border }}>|</span>
-          <div className="flex items-center gap-2">
-            <CheckSquare className="h-5 w-5" style={{ color: C.primary }} />
+          <span className="hidden sm:inline" style={{ color: C.border }}>|</span>
+          <div className="flex items-center gap-1.5">
+            <CheckSquare className="h-4 w-4 md:h-5 md:w-5" style={{ color: C.primary }} />
             <span className="font-bold text-sm" style={{ color: C.text }}>Mis Tareas</span>
           </div>
         </div>
-        <button
-          onClick={() => setShowForm(true)}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm font-semibold transition-opacity hover:opacity-90"
-          style={{ background: C.primary }}
-        >
-          <Plus className="h-4 w-4" />
-          Nueva tarea
-        </button>
+        <div className="flex items-center gap-2">
+          {/* View toggle — only desktop */}
+          <div className="hidden md:flex items-center gap-1 border rounded-lg p-1" style={{ borderColor: C.border }}>
+            <button
+              onClick={() => setViewMode('list')}
+              className="p-1.5 rounded transition-colors"
+              style={{ background: viewMode === 'list' ? C.lightBg : 'transparent', color: viewMode === 'list' ? C.primary : C.muted }}
+            >
+              <List className="h-3.5 w-3.5" />
+            </button>
+            <button
+              onClick={() => setViewMode('kanban')}
+              className="p-1.5 rounded transition-colors"
+              style={{ background: viewMode === 'kanban' ? C.lightBg : 'transparent', color: viewMode === 'kanban' ? C.primary : C.muted }}
+            >
+              <Columns className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <button
+            onClick={() => setShowForm(true)}
+            className="flex items-center gap-1.5 px-3 md:px-4 py-2 rounded-lg text-white text-sm font-semibold transition-opacity hover:opacity-90"
+            style={{ background: C.primary }}
+          >
+            <Plus className="h-4 w-4" />
+            <span className="hidden sm:inline">Nueva tarea</span>
+          </button>
+        </div>
       </div>
 
-      <div className="flex h-[calc(100vh-56px)]">
-        {/* Sidebar: lista + filtros */}
+      {/* Mobile: list view */}
+      <div className="md:hidden p-3 space-y-3">
+        {/* Search + filter */}
+        <div className="flex items-center gap-2 rounded-lg border px-3 py-2" style={{ background: '#fff', borderColor: C.border }}>
+          <Search className="h-4 w-4 shrink-0" style={{ color: C.muted }} />
+          <input
+            type="text"
+            placeholder="Buscar tareas..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="flex-1 bg-transparent outline-none text-sm"
+            style={{ color: C.text }}
+          />
+        </div>
+        <div className="flex gap-1.5 overflow-x-auto pb-1">
+          {['todas', 'pendiente', 'en_proceso', 'finalizada'].map((s) => (
+            <button
+              key={s}
+              onClick={() => setFilterStatus(s)}
+              className="px-3 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap transition-colors"
+              style={filterStatus === s
+                ? { background: C.primary, color: '#fff', borderColor: C.primary }
+                : { background: '#fff', color: C.muted, borderColor: C.border }}
+            >
+              {s === 'todas' ? 'Todas' : STATUS_LABELS[s]}
+            </button>
+          ))}
+        </div>
+
+        {loading ? (
+          <p className="text-xs text-center py-6" style={{ color: C.muted }}>Cargando...</p>
+        ) : filtered.length === 0 ? (
+          <p className="text-xs text-center py-8" style={{ color: C.muted }}>No hay tareas</p>
+        ) : (
+          <div className="space-y-2">
+            {filtered.map((task) => (
+              <TaskCard key={task.id} task={task} onStatusChange={handleStatusChange} />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Desktop: sidebar + kanban/list */}
+      <div className="hidden md:flex h-[calc(100vh-56px)]">
+        {/* Sidebar filtros */}
         <div
-          className="w-72 shrink-0 border-r overflow-y-auto p-4 space-y-3"
+          className="w-64 shrink-0 border-r overflow-y-auto p-4 space-y-3"
           style={{ borderColor: C.border, background: '#fff' }}
         >
           <div className="relative">
@@ -235,24 +300,20 @@ export default function TareasPage() {
               style={{ borderColor: C.border, background: C.bg, color: C.text }}
             />
           </div>
-
           <div className="flex flex-wrap gap-1.5">
             {['todas', 'pendiente', 'en_proceso', 'finalizada'].map((s) => (
               <button
                 key={s}
                 onClick={() => setFilterStatus(s)}
                 className="px-3 py-1 rounded-full text-xs font-semibold border transition-colors"
-                style={
-                  filterStatus === s
-                    ? { background: C.primary, color: '#fff', borderColor: C.primary }
-                    : { background: '#fff', color: C.muted, borderColor: C.border }
-                }
+                style={filterStatus === s
+                  ? { background: C.primary, color: '#fff', borderColor: C.primary }
+                  : { background: '#fff', color: C.muted, borderColor: C.border }}
               >
                 {s === 'todas' ? 'Todas' : STATUS_LABELS[s]}
               </button>
             ))}
           </div>
-
           {loading ? (
             <p className="text-xs text-center py-6" style={{ color: C.muted }}>Cargando...</p>
           ) : filtered.length === 0 ? (
@@ -260,77 +321,62 @@ export default function TareasPage() {
           ) : (
             <div className="space-y-2">
               {filtered.map((task) => (
-                <div
-                  key={task.id}
-                  className="p-3 rounded-lg border cursor-pointer hover:shadow-sm transition-all"
-                  style={{ borderColor: C.border, background: C.bg }}
-                >
+                <div key={task.id} className="p-3 rounded-lg border" style={{ borderColor: C.border, background: C.bg }}>
                   <div className="flex items-start gap-2">
                     <PriorityBadge priority={task.priority} />
-                    <span
-                      className="text-xs px-2 py-0.5 rounded-full border"
-                      style={{ color: C.muted, borderColor: C.border }}
-                    >
+                    <span className="text-xs px-2 py-0.5 rounded-full border" style={{ color: C.muted, borderColor: C.border }}>
                       {STATUS_LABELS[task.status]}
                     </span>
                   </div>
-                  <p className="text-sm font-medium mt-1.5 line-clamp-2" style={{ color: C.text }}>
-                    {task.title}
-                  </p>
+                  <p className="text-sm font-medium mt-1.5 line-clamp-2" style={{ color: C.text }}>{task.title}</p>
                 </div>
               ))}
             </div>
           )}
         </div>
 
-        {/* Tablero Kanban */}
-        <div className="flex-1 overflow-x-auto p-6">
-          <div className="flex gap-4 h-full" style={{ minWidth: '700px' }}>
-            {columns.map((col) => {
-              const colTasks = tasks.filter((t) => t.status === col);
-              return (
-                <div key={col} className="flex-1 flex flex-col min-w-[220px]">
-                  <div
-                    className="flex items-center justify-between px-4 py-3 rounded-t-xl"
-                    style={{ background: C.primary }}
-                  >
-                    <span className="text-sm font-bold text-white">{STATUS_LABELS[col]}</span>
-                    <span
-                      className="text-xs font-bold px-2 py-0.5 rounded-full text-white"
-                      style={{ background: 'rgba(255,255,255,0.2)' }}
-                    >
-                      {colTasks.length}
-                    </span>
+        {/* Kanban o lista */}
+        {viewMode === 'kanban' ? (
+          <div className="flex-1 overflow-x-auto p-6">
+            <div className="flex gap-4 h-full" style={{ minWidth: '660px' }}>
+              {columns.map((col) => {
+                const colTasks = tasks.filter((t) => t.status === col);
+                return (
+                  <div key={col} className="flex-1 flex flex-col min-w-[200px]">
+                    <div className="flex items-center justify-between px-4 py-3 rounded-t-xl" style={{ background: C.primary }}>
+                      <span className="text-sm font-bold text-white">{STATUS_LABELS[col]}</span>
+                      <span className="text-xs font-bold px-2 py-0.5 rounded-full text-white" style={{ background: 'rgba(255,255,255,0.2)' }}>{colTasks.length}</span>
+                    </div>
+                    <div className="flex-1 rounded-b-xl border border-t-0 p-3 space-y-3 overflow-y-auto" style={{ borderColor: C.border, background: '#F4F5FB' }}>
+                      {colTasks.length === 0
+                        ? <p className="text-xs text-center py-8" style={{ color: C.muted }}>Sin tareas</p>
+                        : colTasks.map((task) => <TaskCard key={task.id} task={task} onStatusChange={handleStatusChange} />)
+                      }
+                    </div>
                   </div>
-                  <div
-                    className="flex-1 rounded-b-xl border border-t-0 p-3 space-y-3 overflow-y-auto"
-                    style={{ borderColor: C.border, background: '#F4F5FB' }}
-                  >
-                    {colTasks.length === 0 ? (
-                      <p className="text-xs text-center py-8" style={{ color: C.muted }}>
-                        Sin tareas
-                      </p>
-                    ) : (
-                      colTasks.map((task) => (
-                        <TaskCard
-                          key={task.id}
-                          task={task}
-                          onStatusChange={handleStatusChange}
-                        />
-                      ))
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="flex-1 overflow-y-auto p-6">
+            <div className="space-y-3 max-w-2xl">
+              {loading ? (
+                <p className="text-sm text-center py-8" style={{ color: C.muted }}>Cargando...</p>
+              ) : filtered.length === 0 ? (
+                <p className="text-sm text-center py-8" style={{ color: C.muted }}>No hay tareas</p>
+              ) : filtered.map((task) => <TaskCard key={task.id} task={task} onStatusChange={handleStatusChange} />)}
+            </div>
+          </div>
+        )}
       </div>
+
+      <MobileBottomNav type="crm" />
 
       {/* Modal nueva tarea */}
       {showForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6">
+        <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/40 px-0 md:px-4">
+          <div className="bg-white rounded-t-2xl md:rounded-2xl shadow-2xl w-full max-w-lg p-5 md:p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-5">
               <h2 className="text-lg font-bold" style={{ color: C.text }}>Nueva Tarea</h2>
               <button onClick={() => setShowForm(false)} style={{ color: C.muted }}>

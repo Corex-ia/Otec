@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Mail, Phone, Building2, MessageSquare, Calendar, Search, RefreshCw } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, Building2, MessageSquare, Calendar, Search, RefreshCw, X } from 'lucide-react';
+import { MobileBottomNav } from '@/components/ui/MobileBottomNav';
 import { supabase } from '@/lib/supabase/client';
 
 const C = {
@@ -65,92 +66,105 @@ export default function LeadsPage() {
   });
 
   return (
-    <div style={{ minHeight: '100vh', background: C.bg, fontFamily: 'system-ui, sans-serif' }}>
+    <div className="min-h-screen pb-16 md:pb-0" style={{ background: C.bg, fontFamily: 'system-ui, sans-serif' }}>
       {/* Header */}
-      <div style={{ background: C.white, borderBottom: `1px solid ${C.border}`, padding: '16px 24px', display: 'flex', alignItems: 'center', gap: 16 }}>
-        <Link href="/crm" style={{ color: C.muted, display: 'flex', alignItems: 'center', gap: 4, textDecoration: 'none', fontSize: 14 }}>
-          <ArrowLeft size={16} /> Volver al CRM
+      <div className="sticky top-0 z-10 flex items-center gap-3 px-4 md:px-6 py-3 md:py-4 border-b" style={{ background: C.white, borderColor: C.border }}>
+        <Link href="/crm" className="flex items-center gap-1 text-sm" style={{ color: C.muted, textDecoration: 'none' }}>
+          <ArrowLeft size={16} />
+          <span className="hidden sm:inline">Volver al CRM</span>
         </Link>
-        <div style={{ flex: 1 }}>
-          <h1 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: C.text }}>Leads y Solicitudes</h1>
-          <p style={{ margin: 0, fontSize: 13, color: C.muted }}>{leads.length} solicitudes recibidas</p>
+        <div className="flex-1 min-w-0">
+          <h1 className="text-base md:text-xl font-bold truncate" style={{ color: C.text }}>Leads y Solicitudes</h1>
+          <p className="text-xs" style={{ color: C.muted }}>{leads.length} solicitudes</p>
         </div>
-        <button onClick={load} style={{ background: 'none', border: `1px solid ${C.border}`, borderRadius: 8, padding: '8px 12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, color: C.muted, fontSize: 13 }}>
-          <RefreshCw size={14} /> Actualizar
+        <button onClick={load} className="flex items-center gap-1.5 text-xs border rounded-lg px-3 py-2" style={{ borderColor: C.border, color: C.muted }}>
+          <RefreshCw size={13} />
+          <span className="hidden sm:inline">Actualizar</span>
         </button>
       </div>
 
-      <div style={{ display: 'flex', height: 'calc(100vh - 65px)' }}>
-        {/* Lista */}
-        <div style={{ width: 380, background: C.white, borderRight: `1px solid ${C.border}`, display: 'flex', flexDirection: 'column' }}>
-          {/* Búsqueda */}
-          <div style={{ padding: '12px 16px', borderBottom: `1px solid ${C.border}` }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: C.bg, border: `1px solid ${C.border}`, borderRadius: 8, padding: '8px 12px' }}>
+      {/* Mobile: stacked list / detail — Desktop: side by side */}
+      <div className="flex h-[calc(100vh-57px)]">
+        {/* Lista — full width on mobile when no selected, hidden when selected */}
+        <div
+          className={`${selected ? 'hidden md:flex' : 'flex'} flex-col border-r`}
+          style={{ width: '100%', maxWidth: 380, background: C.white, borderColor: C.border }}
+        >
+          <div className="p-3 border-b" style={{ borderColor: C.border }}>
+            <div className="flex items-center gap-2 rounded-lg border px-3 py-2" style={{ background: C.bg, borderColor: C.border }}>
               <Search size={14} color={C.muted} />
               <input
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                placeholder="Buscar por nombre, email o empresa..."
-                style={{ border: 'none', background: 'none', outline: 'none', flex: 1, fontSize: 13, color: C.text }}
+                placeholder="Buscar..."
+                className="flex-1 bg-transparent outline-none text-sm"
+                style={{ color: C.text }}
               />
             </div>
           </div>
-
-          {/* Items */}
-          <div style={{ flex: 1, overflowY: 'auto' }}>
+          <div className="flex-1 overflow-y-auto">
             {loading ? (
-              <div style={{ padding: 32, textAlign: 'center', color: C.muted }}>Cargando...</div>
+              <div className="p-8 text-center text-sm" style={{ color: C.muted }}>Cargando...</div>
             ) : filtered.length === 0 ? (
-              <div style={{ padding: 32, textAlign: 'center', color: C.muted }}>
+              <div className="p-8 text-center text-sm" style={{ color: C.muted }}>
                 {search ? 'Sin resultados' : 'Aún no hay solicitudes'}
               </div>
             ) : filtered.map(lead => (
               <div
                 key={lead.id}
                 onClick={() => setSelected(lead)}
+                className="px-4 py-3.5 border-b cursor-pointer transition-colors"
                 style={{
-                  padding: '14px 16px',
-                  borderBottom: `1px solid ${C.border}`,
-                  cursor: 'pointer',
+                  borderColor: C.border,
                   background: selected?.id === lead.id ? C.lightBg : 'transparent',
                   borderLeft: selected?.id === lead.id ? `3px solid ${C.primary}` : '3px solid transparent',
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 4 }}>
-                  <span style={{ fontWeight: 600, fontSize: 14, color: C.text }}>{lead.name}</span>
-                  <span style={{
-                    fontSize: 11, padding: '2px 8px', borderRadius: 20, fontWeight: 500,
+                <div className="flex items-start justify-between gap-2 mb-1">
+                  <span className="font-semibold text-sm truncate" style={{ color: C.text }}>{lead.name}</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full font-medium shrink-0" style={{
                     background: `${TYPE_COLORS[lead.type] || '#6B7280'}18`,
                     color: TYPE_COLORS[lead.type] || '#6B7280',
                   }}>
                     {TYPE_LABELS[lead.type] || lead.type}
                   </span>
                 </div>
-                <div style={{ fontSize: 12, color: C.muted, marginBottom: 2 }}>{lead.email}</div>
-                {lead.company && <div style={{ fontSize: 12, color: C.muted }}>{lead.company}</div>}
-                <div style={{ fontSize: 11, color: C.muted, marginTop: 4 }}>{fmt(lead.created_at)}</div>
+                <div className="text-xs truncate" style={{ color: C.muted }}>{lead.email}</div>
+                {lead.company && <div className="text-xs truncate" style={{ color: C.muted }}>{lead.company}</div>}
+                <div className="text-[10px] mt-1" style={{ color: C.muted }}>{fmt(lead.created_at)}</div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Detalle */}
-        <div style={{ flex: 1, padding: 32, overflowY: 'auto' }}>
+        {/* Detalle — full width on mobile when selected */}
+        <div
+          className={`${selected ? 'flex' : 'hidden md:flex'} flex-1 overflow-y-auto`}
+          style={{ background: C.bg }}
+        >
           {!selected ? (
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', color: C.muted }}>
-              <MessageSquare size={48} strokeWidth={1} style={{ marginBottom: 16, opacity: 0.4 }} />
-              <p style={{ margin: 0, fontSize: 15 }}>Selecciona una solicitud para ver el detalle</p>
+            <div className="flex flex-col items-center justify-center w-full" style={{ color: C.muted }}>
+              <MessageSquare size={48} strokeWidth={1} className="mb-4 opacity-40" />
+              <p className="text-sm">Selecciona una solicitud para ver el detalle</p>
             </div>
           ) : (
-            <div style={{ maxWidth: 600 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }}>
-                <div style={{ width: 48, height: 48, borderRadius: 24, background: C.primary, display: 'flex', alignItems: 'center', justifyContent: 'center', color: C.white, fontWeight: 700, fontSize: 20 }}>
+            <div className="w-full p-4 md:p-8 max-w-2xl">
+              {/* Back button on mobile */}
+              <button
+                onClick={() => setSelected(null)}
+                className="md:hidden flex items-center gap-1.5 text-sm mb-4"
+                style={{ color: C.muted }}
+              >
+                <ArrowLeft size={16} /> Volver a la lista
+              </button>
+
+              <div className="flex items-center gap-3 mb-5">
+                <div className="h-12 w-12 rounded-full flex items-center justify-center text-white font-bold text-lg shrink-0" style={{ background: C.primary }}>
                   {selected.name[0].toUpperCase()}
                 </div>
                 <div>
-                  <h2 style={{ margin: 0, fontSize: 22, fontWeight: 700, color: C.text }}>{selected.name}</h2>
-                  <span style={{
-                    fontSize: 12, padding: '2px 10px', borderRadius: 20, fontWeight: 500,
+                  <h2 className="text-lg md:text-xl font-bold" style={{ color: C.text }}>{selected.name}</h2>
+                  <span className="text-xs px-2.5 py-0.5 rounded-full font-medium" style={{
                     background: `${TYPE_COLORS[selected.type] || '#6B7280'}18`,
                     color: TYPE_COLORS[selected.type] || '#6B7280',
                   }}>
@@ -159,26 +173,28 @@ export default function LeadsPage() {
                 </div>
               </div>
 
-              <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: 24, marginBottom: 16 }}>
-                <h3 style={{ margin: '0 0 16px', fontSize: 14, fontWeight: 600, color: C.muted, textTransform: 'uppercase', letterSpacing: 1 }}>Información de contacto</h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                  <Row icon={<Mail size={16} color={C.primary} />} label="Email" value={selected.email} />
-                  {selected.phone && <Row icon={<Phone size={16} color={C.primary} />} label="Teléfono" value={selected.phone} />}
-                  {selected.company && <Row icon={<Building2 size={16} color={C.primary} />} label="Empresa" value={selected.company} />}
-                  <Row icon={<Calendar size={16} color={C.primary} />} label="Fecha" value={fmt(selected.created_at)} />
+              <div className="rounded-xl border p-4 md:p-6 mb-4" style={{ background: C.white, borderColor: C.border }}>
+                <h3 className="text-xs font-semibold uppercase tracking-wider mb-4" style={{ color: C.muted }}>Información de contacto</h3>
+                <div className="space-y-3">
+                  <Row icon={<Mail size={15} color={C.primary} />} label="Email" value={selected.email} />
+                  {selected.phone && <Row icon={<Phone size={15} color={C.primary} />} label="Teléfono" value={selected.phone} />}
+                  {selected.company && <Row icon={<Building2 size={15} color={C.primary} />} label="Empresa" value={selected.company} />}
+                  <Row icon={<Calendar size={15} color={C.primary} />} label="Fecha" value={fmt(selected.created_at)} />
                 </div>
               </div>
 
               {selected.message && (
-                <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: 24 }}>
-                  <h3 style={{ margin: '0 0 12px', fontSize: 14, fontWeight: 600, color: C.muted, textTransform: 'uppercase', letterSpacing: 1 }}>Mensaje</h3>
-                  <p style={{ margin: 0, fontSize: 15, color: C.text, lineHeight: 1.6 }}>{selected.message}</p>
+                <div className="rounded-xl border p-4 md:p-6" style={{ background: C.white, borderColor: C.border }}>
+                  <h3 className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: C.muted }}>Mensaje</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: C.text }}>{selected.message}</p>
                 </div>
               )}
             </div>
           )}
         </div>
       </div>
+
+      <MobileBottomNav type="crm" />
     </div>
   );
 }

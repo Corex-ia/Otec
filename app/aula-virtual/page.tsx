@@ -19,6 +19,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from '@/components/ui/button';
 import { BookOpen, Award, Zap, CheckCircle2, TrendingUp, Calendar, PlayCircle, CheckSquare } from 'lucide-react';
 import { NotificationBell } from '@/components/ui/NotificationBell';
+import { MobileBottomNav } from '@/components/ui/MobileBottomNav';
 import { getMyTasks, Task } from '@/lib/supabase/tasks';
 import Image from 'next/image';
 
@@ -130,27 +131,49 @@ export default function LumenDashboard() {
   const inProgressCourse = enrollments.find(e => (e.progress ?? 0) > 0 && (e.progress ?? 0) < 100);
 
   return (
-    <div className="container mx-auto px-4 py-12 space-y-8">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+    <div className="min-h-screen pb-16 md:pb-0" style={{ background: C.bg }}>
+      {/* Mobile top bar */}
+      <div className="md:hidden sticky top-0 z-10 flex items-center justify-between px-4 h-14 border-b" style={{ background: '#fff', borderColor: C.border }}>
+        <div>
+          <div className="text-sm font-bold" style={{ color: C.text }}>Aula Virtual</div>
+          <div className="text-[10px]" style={{ color: C.muted }}>El Poder de Crear</div>
+        </div>
+        <div className="flex items-center gap-2">
+          {user?.id && <NotificationBell userId={user.id} />}
+          <div className="flex items-center gap-1.5 bg-yellow-50 border border-yellow-200 rounded-lg px-2.5 py-1.5">
+            <Zap className="h-3.5 w-3.5 fill-yellow-400 text-yellow-500" />
+            <span className="text-sm font-bold text-yellow-800">{totalPoints.toLocaleString()}</span>
+          </div>
+        </div>
+      </div>
+
+    <div className="container mx-auto px-3 md:px-4 py-5 md:py-12 space-y-5 md:space-y-8">
+      {/* Header — desktop only */}
+      <div className="hidden md:flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
         <div>
           <h1 className="text-4xl font-bold mb-2" style={{ color: C.text }}>Mi Aprendizaje</h1>
           <p style={{ color: C.muted }}>Continúa donde lo dejaste</p>
         </div>
         <div className="flex items-center gap-3 self-start">
           {user?.id && <NotificationBell userId={user.id} />}
-        <div className="flex items-center gap-2 bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-3">
-          <Zap className="h-5 w-5 fill-yellow-400 text-yellow-500" />
-          <div>
-            <p className="text-xs text-yellow-600 font-medium">Mis Puntos</p>
-            <p className="text-2xl font-bold text-yellow-800 leading-none">{totalPoints.toLocaleString()}</p>
+          <div className="flex items-center gap-2 bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-3">
+            <Zap className="h-5 w-5 fill-yellow-400 text-yellow-500" />
+            <div>
+              <p className="text-xs text-yellow-600 font-medium">Mis Puntos</p>
+              <p className="text-2xl font-bold text-yellow-800 leading-none">{totalPoints.toLocaleString()}</p>
+            </div>
           </div>
-        </div>
         </div>
       </div>
 
+      {/* Mobile section title */}
+      <div className="md:hidden">
+        <h1 className="text-lg font-bold" style={{ color: C.text }}>Mi Aprendizaje</h1>
+        <p className="text-xs" style={{ color: C.muted }}>Continúa donde lo dejaste</p>
+      </div>
+
       {/* Stats tiles */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
         {[
           { icon: <BookOpen className="h-5 w-5" style={{ color: C.primary }} />, value: stats.activeCourses, label: 'Cursos activos', bg: C.lightBg },
           { icon: <CheckCircle2 className="h-5 w-5 text-emerald-600" />, value: stats.completedLessons, label: 'Lecciones completadas', bg: '#ECFDF5' },
@@ -164,12 +187,12 @@ export default function LumenDashboard() {
             bg: '#E8E8FF',
           },
         ].map((tile, i) => (
-          <div key={i} className="rounded-xl border bg-white p-5 flex flex-col gap-2" style={{ borderColor: C.border }}>
+          <div key={i} className="rounded-xl border bg-white p-3.5 md:p-5 flex flex-col gap-1.5 md:gap-2" style={{ borderColor: C.border }}>
             <div className="h-9 w-9 rounded-lg flex items-center justify-center" style={{ background: tile.bg }}>
               {tile.icon}
             </div>
-            <div className="text-2xl font-bold" style={{ color: C.text }}>{tile.value}</div>
-            <div className="text-xs leading-tight" style={{ color: C.muted }}>{tile.label}</div>
+            <div className="text-xl md:text-2xl font-bold" style={{ color: C.text }}>{tile.value}</div>
+            <div className="text-[10px] md:text-xs leading-tight" style={{ color: C.muted }}>{tile.label}</div>
           </div>
         ))}
       </div>
@@ -205,7 +228,7 @@ export default function LumenDashboard() {
 
       {/* Mis Cursos */}
       <section>
-        <h2 className="text-2xl font-bold mb-4 flex items-center gap-2" style={{ color: C.text }}>
+        <h2 className="text-lg md:text-2xl font-bold mb-3 md:mb-4 flex items-center gap-2" style={{ color: C.text }}>
           <BookOpen className="h-6 w-6" style={{ color: C.primary }} />
           Mis Cursos
         </h2>
@@ -331,6 +354,9 @@ export default function LumenDashboard() {
           </div>
         </section>
       )}
+    </div>
+    </div>
+      <MobileBottomNav type="aula" />
     </div>
   );
 }

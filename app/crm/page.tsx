@@ -16,6 +16,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { DollarSign, Building2, SquareCheck as CheckSquare, TrendingUp, Chrome as Home, ChevronRight, Search, Sun, LogOut, ChartBar as BarChart2, Settings, BookMarked, BarChart3, Users } from 'lucide-react';
 import { NotificationBell } from '@/components/ui/NotificationBell';
+import { MobileBottomNav } from '@/components/ui/MobileBottomNav';
 import { ContentUploadForm } from '@/components/crm/content-upload-form';
 import { LessonMeetForm } from '@/components/crm/lesson-meet-form';
 import { CourseBuilder } from '@/components/crm/course-builder';
@@ -75,47 +76,44 @@ function CRMTopbar() {
 
   return (
     <div
-      className="flex items-center justify-between px-6 h-14 border-b shrink-0"
+      className="flex items-center justify-between px-3 md:px-6 h-14 border-b shrink-0"
       style={{ borderColor: '#C8D3EE', background: '#fff' }}
     >
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 md:gap-3">
         <div
-          className="h-9 w-9 rounded-lg flex items-center justify-center text-white text-xs font-bold"
+          className="h-8 w-8 md:h-9 md:w-9 rounded-lg flex items-center justify-center text-white text-xs font-bold shrink-0"
           style={{ background: 'linear-gradient(135deg, #1E2E8C, #2A3FA8)' }}
         >
           PC
         </div>
         <div className="leading-none">
           <div className="text-sm font-bold text-[#0D1A4A]">PORTAL CRM</div>
-          <div className="text-[11px] text-[#FE6E02] font-medium">El Poder de Crear</div>
+          <div className="text-[10px] text-[#FE6E02] font-medium hidden sm:block">El Poder de Crear</div>
         </div>
         <span
-          className="ml-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border"
+          className="hidden sm:inline text-[11px] font-semibold px-2 py-0.5 rounded-full border"
           style={{ color: '#FE6E02', borderColor: '#FE6E02', background: '#FFF3E8' }}
         >
           Interno
         </span>
       </div>
 
-      <div className="flex items-center gap-1">
-        <button className="p-2 rounded-lg text-[#7A8AB0] hover:text-[#1E2E8C] hover:bg-[#EBF0FF] transition-colors">
+      <div className="flex items-center gap-0.5 md:gap-1">
+        <button className="hidden md:flex p-2 rounded-lg text-[#7A8AB0] hover:text-[#1E2E8C] hover:bg-[#EBF0FF] transition-colors">
           <Search className="h-4 w-4" />
-        </button>
-        <button className="p-2 rounded-lg text-[#7A8AB0] hover:text-[#1E2E8C] hover:bg-[#EBF0FF] transition-colors">
-          <Sun className="h-4 w-4" />
         </button>
         <Link
           href="/"
-          className="p-2 rounded-lg text-[#7A8AB0] hover:text-[#1E2E8C] hover:bg-[#EBF0FF] transition-colors"
+          className="hidden md:flex p-2 rounded-lg text-[#7A8AB0] hover:text-[#1E2E8C] hover:bg-[#EBF0FF] transition-colors"
         >
           <Home className="h-4 w-4" />
         </Link>
 
         {user?.id && <NotificationBell userId={user.id} />}
 
-        <div className="flex items-center gap-2 ml-2 pl-3 border-l border-[#C8D3EE]">
+        <div className="flex items-center gap-1.5 ml-1 pl-2 md:pl-3 border-l border-[#C8D3EE]">
           <div
-            className="h-8 w-8 rounded-full flex items-center justify-center text-white text-xs font-bold"
+            className="h-8 w-8 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0"
             style={{ background: 'linear-gradient(135deg, #1E2E8C, #2A3FA8)' }}
           >
             {initials}
@@ -130,7 +128,7 @@ function CRMTopbar() {
           </div>
           <button
             onClick={handleSignOut}
-            className="ml-1 p-1.5 rounded-lg text-[#7A8AB0] hover:text-red-500 hover:bg-red-50 transition-colors"
+            className="p-1.5 rounded-lg text-[#7A8AB0] hover:text-red-500 hover:bg-red-50 transition-colors"
           >
             <LogOut className="h-4 w-4" />
           </button>
@@ -199,11 +197,11 @@ export default function CRMDashboard() {
     return (
       <div className="min-h-screen" style={{ background: '#F8F7FF' }}>
         <div className="h-14 border-b animate-pulse" style={{ background: '#fff', borderColor: '#C8D3EE' }} />
-        <div className="p-8 space-y-4">
-          <div className="h-8 w-64 rounded-lg bg-[#C8D3EE] animate-pulse" />
-          <div className="grid grid-cols-4 gap-4">
+        <div className="p-4 md:p-8 space-y-4">
+          <div className="h-7 w-48 rounded-lg bg-[#C8D3EE] animate-pulse" />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-28 rounded-xl bg-[#C8D3EE] animate-pulse" />
+              <div key={i} className="h-24 md:h-28 rounded-xl bg-[#C8D3EE] animate-pulse" />
             ))}
           </div>
         </div>
@@ -247,10 +245,11 @@ export default function CRMDashboard() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: '#F8F7FF' }}>
+    <div className="min-h-screen flex flex-col pb-16 md:pb-0" style={{ background: '#F8F7FF' }}>
       <CRMTopbar />
 
-      <div className="border-b px-6" style={{ background: '#fff', borderColor: '#C8D3EE' }}>
+      {/* Main tabs — hidden on mobile (use bottom nav instead) */}
+      <div className="hidden md:block border-b px-6" style={{ background: '#fff', borderColor: '#C8D3EE' }}>
         <div className="flex">
           {MAIN_TABS.filter((tab) => {
             if (tab.key === 'finanzas') return canAccess(profile?.role, 'finanzas');
@@ -272,8 +271,9 @@ export default function CRMDashboard() {
         </div>
       </div>
 
-      <div className="border-b px-6" style={{ background: '#fff', borderColor: '#C8D3EE' }}>
-        <div className="flex gap-1 overflow-x-auto py-1.5">
+      {/* Sub tabs */}
+      <div className="border-b px-3 md:px-6" style={{ background: '#fff', borderColor: '#C8D3EE' }}>
+        <div className="flex gap-1 overflow-x-auto py-1.5 scrollbar-hide">
           {SUB_TABS.filter((tab) => {
             if (['cursos', 'contenido', 'sence'].includes(tab.key)) return canAccess(profile?.role, 'admin_tools');
             return true;
@@ -281,7 +281,7 @@ export default function CRMDashboard() {
             <button
               key={tab.key}
               onClick={() => setSubTab(tab.key)}
-              className="flex items-center gap-1.5 px-4 py-2 text-sm font-medium whitespace-nowrap rounded-lg transition-all"
+              className="flex items-center gap-1.5 px-3 md:px-4 py-2 text-xs md:text-sm font-medium whitespace-nowrap rounded-lg transition-all"
               style={{
                 color: subTab === tab.key ? '#1E2E8C' : '#7A8AB0',
                 background: subTab === tab.key ? '#EBF0FF' : 'transparent',
@@ -293,8 +293,9 @@ export default function CRMDashboard() {
         </div>
       </div>
 
+      {/* Breadcrumb — hidden on mobile */}
       <div
-        className="px-6 py-2.5 border-b flex items-center gap-1.5 text-sm"
+        className="hidden md:flex px-6 py-2.5 border-b items-center gap-1.5 text-sm"
         style={{ background: '#fff', borderColor: '#C8D3EE' }}
       >
         <Home className="h-3.5 w-3.5 text-[#7A8AB0]" />
@@ -304,18 +305,18 @@ export default function CRMDashboard() {
         <span className="font-semibold text-[#0D1A4A] capitalize">{subTab}</span>
       </div>
 
-      <div className="flex-1 p-6">
+      <div className="flex-1 p-3 md:p-6">
         {subTab === 'dashboard' && (
-          <div className="space-y-5">
+          <div className="space-y-4">
             <div className="flex items-start justify-between">
               <div>
-                <h1 className="text-2xl font-bold text-[#0D1A4A]">Dashboard Personalizado</h1>
-                <p className="text-sm text-[#7A8AB0] mt-0.5">
-                  {deals.length} de {deals.length + 1} widgets activos
+                <h1 className="text-xl md:text-2xl font-bold text-[#0D1A4A]">Dashboard</h1>
+                <p className="text-xs md:text-sm text-[#7A8AB0] mt-0.5">
+                  Bienvenido, {profile?.full_name?.split(' ')[0] || 'Usuario'}
                 </p>
               </div>
               <Button
-                className="flex items-center gap-2 text-white font-semibold"
+                className="hidden md:flex items-center gap-2 text-white font-semibold"
                 style={{ background: '#1E2E8C', boxShadow: '0 4px 12px rgba(93,63,211,0.3)' }}
               >
                 <Settings className="h-4 w-4" />
@@ -323,32 +324,32 @@ export default function CRMDashboard() {
               </Button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
               {stats.map((stat) => (
                 <Link key={stat.title} href={stat.href}>
                   <div
-                    className="p-5 rounded-xl border cursor-pointer hover:shadow-md transition-all"
+                    className="p-3.5 md:p-5 rounded-xl border cursor-pointer hover:shadow-md transition-all"
                     style={{ background: '#fff', borderColor: '#C8D3EE' }}
                   >
-                    <div className="flex items-center justify-between mb-3">
-                      <p className="text-xs font-semibold text-[#7A8AB0] uppercase tracking-wide leading-tight max-w-[120px]">
+                    <div className="flex items-center justify-between mb-2 md:mb-3">
+                      <p className="text-[10px] md:text-xs font-semibold text-[#7A8AB0] uppercase tracking-wide leading-tight max-w-[90px] md:max-w-[120px]">
                         {stat.title}
                       </p>
                       <div
-                        className="h-8 w-8 rounded-lg flex items-center justify-center shrink-0"
+                        className="h-7 w-7 md:h-8 md:w-8 rounded-lg flex items-center justify-center shrink-0"
                         style={{ background: stat.bg }}
                       >
-                        <stat.icon className="h-4 w-4" style={{ color: stat.color }} />
+                        <stat.icon className="h-3.5 w-3.5 md:h-4 md:w-4" style={{ color: stat.color }} />
                       </div>
                     </div>
-                    <div className="text-2xl font-bold text-[#0D1A4A]">{stat.value}</div>
+                    <div className="text-xl md:text-2xl font-bold text-[#0D1A4A]">{stat.value}</div>
                   </div>
                 </Link>
               ))}
             </div>
 
-            {/* Accesos rápidos: Bitácora + Reportería + Deals + Leads + Tareas */}
-            <div className="grid gap-3 sm:grid-cols-5">
+            {/* Accesos rápidos */}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 md:gap-3">
               {canAccess(profile?.role, 'operaciones') && (
                 <Link href="/crm/bitacora">
                   <div className="p-4 rounded-xl border cursor-pointer hover:shadow-md transition-all flex items-center gap-3 bg-white" style={{ borderColor: '#C8D3EE' }}>
@@ -552,13 +553,16 @@ export default function CRMDashboard() {
         )}
       </div>
 
+      {/* Uso interno badge — hidden on mobile to avoid overlap with bottom nav */}
       <div
-        className="fixed bottom-4 right-4 flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-xs font-bold shadow-xl"
+        className="hidden md:flex fixed bottom-4 right-4 items-center gap-2 px-4 py-2.5 rounded-xl text-white text-xs font-bold shadow-xl"
         style={{ background: '#DC2626' }}
       >
         <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
         USO INTERNO - PORTAL COMERCIAL
       </div>
+
+      <MobileBottomNav type="crm" />
     </div>
   );
 }
