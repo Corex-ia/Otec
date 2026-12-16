@@ -6,7 +6,7 @@ const QUICK_LINKS = [
   { name: 'Inicio', href: '/' },
   { name: 'Para Empresas', href: '/empresas' },
   { name: 'Catálogo de Cursos', href: '/cursos' },
-  { name: 'ATE / SENCE', href: '/sence' },
+  // { name: 'ATE / SENCE', href: '/sence' }, // pausado temporalmente
   { name: 'Casos de Éxito', href: '/nosotros' },
 ];
 

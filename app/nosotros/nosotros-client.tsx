@@ -147,11 +147,11 @@ export default function NosotrosPage() {
       description: 'OTEC certificada bajo estándar de calidad NCh 2728:2015',
       logo: null
     },
-    {
-      name: 'ATE - El poder de Crear',
-      description: 'ATE registrada y validada por el Ministerio de Educación de Chile',
-      icon: Award
-    }
+    // { // ATE pausado temporalmente
+    //   name: 'ATE - El poder de Crear',
+    //   description: 'ATE registrada y validada por el Ministerio de Educación de Chile',
+    //   icon: Award
+    // }
   ];
 
   return (

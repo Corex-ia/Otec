@@ -23,7 +23,7 @@ const NAV_LINKS = [
   { name: 'Inicio', href: '/' },
   { name: 'Nosotros', href: '/nosotros' },
   { name: 'Empresas', href: '/empresas' },
-  { name: 'ATE', href: '/sence' },
+  // { name: 'ATE', href: '/sence' }, // pausado temporalmente
   { name: 'Educación Continua', href: '/educacion-continua' },
   { name: 'Modalidades', href: '/modalidades' },
   { name: 'Cursos', href: '/cursos' },
