@@ -34,18 +34,18 @@ import {
 
 const CorporateColors = {
   primary: '#5D3FD3',
-  primaryLight: '#F0ECFF',
+  primaryLight: '#E8EAFF',
   secondary: '#6B5CE7',
   accent: '#FF8C42',
   accentLight: '#FFF0E6',
   textPrimary: '#1F2937',
   textSecondary: '#6B7280',
   bgLight: '#F9FAFB',
-  bgGradient: 'linear-gradient(135deg, #F0ECFF 0%, #FFF0E6 100%)',
+  bgGradient: 'linear-gradient(135deg, #E8EAFF 0%, #FFF0E6 100%)',
   border: '#E5E7EB',
   borderLight: 'rgba(229, 231, 235, 0.5)',
   white: '#FFFFFF',
-  purple: '#9B6DFF',
+  purple: '#101198',
   blue: '#4A90E2',
   pink: '#E63E96',
 };

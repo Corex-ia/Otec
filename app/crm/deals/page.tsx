@@ -37,7 +37,7 @@ const STATUS_COLORS: Record<string, { bg: string; color: string }> = {
   negociacion: { bg: '#FEF3C7', color: '#D97706' },
   contrato:    { bg: '#EBF0FF', color: '#1E2E8C' },
   ejecucion:   { bg: '#F0FDF4', color: '#16A34A' },
-  facturado:   { bg: '#F5F3FF', color: '#7C3AED' },
+  facturado:   { bg: '#E8E8FF', color: '#101198' },
   cerrado:     { bg: '#ECFDF5', color: '#059669' },
 };
 

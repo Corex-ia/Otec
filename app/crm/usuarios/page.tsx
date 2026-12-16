@@ -19,7 +19,7 @@ const roleBadge: Record<string, { label: string; color: string; bg: string }> = 
   admin:      { label: 'Admin',      color: '#1E2E8C', bg: '#EBF0FF' },
   ejecutivo:  { label: 'Ejecutivo',  color: '#B45309', bg: '#FEF3C7' },
   vendedor:   { label: 'Vendedor',   color: '#166534', bg: '#DCFCE7' },
-  instructor: { label: 'Instructor', color: '#6D28D9', bg: '#EDE9FE' },
+  instructor: { label: 'Instructor', color: '#101198', bg: '#E8E8FF' },
   student:    { label: 'Alumno',     color: '#374151', bg: '#F3F4F6' },
 }
 

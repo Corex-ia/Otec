@@ -161,7 +161,7 @@ export default function LumenDashboard() {
               ? new Date(stats.nextEvent.start_date).toLocaleDateString('es-CL', { day: '2-digit', month: 'short' })
               : '—',
             label: stats.nextEvent ? stats.nextEvent.title : 'Sin clases próximas',
-            bg: '#F5F3FF',
+            bg: '#E8E8FF',
           },
         ].map((tile, i) => (
           <div key={i} className="rounded-xl border bg-white p-5 flex flex-col gap-2" style={{ borderColor: C.border }}>

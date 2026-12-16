@@ -13,7 +13,7 @@ import { Badge } from '@/components/ui/badge';
 
 const CorporateColors = {
   primary: '#5D3FD3',
-  primaryLight: '#F0ECFF',
+  primaryLight: '#E8EAFF',
   secondary: '#6B5CE7',
   accent: '#FF8C42',
   accentLight: '#FFF0E6',

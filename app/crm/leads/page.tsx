@@ -20,7 +20,7 @@ const TYPE_LABELS: Record<string, string> = {
 
 const TYPE_COLORS: Record<string, string> = {
   contacto: '#3B82F6',
-  agendar: '#8B5CF6',
+  agendar: '#101198',
   empresas: '#1E2E8C',
   educacion: '#10B981',
 };
