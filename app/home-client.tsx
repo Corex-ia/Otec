@@ -42,6 +42,8 @@ const CorporateColors = {
   textSecondary: '#6B7280',
   bgLight: '#F9FAFB',
   bgGradient: 'linear-gradient(135deg, #E8EAFF 0%, #FFF3E6 100%)',
+  // gradiente morado→naranja para botones CTA especiales (combinación visual óptima)
+  gradientStart: '#5D3FD3',
   border: '#E5E7EB',
   borderLight: 'rgba(229, 231, 235, 0.5)',
   white: '#FFFFFF',
@@ -158,7 +160,7 @@ function GalleryCarousel() {
           <Badge
             className="mb-4 text-sm px-4 py-2"
             style={{
-              background: `linear-gradient(135deg, ${CorporateColors.primary} 0%, ${CorporateColors.accent} 100%)`,
+              background: `linear-gradient(135deg, ${CorporateColors.gradientStart} 0%, ${CorporateColors.accent} 100%)`,
               color: 'white',
               border: 'none'
             }}
@@ -485,7 +487,7 @@ function InstructorsSection() {
           <Badge
             className="mb-4 text-sm px-4 py-2"
             style={{
-              background: `linear-gradient(135deg, ${CorporateColors.primary} 0%, ${CorporateColors.accent} 100%)`,
+              background: `linear-gradient(135deg, ${CorporateColors.gradientStart} 0%, ${CorporateColors.accent} 100%)`,
               color: 'white',
               border: 'none'
             }}
@@ -561,7 +563,7 @@ function InstructorsSection() {
               <div
                 className="inline-flex items-center gap-3 px-6 py-4 rounded-xl"
                 style={{
-                  background: `linear-gradient(135deg, ${CorporateColors.primary} 0%, ${CorporateColors.secondary} 100%)`,
+                  background: `linear-gradient(135deg, ${CorporateColors.gradientStart} 0%, ${CorporateColors.accent} 100%)`,
                   color: 'white'
                 }}
               >
@@ -613,7 +615,7 @@ function InstructorsSection() {
                 <div
                   className="w-12 h-12 rounded-xl flex items-center justify-center"
                   style={{
-                    background: `linear-gradient(135deg, ${CorporateColors.primary} 0%, ${CorporateColors.accent} 100%)`
+                    background: `linear-gradient(135deg, ${CorporateColors.gradientStart} 0%, ${CorporateColors.accent} 100%)`
                   }}
                 >
                   <Users className="w-6 h-6 text-white" />
@@ -622,7 +624,7 @@ function InstructorsSection() {
                   <p
                     className="text-xl font-bold leading-tight"
                     style={{
-                      background: `linear-gradient(135deg, ${CorporateColors.primary} 0%, ${CorporateColors.accent} 100%)`,
+                      background: `linear-gradient(135deg, ${CorporateColors.gradientStart} 0%, ${CorporateColors.accent} 100%)`,
                       WebkitBackgroundClip: 'text',
                       WebkitTextFillColor: 'transparent',
                       backgroundClip: 'text'
@@ -649,7 +651,7 @@ function InstructorsSection() {
             <div
               className="absolute -top-4 -right-4 w-24 h-24 rounded-full opacity-20 blur-xl"
               style={{
-                background: `linear-gradient(135deg, ${CorporateColors.primary} 0%, ${CorporateColors.accent} 100%)`
+                background: `linear-gradient(135deg, ${CorporateColors.gradientStart} 0%, ${CorporateColors.accent} 100%)`
               }}
             />
           </motion.div>
@@ -731,7 +733,7 @@ function InstructorsSection() {
             size="lg"
             className="text-lg px-8 py-6 font-semibold rounded-xl"
             style={{
-              background: `linear-gradient(135deg, ${CorporateColors.primary} 0%, ${CorporateColors.accent} 100%)`,
+              background: `linear-gradient(135deg, ${CorporateColors.gradientStart} 0%, ${CorporateColors.accent} 100%)`,
               color: 'white',
               border: 'none'
             }}
