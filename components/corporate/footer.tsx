@@ -34,7 +34,7 @@ export function CorporateFooter() {
                 alt="OTEC El Poder de Crear"
                 width={160}
                 height={52}
-                className="h-12 w-auto object-contain brightness-0 invert"
+                className="h-12 w-auto object-contain"
               />
             </Link>
             <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)' }}>
