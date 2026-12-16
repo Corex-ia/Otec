@@ -17,7 +17,9 @@ import {
 import { supabase } from '@/lib/supabase/client';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { BookOpen, Award, Zap, CheckCircle2, TrendingUp, Calendar, PlayCircle } from 'lucide-react';
+import { BookOpen, Award, Zap, CheckCircle2, TrendingUp, Calendar, PlayCircle, CheckSquare } from 'lucide-react';
+import { NotificationBell } from '@/components/ui/NotificationBell';
+import { getMyTasks, Task } from '@/lib/supabase/tasks';
 import Image from 'next/image';
 
 const C = {
@@ -54,6 +56,7 @@ export default function LumenDashboard() {
   const [totalPoints, setTotalPoints] = useState(0);
   const [stats, setStats] = useState<Stats>({ activeCourses: 0, completedLessons: 0, avgProgress: 0, nextEvent: null });
   const [dataLoading, setDataLoading] = useState(true);
+  const [myTasks, setMyTasks] = useState<Task[]>([]);
 
   useEffect(() => {
     if (loading) return;
@@ -102,6 +105,10 @@ export default function LumenDashboard() {
 
       setEnrollments(sortedEnrollments);
       setCertificates(certTitles);
+
+      // Load tasks assigned to this user
+      getMyTasks(user.id).then(setMyTasks).catch(() => {});
+
       setDataLoading(false);
     };
 
@@ -130,12 +137,15 @@ export default function LumenDashboard() {
           <h1 className="text-4xl font-bold mb-2" style={{ color: C.text }}>Mi Aprendizaje</h1>
           <p style={{ color: C.muted }}>Continúa donde lo dejaste</p>
         </div>
-        <div className="flex items-center gap-2 bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-3 self-start">
+        <div className="flex items-center gap-3 self-start">
+          {user?.id && <NotificationBell userId={user.id} />}
+        <div className="flex items-center gap-2 bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-3">
           <Zap className="h-5 w-5 fill-yellow-400 text-yellow-500" />
           <div>
             <p className="text-xs text-yellow-600 font-medium">Mis Puntos</p>
             <p className="text-2xl font-bold text-yellow-800 leading-none">{totalPoints.toLocaleString()}</p>
           </div>
+        </div>
         </div>
       </div>
 
@@ -245,6 +255,57 @@ export default function LumenDashboard() {
           </div>
         )}
       </section>
+
+      {/* Mis Tareas Asignadas */}
+      {myTasks.filter(t => t.status !== 'finalizada' && t.status !== 'cancelada').length > 0 && (
+        <section>
+          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2" style={{ color: C.text }}>
+            <CheckSquare className="h-6 w-6" style={{ color: C.accent }} />
+            Mis Tareas
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {myTasks
+              .filter(t => t.status !== 'finalizada' && t.status !== 'cancelada')
+              .map((task) => {
+                const isOverdue = task.due_date && new Date(task.due_date) < new Date();
+                const statusColor = task.status === 'en_proceso' ? '#1E2E8C' : '#FF8C42';
+                const statusLabel = task.status === 'en_proceso' ? 'En Proceso' : 'Pendiente';
+                return (
+                  <div
+                    key={task.id}
+                    className="rounded-xl border p-4 space-y-2"
+                    style={{ borderColor: C.border, background: '#fff' }}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span
+                        className="text-xs font-semibold px-2 py-0.5 rounded-full"
+                        style={{ color: statusColor, background: statusColor + '20' }}
+                      >
+                        {statusLabel}
+                      </span>
+                      {isOverdue && (
+                        <span className="text-xs font-medium text-red-600">Vencida</span>
+                      )}
+                    </div>
+                    <p className="text-sm font-semibold" style={{ color: C.text }}>
+                      {task.title}
+                    </p>
+                    {task.description && (
+                      <p className="text-xs line-clamp-2" style={{ color: C.muted }}>
+                        {task.description}
+                      </p>
+                    )}
+                    {task.due_date && (
+                      <p className="text-xs" style={{ color: isOverdue ? '#DC2626' : C.muted }}>
+                        Fecha límite: {new Date(task.due_date + 'T00:00:00').toLocaleDateString('es-CL')}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+          </div>
+        </section>
+      )}
 
       {/* Certificados */}
       {certificates.length > 0 && (

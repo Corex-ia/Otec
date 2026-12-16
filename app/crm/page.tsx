@@ -15,8 +15,8 @@ import {
 } from '@/lib/supabase/crm';
 import { Button } from '@/components/ui/button';
 import { DollarSign, Building2, SquareCheck as CheckSquare, TrendingUp, Chrome as Home, ChevronRight, Search, Sun, LogOut, ChartBar as BarChart2, Settings, BookMarked, BarChart3, Users } from 'lucide-react';
+import { NotificationBell } from '@/components/ui/NotificationBell';
 import { ContentUploadForm } from '@/components/crm/content-upload-form';
-import { SeedPanel } from '@/components/crm/seed-panel';
 import { LessonMeetForm } from '@/components/crm/lesson-meet-form';
 import { CourseBuilder } from '@/components/crm/course-builder';
 import { CourseInstructorForm } from '@/components/crm/course-instructor-form';
@@ -38,6 +38,23 @@ const SUB_TABS: { key: SubTab; label: string }[] = [
   { key: 'cursos', label: 'Gestión de Cursos' },
   { key: 'contenido', label: 'Contenido' },
 ];
+
+const ROLE_LABELS: Record<string, string> = {
+  superadmin: 'Super Admin',
+  admin: 'Administrador',
+  ejecutivo: 'Ejecutivo Comercial',
+  vendedor: 'Vendedor',
+  instructor: 'Instructor / Relator',
+  student: 'Alumno',
+};
+
+function canAccess(role: string | undefined, feature: 'finanzas' | 'operaciones' | 'admin_tools'): boolean {
+  if (!role) return false;
+  if (['superadmin', 'admin'].includes(role)) return true;
+  if (feature === 'finanzas') return false;
+  if (feature === 'operaciones') return role === 'ejecutivo';
+  return false;
+}
 
 function CRMTopbar() {
   const router = useRouter();
@@ -94,6 +111,8 @@ function CRMTopbar() {
           <Home className="h-4 w-4" />
         </Link>
 
+        {user?.id && <NotificationBell userId={user.id} />}
+
         <div className="flex items-center gap-2 ml-2 pl-3 border-l border-[#C8D3EE]">
           <div
             className="h-8 w-8 rounded-full flex items-center justify-center text-white text-xs font-bold"
@@ -103,10 +122,10 @@ function CRMTopbar() {
           </div>
           <div className="hidden md:block leading-none">
             <div className="text-sm font-semibold text-[#0D1A4A]">
-              {profile?.full_name?.split(' ')[0] || 'Admin'}
+              {profile?.full_name?.split(' ')[0] || 'Usuario'}
             </div>
-            <div className="text-[10px] text-[#7A8AB0] uppercase">
-              {profile?.role || 'admin'}-001
+            <div className="text-[10px] text-[#7A8AB0]">
+              {ROLE_LABELS[profile?.role || ''] || profile?.role || ''}
             </div>
           </div>
           <button
@@ -142,6 +161,14 @@ export default function CRMDashboard() {
     if (loading) return;
     if (!user) {
       router.push('/auth/login?redirect=/crm');
+      return;
+    }
+    if (profile?.role === 'instructor') {
+      router.push('/dashboard/instructor');
+      return;
+    }
+    if (profile?.role === 'student') {
+      router.push('/aula-virtual');
       return;
     }
     if (profile && !['superadmin', 'admin', 'ejecutivo', 'vendedor'].includes(profile.role)) {
@@ -225,7 +252,11 @@ export default function CRMDashboard() {
 
       <div className="border-b px-6" style={{ background: '#fff', borderColor: '#C8D3EE' }}>
         <div className="flex">
-          {MAIN_TABS.map((tab) => (
+          {MAIN_TABS.filter((tab) => {
+            if (tab.key === 'finanzas') return canAccess(profile?.role, 'finanzas');
+            if (tab.key === 'operaciones') return canAccess(profile?.role, 'operaciones');
+            return true;
+          }).map((tab) => (
             <button
               key={tab.key}
               onClick={() => setMainTab(tab.key)}
@@ -243,7 +274,10 @@ export default function CRMDashboard() {
 
       <div className="border-b px-6" style={{ background: '#fff', borderColor: '#C8D3EE' }}>
         <div className="flex gap-1 overflow-x-auto py-1.5">
-          {SUB_TABS.map((tab) => (
+          {SUB_TABS.filter((tab) => {
+            if (['cursos', 'contenido', 'sence'].includes(tab.key)) return canAccess(profile?.role, 'admin_tools');
+            return true;
+          }).map((tab) => (
             <button
               key={tab.key}
               onClick={() => setSubTab(tab.key)}
@@ -254,14 +288,6 @@ export default function CRMDashboard() {
               }}
             >
               {tab.label}
-              {tab.key === 'cursos' && (
-                <span
-                  className="text-[10px] font-bold px-1.5 py-0.5 rounded-full text-white"
-                  style={{ background: '#FF8C42' }}
-                >
-                  3
-                </span>
-              )}
             </button>
           ))}
         </div>
@@ -321,32 +347,36 @@ export default function CRMDashboard() {
               ))}
             </div>
 
-            {/* Accesos rápidos: Bitácora + Reportería + Deals + Leads */}
-            <div className="grid gap-3 sm:grid-cols-4">
-              <Link href="/crm/bitacora">
-                <div className="p-4 rounded-xl border cursor-pointer hover:shadow-md transition-all flex items-center gap-3 bg-white" style={{ borderColor: '#C8D3EE' }}>
-                  <div className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#EBF0FF' }}>
-                    <BookMarked className="h-5 w-5 text-[#1E2E8C]" />
+            {/* Accesos rápidos: Bitácora + Reportería + Deals + Leads + Tareas */}
+            <div className="grid gap-3 sm:grid-cols-5">
+              {canAccess(profile?.role, 'operaciones') && (
+                <Link href="/crm/bitacora">
+                  <div className="p-4 rounded-xl border cursor-pointer hover:shadow-md transition-all flex items-center gap-3 bg-white" style={{ borderColor: '#C8D3EE' }}>
+                    <div className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#EBF0FF' }}>
+                      <BookMarked className="h-5 w-5 text-[#1E2E8C]" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm font-bold text-[#0D1A4A]">Bitácora & Procesos</div>
+                      <div className="text-xs text-[#7A8AB0] mt-0.5">Plantillas, ejecuciones y notas</div>
+                    </div>
+                    <ChevronRight className="h-4 w-4 text-[#C8D3EE] ml-auto shrink-0" />
                   </div>
-                  <div className="min-w-0">
-                    <div className="text-sm font-bold text-[#0D1A4A]">Bitácora & Procesos</div>
-                    <div className="text-xs text-[#7A8AB0] mt-0.5">Plantillas, ejecuciones y notas</div>
+                </Link>
+              )}
+              {canAccess(profile?.role, 'operaciones') && (
+                <Link href="/crm/reporteria">
+                  <div className="p-4 rounded-xl border cursor-pointer hover:shadow-md transition-all flex items-center gap-3 bg-white" style={{ borderColor: '#C8D3EE' }}>
+                    <div className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#FFF7ED' }}>
+                      <BarChart3 className="h-5 w-5 text-[#FF8C42]" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm font-bold text-[#0D1A4A]">Reportería</div>
+                      <div className="text-xs text-[#7A8AB0] mt-0.5">Estado en tiempo real</div>
+                    </div>
+                    <ChevronRight className="h-4 w-4 text-[#C8D3EE] ml-auto shrink-0" />
                   </div>
-                  <ChevronRight className="h-4 w-4 text-[#C8D3EE] ml-auto shrink-0" />
-                </div>
-              </Link>
-              <Link href="/crm/reporteria">
-                <div className="p-4 rounded-xl border cursor-pointer hover:shadow-md transition-all flex items-center gap-3 bg-white" style={{ borderColor: '#C8D3EE' }}>
-                  <div className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#FFF7ED' }}>
-                    <BarChart3 className="h-5 w-5 text-[#FF8C42]" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-sm font-bold text-[#0D1A4A]">Reportería</div>
-                    <div className="text-xs text-[#7A8AB0] mt-0.5">Estado en tiempo real</div>
-                  </div>
-                  <ChevronRight className="h-4 w-4 text-[#C8D3EE] ml-auto shrink-0" />
-                </div>
-              </Link>
+                </Link>
+              )}
               <Link href="/crm/deals">
                 <div className="p-4 rounded-xl border cursor-pointer hover:shadow-md transition-all flex items-center gap-3 bg-white" style={{ borderColor: '#C8D3EE' }}>
                   <div className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#ECFDF5' }}>
@@ -367,6 +397,18 @@ export default function CRMDashboard() {
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-[#0D1A4A]">Leads</div>
                     <div className="text-xs text-[#7A8AB0] mt-0.5">Solicitudes de contacto</div>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-[#C8D3EE] ml-auto shrink-0" />
+                </div>
+              </Link>
+              <Link href="/crm/tareas">
+                <div className="p-4 rounded-xl border cursor-pointer hover:shadow-md transition-all flex items-center gap-3 bg-white" style={{ borderColor: '#C8D3EE' }}>
+                  <div className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#FFF7ED' }}>
+                    <CheckSquare className="h-5 w-5 text-[#FF8C42]" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-bold text-[#0D1A4A]">Mis Tareas</div>
+                    <div className="text-xs text-[#7A8AB0] mt-0.5">Tablero y asignaciones</div>
                   </div>
                   <ChevronRight className="h-4 w-4 text-[#C8D3EE] ml-auto shrink-0" />
                 </div>
@@ -505,7 +547,6 @@ export default function CRMDashboard() {
             </div>
             <div className="grid lg:grid-cols-2 gap-4">
               <ContentUploadForm />
-              <SeedPanel />
             </div>
           </div>
         )}
