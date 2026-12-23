@@ -382,7 +382,7 @@ export default function EmpresasPage() {
                       color: 'white',
                       backgroundColor: 'transparent'
                     }}
-                    onClick={() => window.open('/ebook', '_blank')}
+                    onClick={() => window.open(`/ebook/ebook-el-poder-de-crear-${window.innerWidth < 768 ? 'vertical' : 'horizontal'}.pdf`, '_blank')}
                   >
                     <Download className="w-5 h-5 mr-2" />
                     Descargar PDF
