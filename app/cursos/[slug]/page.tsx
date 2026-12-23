@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: `${course.title} | El Poder de Crear OTEC`,
         description: course.description
           ? course.description.slice(0, 160)
-          : `Curso certificado SENCE: ${course.title}. Inscríbete en El Poder de Crear, OTEC acreditada en Chile.`,
+          : `Curso de capacitación: ${course.title}. Solicita información en El Poder de Crear, OTEC acreditada en Chile.`,
         keywords: [
           course.title,
           'curso SENCE Chile',
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           title: `${course.title} | El Poder de Crear OTEC`,
           description: course.description
             ? course.description.slice(0, 160)
-            : `Curso certificado SENCE: ${course.title}`,
+            : `Curso de capacitación: ${course.title}`,
           type: 'website',
         },
       };
@@ -37,10 +37,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: 'Curso de Capacitación SENCE | El Poder de Crear',
-    description: 'Curso certificado SENCE. Inscríbete en El Poder de Crear, OTEC acreditada en Chile.',
+    description: 'Curso de capacitación. Solicita información en El Poder de Crear, OTEC acreditada en Chile.',
     openGraph: {
       title: 'Curso SENCE | El Poder de Crear OTEC',
-      description: 'Curso certificado SENCE en OTEC acreditada en Chile.',
+      description: 'Curso de capacitación en OTEC acreditada en Chile.',
       type: 'website',
     },
   };

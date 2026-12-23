@@ -55,33 +55,9 @@ export default function EducacionContinuaPage() {
   };
 
   const cursosDestacados = [
-    {
-      titulo: 'Excel Avanzado para Profesionales',
-      modalidad: 'Online',
-      duracion: '40 horas',
-      sence: true,
-      rating: 4.8,
-      precio: 'Consultar',
-      imagen: '💼'
-    },
-    {
-      titulo: 'Gestión de Proyectos PMI',
-      modalidad: 'Híbrido',
-      duracion: '60 horas',
-      sence: true,
-      rating: 4.9,
-      precio: 'Consultar',
-      imagen: '📊'
-    },
-    {
-      titulo: 'Marketing Digital Estratégico',
-      modalidad: 'Online',
-      duracion: '50 horas',
-      sence: true,
-      rating: 4.7,
-      precio: 'Consultar',
-      imagen: '📱'
-    }
+    { titulo: 'Clínicas Contables', descripcion: 'Formalización, obligaciones tributarias y gestión básica para emprendimientos.', imagen: '📒' },
+    { titulo: 'Construyendo Espacios Seguros', descripcion: 'Prevención del acoso y la violencia en el entorno laboral.', imagen: '🛡️' },
+    { titulo: 'Promoción de Ambientes Laborales Saludables', descripcion: 'Bienestar organizacional, convivencia y gestión de riesgos psicosociales.', imagen: '🌱' }
   ];
 
   return (
@@ -146,35 +122,14 @@ export default function EducacionContinuaPage() {
               className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white"
               variants={fadeInUp}
             >
-              Impulsa tu{' '}
-              <motion.span
-                className="inline-block relative"
-                animate={{
-                  y: [0, -5, 0],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-              >
-                carrera profesional
-                <motion.div
-                  className="absolute -right-8 -top-6"
-                  animate={{ rotate: [0, 15, 0] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <Heart className="w-8 h-8 text-yellow-300" />
-                </motion.div>
-              </motion.span>
+              Impulsa tu desarrollo profesional
             </motion.h1>
 
             <motion.p
               className="text-lg md:text-xl text-white/95 mb-8 max-w-2xl mx-auto"
               variants={fadeInUp}
             >
-              Cursos certificados para tu desarrollo, con horarios flexibles
-              y acceso a nuestra plataforma online 24/7
+              Cursos formativos orientados al desarrollo de conocimientos y habilidades para personas y equipos.
             </motion.p>
 
             <motion.div
@@ -202,7 +157,7 @@ export default function EducacionContinuaPage() {
                     color: 'white',
                     backgroundColor: 'transparent'
                   }}
-                  onClick={() => window.open('https://elpoderdecrear.cl/aulavirtual/', '_blank')}
+                  onClick={() => router.push('/aula-virtual')}
                 >
                   Acceder al Aula Virtual
                   <Play className="ml-2 w-5 h-5" />
@@ -241,7 +196,7 @@ export default function EducacionContinuaPage() {
               Aprende a tu ritmo
             </h2>
             <p className="text-lg max-w-2xl mx-auto" style={{ color: CorporateColors.textSecondary }}>
-              Diseñado para profesionales que buscan crecer
+              Alternativas formativas para personas que buscan actualizar o fortalecer sus conocimientos.
             </p>
           </motion.div>
 
@@ -255,26 +210,26 @@ export default function EducacionContinuaPage() {
             {[
               {
                 icon: Clock,
-                title: 'Horarios Flexibles',
-                description: 'Estudia cuando quieras, donde quieras',
+                title: 'Modalidades de estudio',
+                description: 'Presencial, online o híbrida, según cada programa.',
                 color: CorporateColors.accent
               },
               {
                 icon: Award,
-                title: 'Certificación Oficial',
-                description: 'Validada y reconocida por SENCE',
+                title: 'Certificado de participación',
+                description: 'Se entrega certificado de participación o aprobación, según corresponda.',
                 color: CorporateColors.primary
               },
               {
                 icon: Laptop,
-                title: 'Plataforma 24/7',
-                description: 'Acceso completo al Aula Virtual online',
+                title: 'Acceso a plataforma',
+                description: 'Disponible 24/7 de acuerdo con las condiciones de cada curso.',
                 color: CorporateColors.secondary
               },
               {
                 icon: Users,
-                title: 'Soporte Continuo',
-                description: 'Tutores y especialistas disponibles',
+                title: 'Información y orientación',
+                description: 'Comunicación clara durante las etapas de inscripción y participación.',
                 color: CorporateColors.accent
               }
             ].map((item, idx) => (
@@ -326,7 +281,7 @@ export default function EducacionContinuaPage() {
                 color: CorporateColors.accent
               }}
             >
-              Cursos Populares
+              Cursos disponibles
             </Badge>
             <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: CorporateColors.primary }}>
               Comienza hoy
@@ -348,7 +303,7 @@ export default function EducacionContinuaPage() {
                 >
                   <Card
                     className="overflow-hidden border-2 hover:shadow-xl transition-shadow cursor-pointer"
-                    onClick={() => router.push('/curso-detalle')}
+                    onClick={() => router.push('/contacto')}
                   >
                     {/* Image placeholder */}
                     <div
@@ -359,42 +314,15 @@ export default function EducacionContinuaPage() {
                     </div>
 
                     <div className="p-6">
-                      {curso.sence && (
-                        <Badge
-                          className="mb-3"
-                          style={{
-                            backgroundColor: CorporateColors.primaryLight,
-                            color: CorporateColors.primary
-                          }}
-                        >
-                          <Shield className="w-3 h-3 mr-1" />
-                          SENCE
-                        </Badge>
-                      )}
-
                       <h3 className="font-bold mb-3 text-lg" style={{ color: CorporateColors.textPrimary }}>
                         {curso.titulo}
                       </h3>
-
-                      <div className="flex items-center gap-4 mb-4 text-sm" style={{ color: CorporateColors.textSecondary }}>
-                        <div className="flex items-center gap-1">
-                          <BookOpen className="w-4 h-4" />
-                          {curso.modalidad}
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Clock className="w-4 h-4" />
-                          {curso.duracion}
-                        </div>
-                      </div>
-
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center gap-1">
-                          <Star className="w-4 h-4 fill-current" style={{ color: '#FFA500' }} />
-                          <span className="font-semibold">{curso.rating}</span>
-                        </div>
-                        <span className="font-bold text-lg" style={{ color: CorporateColors.accent }}>
-                          {curso.precio}
-                        </span>
+                      <p className="text-sm mb-4" style={{ color: CorporateColors.textSecondary }}>
+                        {curso.descripcion}
+                      </p>
+                      <div className="flex items-center gap-1 mb-4 text-sm" style={{ color: CorporateColors.textSecondary }}>
+                        <Clock className="w-4 h-4" />
+                        Consultar modalidad y duración
                       </div>
 
                       <Button
@@ -404,7 +332,7 @@ export default function EducacionContinuaPage() {
                           color: 'white'
                         }}
                       >
-                        Inscribirme
+                        Solicitar información
                       </Button>
                     </div>
                   </Card>
@@ -460,7 +388,7 @@ export default function EducacionContinuaPage() {
                 color: CorporateColors.accent
               }}
             >
-              Proceso Simple
+              Cómo participar
             </Badge>
             <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: CorporateColors.primary }}>
               En 3 pasos
@@ -478,20 +406,20 @@ export default function EducacionContinuaPage() {
               {
                 number: '1',
                 icon: BookOpen,
-                title: 'Elige tu curso',
-                description: 'Explora nuestro catálogo y encuentra el curso ideal para ti'
+                title: 'Revisa los cursos',
+                description: 'Conoce las alternativas disponibles y sus condiciones de participación.'
               },
               {
                 number: '2',
                 icon: Play,
-                title: 'Inscríbete',
-                description: 'Proceso rápido online con acceso inmediato a la plataforma'
+                title: 'Solicita información',
+                description: 'Contáctanos para revisar fechas, modalidad, requisitos y disponibilidad.'
               },
               {
                 number: '3',
                 icon: Award,
-                title: 'Certifícate',
-                description: 'Completa el curso y obtén tu certificación oficial'
+                title: 'Participa y certifica',
+                description: 'Al finalizar, se entrega certificado de participación o aprobación, según corresponda.'
               }
             ].map((step, idx) => (
               <motion.div
@@ -546,7 +474,7 @@ export default function EducacionContinuaPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              ¿Listo para comenzar tu transformación?
+              Encuentra una alternativa de formación para ti
             </motion.h2>
             <motion.p
               className="text-lg text-white/90 mb-8"
@@ -555,7 +483,7 @@ export default function EducacionContinuaPage() {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              Explora nuestro catálogo y da el primer paso hacia tu desarrollo profesional
+              Revisa nuestro catálogo y conoce las actividades formativas disponibles.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 20 }}

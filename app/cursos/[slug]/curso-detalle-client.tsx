@@ -9,15 +9,13 @@ import {
   getModuleLessons,
   getEnrollment,
 } from '@/lib/supabase/data';
-import { useCartStore } from '@/lib/stores/cart-store';
 import { useAuthStore } from '@/lib/stores/auth-store';
 import { Course, ModuleWithLessons } from '@/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { ShoppingCart, Clock, DollarSign, BookOpen, Award } from 'lucide-react';
-import { toast } from 'sonner';
+import { Clock, BookOpen } from 'lucide-react';
 import Image from 'next/image';
 
 export default function CourseDetailPage() {
@@ -28,7 +26,6 @@ export default function CourseDetailPage() {
   const [loading, setLoading] = useState(true);
   const [enrolled, setEnrolled] = useState(false);
 
-  const addCourse = useCartStore((state) => state.addCourse);
   const user = useAuthStore((state) => state.user);
 
   useEffect(() => {
@@ -58,19 +55,6 @@ export default function CourseDetailPage() {
 
     fetchCourse();
   }, [params.slug, user]);
-
-  const handleAddToCart = () => {
-    if (!course) return;
-
-    addCourse({
-      id: course.id,
-      title: course.title,
-      price: course.price,
-      image_url: course.image_url,
-    });
-
-    toast.success('Curso agregado al carrito');
-  };
 
   const handleStartCourse = () => {
     if (!user) {
@@ -119,8 +103,6 @@ export default function CourseDetailPage() {
 
           <div>
             <div className="flex items-center gap-2 mb-4">
-              {course.is_sence && <Badge variant="secondary">SENCE</Badge>}
-              <Badge variant="outline">{course.modality}</Badge>
               {course.area && <Badge variant="outline">{course.area}</Badge>}
             </div>
             <h1 className="text-4xl font-bold mb-4">{course.title}</h1>
@@ -129,31 +111,14 @@ export default function CourseDetailPage() {
             )}
           </div>
 
-          {course.instructor_name && (
-            <Card>
-              <CardHeader>
-                <CardTitle>Instructor</CardTitle>
-              </CardHeader>
-              <CardContent className="flex items-center gap-4">
-                {course.instructor_avatar && (
-                  <div className="relative h-16 w-16 rounded-full overflow-hidden">
-                    <Image
-                      src={course.instructor_avatar}
-                      alt={course.instructor_name}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                )}
-                <div>
-                  <p className="font-semibold">{course.instructor_name}</p>
-                  {course.instructor_bio && (
-                    <p className="text-sm text-muted-foreground">{course.instructor_bio}</p>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          )}
+          <Card>
+            <CardHeader>
+              <CardTitle>Certificación</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p>Se entrega certificado de participación o aprobación, según las condiciones definidas para cada actividad formativa.</p>
+            </CardContent>
+          </Card>
 
           {modules.length > 0 && (
             <Card>
@@ -198,21 +163,10 @@ export default function CourseDetailPage() {
 
         <div className="lg:col-span-1">
           <Card className="sticky top-20">
-            <CardHeader>
-              <CardTitle className="text-3xl font-bold">
-                {course.price > 0 ? `$${course.price.toLocaleString()}` : 'Gratis'}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-3">
-                <div className="flex items-center gap-2">
-                  <Clock className="h-5 w-5 text-muted-foreground" />
-                  <span>{course.duration_hours} horas de contenido</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Award className="h-5 w-5 text-muted-foreground" />
-                  <span>Certificado al finalizar</span>
-                </div>
+            <CardContent className="space-y-4 pt-6">
+              <div className="flex items-center gap-2">
+                <Clock className="h-5 w-5 text-muted-foreground" />
+                <span>Consultar modalidad y duración</span>
               </div>
 
               {enrolled ? (
@@ -220,18 +174,9 @@ export default function CourseDetailPage() {
                   Continuar curso
                 </Button>
               ) : (
-                <>
-                  {course.price > 0 ? (
-                    <Button className="w-full" size="lg" onClick={handleAddToCart}>
-                      <ShoppingCart className="mr-2 h-5 w-5" />
-                      Agregar al carrito
-                    </Button>
-                  ) : (
-                    <Button className="w-full" size="lg" onClick={handleStartCourse}>
-                      Comenzar ahora
-                    </Button>
-                  )}
-                </>
+                <Button className="w-full" size="lg" onClick={() => router.push('/contacto')}>
+                  Solicitar información
+                </Button>
               )}
             </CardContent>
           </Card>

@@ -34,21 +34,19 @@ const modalidades = [
     id: 'presencial',
     icon: Users,
     title: 'Presencial',
-    badge: 'Tradicional',
+    badge: 'Aprendizaje presencial',
     badgeColor: '#1E2E8C',
     gradient: 'linear-gradient(135deg, #1E2E8C 0%, #2A3FA8 100%)',
-    description:
-      'La modalidad presencial ofrece la experiencia más inmersiva y efectiva para el aprendizaje. Nuestros relatores certificados facilitan la capacitación directamente en las instalaciones de tu empresa o en nuestros centros de formación.',
+    description: 'En la modalidad presencial, el relator y los participantes comparten un mismo espacio para desarrollar la capacitación, favoreciendo la interacción directa, el intercambio de experiencias y la participación activa.',
     ventajas: [
-      'Interacción directa con el relator y los participantes',
-      'Dinámicas grupales y ejercicios prácticos en tiempo real',
-      'Mayor retención del conocimiento a través de la experiencia directa',
-      'Networking entre los participantes',
-      'Materiales físicos incluidos',
+      'Interacción directa con el relator y los participantes.',
+      'Espacio para consultas e intercambio de experiencias.',
+      'Actividades grupales y ejercicios prácticos, según el programa.',
+      'Posibilidad de trabajar con materiales y recursos de apoyo, cuando corresponda.',
     ],
-    dirigido: 'Empresas que buscan alto impacto en equipos completos, procesos de onboarding, formación técnica con práctica de laboratorio, y capacitaciones que requieren evaluación directa.',
-    location: 'En tus instalaciones o centros propios',
-    duration: 'Desde 8 horas cronológicas',
+    dirigido: 'Personas y equipos que prefieren compartir un espacio de aprendizaje y participar en actividades presenciales acordes a los objetivos de la capacitación.',
+    location: 'Lugar: en instalaciones de la organización solicitante o en un espacio acordado.',
+    duration: 'Duración: según las características de cada programa.',
   },
   {
     id: 'online',
@@ -57,38 +55,36 @@ const modalidades = [
     badge: 'Flexible',
     badgeColor: '#FE6E02',
     gradient: 'linear-gradient(135deg, #FE6E02 0%, #E5722A 100%)',
-    description:
-      'Nuestra plataforma de Aula Virtual permite a los participantes aprender a su propio ritmo desde cualquier lugar. Contenidos multimedia de alta calidad, evaluaciones interactivas y seguimiento de progreso en tiempo real.',
+    description: 'El aula virtual permite participar en actividades de capacitación online y acceder a contenidos de aprendizaje desde un lugar con conexión a internet, de acuerdo con las condiciones de cada programa.',
     ventajas: [
-      'Acceso 24/7 desde cualquier dispositivo',
-      'Avance a ritmo propio sin desplazamientos',
-      'Videos, lecturas y ejercicios interactivos',
-      'Certificado digital al completar el curso',
-      'Soporte del relator vía foro y mensajería',
+      'Accede al aula virtual desde donde estés.',
+      'Organiza tu aprendizaje con flexibilidad.',
+      'Explora contenidos y recursos digitales de apoyo.',
+      'Participa en actividades y evaluaciones online.',
+      'Obtén un certificado de participación o aprobación.',
     ],
     dirigido: 'Trabajadores con horarios variables, equipos distribuidos en distintas regiones, empresas que buscan reducir costos de logística y participantes que prefieren el aprendizaje autónomo.',
     location: 'Desde cualquier lugar con conexión a internet',
-    duration: 'Autoajustable — sin fecha de vencimiento',
+    duration: 'Aprende a tu ritmo',
   },
   {
     id: 'hibrido',
     icon: Layers,
     title: 'Híbrido',
-    badge: 'Recomendado',
+    badge: 'Presencial y online',
     badgeColor: '#10B981',
     gradient: 'linear-gradient(135deg, #1E2E8C 0%, #FE6E02 100%)',
-    description:
-      'La modalidad híbrida combina lo mejor de ambos mundos: sesiones presenciales para los contenidos más prácticos y críticos, complementadas con módulos online que permiten flexibilidad total al participante.',
+    description: 'La modalidad híbrida combina actividades presenciales y online dentro de un mismo programa, integrando distintas formas de participar y aprender según los objetivos y características de la capacitación.',
     ventajas: [
-      'Flexibilidad para adaptar el programa a cada realidad',
-      'Sesiones presenciales para práctica y evaluación',
-      'Módulos online para teoría y refuerzo',
-      'Menor tiempo fuera de la jornada laboral',
-      'Certificación con la misma validez que la modalidad presencial',
+      'Combina encuentros presenciales con actividades online.',
+      'Permite integrar distintos recursos y dinámicas de aprendizaje.',
+      'Considera actividades prácticas, según el diseño del programa.',
+      'Organiza las etapas presenciales y online de acuerdo con cada capacitación.',
+      'Certificado de participación o aprobación, según corresponda.',
     ],
-    dirigido: 'Empresas con equipos numerosos, programas de formación extensos, áreas geográficamente dispersas, y organizaciones que buscan el balance entre costo, tiempo y efectividad.',
-    location: 'Mixto: instalaciones + plataforma online',
-    duration: 'Combinación personalizable según el programa',
+    dirigido: 'Personas y equipos que buscan combinar el encuentro presencial con la comodidad de aprender online.',
+    location: 'Encuentros presenciales y actividades online',
+    duration: 'Espacios para compartir y aprender a distancia',
   },
 ];
 
@@ -128,8 +124,8 @@ export default function ModalidadesPage() {
               Aprende como<br />
               <span style={{ color: '#FE6E02' }}>tú lo necesitas</span>
             </h1>
-            <p className="text-xl text-white/85 max-w-2xl mx-auto leading-relaxed mb-10">
-              Ofrecemos tres modalidades de capacitación para adaptarnos a las necesidades de cada empresa y equipo. Presencial, Online y Híbrido — tú eliges.
+            <p className="text-xl text-white max-w-2xl mx-auto leading-relaxed mb-10">
+              Conoce nuestras alternativas de capacitación presencial, online e híbrida, disponibles según las características de cada programa y las necesidades de sus participantes.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
@@ -163,13 +159,13 @@ export default function ModalidadesPage() {
             viewport={{ once: true }}
           >
             {[
-              { value: '+500', label: 'Empresas capacitadas' },
-              { value: '3', label: 'Modalidades disponibles' },
-              { value: '+8.000', label: 'Personas formadas' },
-              { value: '100%', label: 'Acreditado SENCE' },
+              { value: 'Calidad', label: 'Sistema de gestión certificado bajo NCh 2728:2015.' },
+              { value: 'Relatores', label: 'Profesionales con experiencia en sus áreas de formación.' },
+              { value: 'Pertinencia', label: 'Programas acordes a las necesidades de cada requerimiento.' },
+              { value: 'Acompañamiento', label: 'Comunicación durante el proceso de capacitación.' },
             ].map((stat) => (
               <motion.div key={stat.label} variants={fadeInUp}>
-                <div className="text-3xl font-extrabold mb-1" style={{ color: colors.primary }}>{stat.value}</div>
+                <div className="text-lg md:text-2xl font-extrabold mb-1" style={{ color: colors.primary }}>{stat.value}</div>
                 <div className="text-sm" style={{ color: colors.muted }}>{stat.label}</div>
               </motion.div>
             ))}
@@ -191,7 +187,7 @@ export default function ModalidadesPage() {
               Tres modalidades, un mismo compromiso
             </h2>
             <p className="text-lg max-w-2xl mx-auto" style={{ color: colors.muted }}>
-              Diseñamos cada programa para maximizar la transferencia de conocimiento, adaptándonos a tu realidad operativa.
+              Ofrecemos alternativas de capacitación que consideran las características de cada programa y las necesidades de sus participantes.
             </p>
           </motion.div>
 
@@ -333,7 +329,7 @@ export default function ModalidadesPage() {
                   ['Interacción directa', '✓✓', '—', '✓'],
                   ['Sin desplazamientos', '—', '✓✓', '✓'],
                   ['Práctica presencial', '✓✓', '—', '✓'],
-                  ['Certificado SENCE', '✓', '✓', '✓'],
+                  ['Certificado según programa', '✓', '✓', '✓'],
                   ['Seguimiento de progreso', '✓', '✓✓', '✓✓'],
                 ].map(([feat, pres, online, hibrido], i) => (
                   <tr key={feat} style={{ background: i % 2 === 0 ? '#fff' : colors.bg }}>

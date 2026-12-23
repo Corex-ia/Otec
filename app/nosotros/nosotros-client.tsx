@@ -40,32 +40,32 @@ export default function NosotrosPage() {
     {
       icon: Target,
       title: 'Excelencia Educativa',
-      description: 'Comprometidos con la más alta calidad en contenidos, metodologías y resultados de aprendizaje.'
+      description: 'Trabajamos para desarrollar contenidos y metodologías pertinentes para cada proceso formativo.'
     },
     {
       icon: Heart,
       title: 'Pasión por el Desarrollo',
-      description: 'Creemos en el potencial de cada persona y trabajamos para transformar vidas a través de la educación.'
+      description: 'Promovemos espacios de aprendizaje orientados al desarrollo de personas y organizaciones.'
     },
     {
       icon: Shield,
       title: 'Integridad y Transparencia',
-      description: 'Operamos con total transparencia, cumpliendo rigurosamente todas las normativas y compromisos.'
+      description: 'Actuamos con transparencia y conforme a las normativas aplicables.'
     },
     {
       icon: Zap,
       title: 'Innovación Continua',
-      description: 'Incorporamos constantemente nuevas tecnologías y metodologías para mejorar la experiencia de aprendizaje.'
+      description: 'Buscamos incorporar herramientas y metodologías que aporten a la experiencia de aprendizaje.'
     },
     {
       icon: Users,
       title: 'Compromiso con el Cliente',
-      description: 'Cada empresa es única. Adaptamos nuestras soluciones a las necesidades específicas de cada organización.'
+      description: 'Consideramos las necesidades de cada organización al diseñar nuestras propuestas de capacitación.'
     },
     {
       icon: Globe,
       title: 'Impacto Social',
-      description: 'Contribuimos al desarrollo del país capacitando profesionales que impulsan el crecimiento económico.'
+      description: 'Buscamos contribuir al desarrollo de competencias para el entorno laboral y social.'
     }
   ];
 
@@ -144,7 +144,7 @@ export default function NosotrosPage() {
   const certifications = [
     {
       name: 'OTEC - El poder de Crear',
-      description: 'OTEC certificada bajo estándar de calidad NCh 2728:2015',
+      description: 'OTEC con sistema de gestión de calidad certificado bajo NCh 2728:2015.',
       logo: null
     },
     // { // ATE pausado temporalmente
@@ -303,8 +303,7 @@ export default function NosotrosPage() {
                 Conoce Nuestra Trayectoria Completa
               </h3>
               <p className="text-base mb-6 max-w-2xl mx-auto" style={{ color: CorporateColors.textSecondary }}>
-                Descarga nuestro Ebook con casos reales de empresas que han transformado
-                su capacitación con El Poder de Crear
+                Conozca nuestra trayectoria y experiencias de capacitación.
               </p>
               <Button
                 size="lg"
@@ -315,7 +314,7 @@ export default function NosotrosPage() {
                 }}
               >
                 <BookOpen className="mr-2 w-5 h-5" />
-                Ver Ebook de Casos Reales
+                Conocer nuestra trayectoria
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </Card>
@@ -393,7 +392,7 @@ export default function NosotrosPage() {
               Liderazgo Comprometido
             </h2>
             <p className="text-lg max-w-3xl mx-auto" style={{ color: CorporateColors.textSecondary }}>
-              Profesionales con amplia experiencia en educación, tecnología y gestión
+              Equipo de profesionales que aporta experiencia en educación, tecnología y gestión.
             </p>
           </div>
 
@@ -452,14 +451,14 @@ export default function NosotrosPage() {
               Certificaciones
             </Badge>
             <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: CorporateColors.textPrimary }}>
-              Respaldados por las Mejores Acreditaciones
+              Certificaciones y registros
             </h2>
             <p className="text-lg max-w-3xl mx-auto" style={{ color: CorporateColors.textSecondary }}>
-              Cumplimos con los más altos estándares de calidad y normativa
+              Información sobre nuestras certificaciones y registros vigentes.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+          <div className="grid grid-cols-1 gap-8 max-w-md mx-auto">
             {certifications.map((cert, index) => {
               const [firstLine, secondLine] = cert.name.split(' - ');
               return (
@@ -506,11 +505,10 @@ export default function NosotrosPage() {
         <div className="container mx-auto px-4 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
-              ¿Quieres Conocer Más sobre Nosotros?
+              ¿Quiere conocer más sobre nosotros?
             </h2>
             <p className="text-xl mb-10 text-white opacity-90">
-              Agenda una reunión con nuestro equipo y descubre cómo podemos ayudarte a
-              transformar la capacitación en tu organización.
+              Agende una reunión con nuestro equipo y conozca alternativas de capacitación para su organización.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button

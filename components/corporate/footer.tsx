@@ -113,17 +113,21 @@ export function CorporateFooter() {
                 <Phone className="h-4 w-4 mt-0.5 shrink-0 text-[#FE6E02]" />
                 +56 9 5522 2430
               </a>
+              <a href="tel:+56933801355" className="flex items-start gap-2 text-sm transition-colors" style={{ color: 'rgba(255,255,255,0.65)' }}>
+                <Phone className="h-4 w-4 mt-0.5 shrink-0 text-[#FE6E02]" />
+                +56 9 3380 1355
+              </a>
               <a href="mailto:contacto@elpoderdecrear.cl" className="flex items-start gap-2 text-sm transition-colors" style={{ color: 'rgba(255,255,255,0.65)' }}>
                 <Mail className="h-4 w-4 mt-0.5 shrink-0 text-[#FE6E02]" />
                 contacto@elpoderdecrear.cl
               </a>
               <span className="flex items-start gap-2 text-sm" style={{ color: 'rgba(255,255,255,0.65)' }}>
                 <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-[#FE6E02]" />
-                Santiago, Chile — Cobertura Nacional
+                Edificio Asturias, Rengo 351, Oficina 901, Los Ángeles, Región del Biobío
               </span>
               <span className="flex items-start gap-2 text-sm" style={{ color: 'rgba(255,255,255,0.65)' }}>
                 <Clock className="h-4 w-4 mt-0.5 shrink-0 text-[#FE6E02]" />
-                Lun - Vie: 9:00 - 18:00<br />Soporte 24/7 online
+                Lun–Vie: 9:00–18:00
               </span>
             </div>
           </div>

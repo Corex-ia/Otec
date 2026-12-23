@@ -78,7 +78,7 @@ export default function ContactoPage() {
     {
       icon: Phone,
       title: 'Teléfono',
-      value: '+56 9 5522 2430',
+      value: '+56 9 5522 2430 · +56 9 3380 1355',
       subtitle: 'Horario hábil',
       description: 'Llamada directa con nuestro equipo'
     },
@@ -86,13 +86,13 @@ export default function ContactoPage() {
       icon: Mail,
       title: 'Email',
       value: 'contacto@elpoderdecrear.cl',
-      subtitle: 'Respuesta en 24 hrs hábiles',
+      subtitle: 'Respondemos en horario hábil',
       description: 'Envíanos tu consulta por correo'
     },
     {
       icon: MapPin,
       title: 'Dirección',
-      value: 'Rengo 351 DP 901 Despacho 01',
+      value: 'Rengo 351, Oficina 901',
       subtitle: 'Edificio Asturias, Los Ángeles',
       description: 'Cobertura nacional en todo Chile'
     },
@@ -100,13 +100,13 @@ export default function ContactoPage() {
       icon: Clock,
       title: 'Horario de Atención',
       value: 'Lunes a Viernes',
-      subtitle: '9:00 a 13:00 hrs',
+      subtitle: '9:00 a 18:00 hrs',
       description: 'Atención presencial y remota'
     }
   ];
 
   const officeHours = [
-    { day: 'Lunes - Viernes', hours: '9:00 - 13:00 hrs' },
+    { day: 'Lunes - Viernes', hours: '9:00 - 18:00 hrs' },
     { day: 'Sábados y Domingos', hours: 'Cerrado' }
   ];
 
@@ -193,7 +193,7 @@ export default function ContactoPage() {
                   Envíanos tu consulta
                 </h2>
                 <p className="text-lg" style={{ color: CorporateColors.textSecondary }}>
-                  Completa el formulario y un ejecutivo se contactará contigo en menos de 24 horas
+                  Completa el formulario y un ejecutivo se contactará contigo durante nuestro horario de atención
                 </p>
               </div>
 
@@ -533,20 +533,11 @@ export default function ContactoPage() {
                   </li>
                   <li>
                     <button
-                      onClick={() => router.push('/sence')}
+                      onClick={() => router.push('/ebook')}
                       className="flex items-center gap-2 text-sm hover:opacity-70 transition-opacity"
                       style={{ color: CorporateColors.secondary }}
                     >
-                      → Información SENCE
-                    </button>
-                  </li>
-                  <li>
-                    <button
-                      onClick={() => router.push('/casos')}
-                      className="flex items-center gap-2 text-sm hover:opacity-70 transition-opacity"
-                      style={{ color: CorporateColors.secondary }}
-                    >
-                      → Ver casos de éxito
+                      → Ver experiencias de capacitación
                     </button>
                   </li>
                 </ul>
@@ -567,7 +558,7 @@ export default function ContactoPage() {
               Edificio Asturias, Los Ángeles
             </p>
             <p style={{ color: CorporateColors.textSecondary }}>
-              Rengo 351 DP 901 Despacho 01, Los Ángeles, Región del Biobío
+              Rengo 351, Oficina 901, Los Ángeles, Región del Biobío
             </p>
           </div>
 

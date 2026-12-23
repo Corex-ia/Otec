@@ -331,19 +331,17 @@ export default function EmpresasPage() {
                   Material Comercial
                 </Badge>
                 <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
-                  Casos reales de transformación
+                  Experiencias de capacitación
                 </h2>
                 <p className="text-lg text-white/90 mb-8">
-                  Conoce cómo hemos ayudado a múltiples empresas en Chile a desarrollar
-                  el talento de sus equipos. Resultados medibles, testimonios reales y
-                  metodología comprobada.
+                  Conozca algunas de las actividades formativas que hemos desarrollado y las experiencias compartidas por sus participantes.
                 </p>
                 <ul className="space-y-3 mb-8">
                   {[
-                    'Casos reales en construcción, retail, tecnología y más',
-                    'Resultados cuantitativos y testimonios verificables',
-                    'Metodología paso a paso documentada',
-                    'Modalidades presencial, online e híbrido'
+                    'Temáticas de capacitación abordadas por nuestro equipo.',
+                    'Experiencias de participantes recogidas en encuestas de satisfacción.',
+                    'Actividades desarrolladas para distintas necesidades de formación.',
+                    'Modalidades presencial, online e híbrida, según cada actividad.'
                   ].map((item, idx) => (
                     <motion.li
                       key={idx}
@@ -372,7 +370,7 @@ export default function EmpresasPage() {
                     onClick={() => router.push('/ebook')}
                   >
                     <BookOpen className="w-5 h-5 mr-2" />
-                    Ver Ebook de Casos
+                    Ver experiencias
                     <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </Button>
                   <Button
@@ -405,7 +403,7 @@ export default function EmpresasPage() {
                 >
                   <img
                     src="https://images.unsplash.com/photo-1757405909200-5f19f1f39eae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHxidXNpbmVzcyUyMHN1Y2Nlc3MlMjBjYXNlJTIwc3R1ZHklMjBwcmVzZW50YXRpb24lMjB0ZWFtfGVufDF8fHx8MTc3ODYwMzkzNnww&ixlib=rb-4.1.0&q=80&w=1080"
-                    alt="Casos reales de transformación empresarial"
+                    alt="Experiencias de capacitación"
                     className="w-full h-full object-cover"
                   />
 
@@ -451,8 +449,11 @@ export default function EmpresasPage() {
               Nuestro Proceso
             </Badge>
             <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: CorporateColors.primary }}>
-              Simple y efectivo
+              Cómo acompañamos a su organización
             </h2>
+            <p className="text-lg max-w-2xl mx-auto" style={{ color: CorporateColors.textSecondary }}>
+              Un proceso de trabajo claro, desde la identificación de la necesidad hasta el cierre de la capacitación.
+            </p>
           </motion.div>
 
           <motion.div
@@ -466,26 +467,26 @@ export default function EmpresasPage() {
               {
                 number: '01',
                 icon: Target,
-                title: 'Diagnóstico',
-                description: 'Evaluamos necesidades y objetivos de capacitación'
+                title: 'Levantamiento de requerimiento',
+                description: 'Conversamos para conocer las necesidades, objetivos y características de su organización.'
               },
               {
                 number: '02',
                 icon: FileText,
-                title: 'Propuesta',
-                description: 'Diseñamos programa personalizado con costos'
+                title: 'Propuesta y coordinación',
+                description: 'Preparamos una propuesta de capacitación y coordinamos modalidad, fechas y aspectos necesarios para su ejecución.'
               },
               {
                 number: '03',
                 icon: BookOpen,
-                title: 'Ejecución',
-                description: 'Implementamos con seguimiento continuo'
+                title: 'Ejecución de la capacitación',
+                description: 'Coordinamos el desarrollo del programa junto a relatores y equipos participantes.'
               },
               {
                 number: '04',
                 icon: BarChart3,
-                title: 'Reportes',
-                description: 'Entregamos certificación y resultados'
+                title: 'Cierre del proceso',
+                description: 'Entregamos la documentación correspondiente y mantenemos comunicación para resolver aspectos posteriores al curso.'
               }
             ].map((step, idx) => (
               <motion.div
@@ -639,7 +640,7 @@ export default function EmpresasPage() {
                   </motion.div>
 
                   <p className="text-xs text-center" style={{ color: CorporateColors.textSecondary }}>
-                    * Campos obligatorios. Responderemos en menos de 24 horas hábiles.
+                    * Campos obligatorios. Nos comunicaremos dentro del horario hábil.
                   </p>
                 </form>
               </Card>

@@ -3,7 +3,7 @@ import CursosClient from './cursos-client';
 
 export const metadata: Metadata = {
   title: 'Catálogo de Cursos de Capacitación SENCE | El Poder de Crear',
-  description: 'Explora nuestro catálogo de cursos de capacitación certificados por SENCE en Chile. Liderazgo, gestión, habilidades blandas, tecnología y más. Modalidades presencial, online y blended.',
+  description: 'Explora nuestro catálogo de cursos de capacitación en Chile. Liderazgo, gestión, habilidades blandas, tecnología y más. Modalidades presencial, online y blended.',
   keywords: [
     'cursos SENCE Chile',
     'catálogo capacitación',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Catálogo de Cursos SENCE | El Poder de Crear OTEC',
-    description: 'Cursos de capacitación certificados SENCE en liderazgo, gestión, tecnología y habilidades blandas. Modalidades presencial, online y blended.',
+    description: 'Cursos de capacitación en liderazgo, gestión, tecnología y habilidades blandas. Modalidades presencial, online y blended.',
     type: 'website',
   },
 };

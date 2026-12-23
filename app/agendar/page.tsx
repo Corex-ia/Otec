@@ -35,23 +35,23 @@ const stagger: Variants = {
 const beneficios = [
   {
     icon: Zap,
-    title: 'Diagnóstico personalizado',
-    desc: 'Analizamos las necesidades de capacitación de tu empresa sin costo y sin compromiso.',
+    title: 'Conocemos tu necesidad',
+    desc: 'Conversamos sobre los objetivos y características de tu organización.',
   },
   {
     icon: Shield,
-    title: 'Propuesta a medida',
-    desc: 'Diseñamos un programa adaptado a tu rubro, objetivos y presupuesto disponible.',
+    title: 'Revisamos alternativas',
+    desc: 'Exploramos opciones de capacitación acordes a tu requerimiento.',
   },
   {
     icon: Star,
-    title: 'Asesoría en franquicia SENCE',
-    desc: 'Te orientamos sobre cómo usar la Franquicia Tributaria SENCE para financiar la capacitación.',
+    title: 'Orientación en procesos SENCE',
+    desc: 'Entregamos información sobre requisitos y etapas aplicables, cuando corresponda.',
   },
   {
     icon: CheckCircle,
-    title: 'Sin letra chica',
-    desc: 'Resolvemos todas tus dudas sobre cronograma, certificación, relatores y logística.',
+    title: 'Información clara',
+    desc: 'Aclaramos tus consultas sobre modalidades, certificación y aspectos de la capacitación.',
   },
 ];
 
@@ -118,14 +118,14 @@ export default function AgendarPage() {
           <motion.div variants={fadeInUp}>
             <Badge className="mb-6 text-sm font-semibold px-4 py-1.5 bg-white/20 text-white border-white/30">
               <Calendar className="h-4 w-4 mr-2" />
-              Agenda una Reunión
+              Solicita una reunión
             </Badge>
             <h1 className="text-4xl lg:text-6xl font-extrabold text-white mb-5 leading-tight">
               Hablemos sobre tu<br />
               <span style={{ color: '#ffe0c2' }}>plan de capacitación</span>
             </h1>
-            <p className="text-xl text-white/85 max-w-2xl mx-auto leading-relaxed">
-              Cuéntanos qué necesita tu empresa y un asesor especializado te contactará en menos de 24 horas.
+            <p className="text-xl text-white max-w-2xl mx-auto leading-relaxed">
+              Cuéntanos qué necesita tu organización y nuestro equipo se pondrá en contacto contigo para coordinar una conversación.
             </p>
           </motion.div>
         </div>
@@ -165,7 +165,7 @@ export default function AgendarPage() {
                       ¡Mensaje enviado con éxito!
                     </h3>
                     <p className="text-base mb-2" style={{ color: colors.muted }}>
-                      Te contactaremos en las próximas 24 horas.
+                      Nos pondremos en contacto contigo durante nuestro horario de atención.
                     </p>
                     <p className="text-sm" style={{ color: colors.muted }}>
                       Si tienes urgencia, puedes llamarnos directamente al{' '}
@@ -187,7 +187,7 @@ export default function AgendarPage() {
                         Completa el formulario
                       </h2>
                       <p className="text-sm" style={{ color: colors.muted }}>
-                        Todos los campos son importantes para preparar una propuesta relevante.
+                        Comparte algunos datos y cuéntanos cómo podemos ayudarte.
                       </p>
                     </div>
 
@@ -209,13 +209,12 @@ export default function AgendarPage() {
                         </div>
                         <div>
                           <label className="block text-sm font-semibold mb-1.5" style={{ color: colors.text }}>
-                            Empresa / Organización *
+                            Empresa / Organización (opcional)
                           </label>
                           <Input
                             name="empresa"
                             value={form.empresa}
                             onChange={handleChange}
-                            required
                             placeholder="Nombre de tu empresa"
                             className="border"
                             style={{ borderColor: colors.border }}
@@ -355,8 +354,23 @@ export default function AgendarPage() {
                         <Phone className="h-5 w-5" style={{ color: colors.primary }} />
                       </div>
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: colors.muted }}>Teléfono</p>
+                        <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: colors.muted }}>Contacto comercial — Israel</p>
                         <p className="text-sm font-bold" style={{ color: colors.text }}>+56 9 5522 2430</p>
+                      </div>
+                    </a>
+                    <a
+                      href="tel:+56933801355"
+                      className="flex items-center gap-3 p-3 rounded-xl transition-colors hover:bg-[#EBF0FF]"
+                    >
+                      <div
+                        className="rounded-full p-2.5 shrink-0"
+                        style={{ backgroundColor: colors.lightBg }}
+                      >
+                        <Phone className="h-5 w-5" style={{ color: colors.primary }} />
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: colors.muted }}>Contacto OTEC</p>
+                        <p className="text-sm font-bold" style={{ color: colors.text }}>+56 9 3380 1355</p>
                       </div>
                     </a>
                     <a
@@ -398,10 +412,10 @@ export default function AgendarPage() {
                 >
                   <div className="flex items-center gap-3 mb-2">
                     <MessageSquare className="h-5 w-5" style={{ color: '#FE6E02' }} />
-                    <p className="text-sm font-bold" style={{ color: '#FE6E02' }}>Respuesta garantizada</p>
+                    <p className="text-sm font-bold" style={{ color: '#FE6E02' }}>Estamos para ayudarte</p>
                   </div>
                   <p className="text-sm" style={{ color: colors.text }}>
-                    Respondemos todas las consultas en un máximo de <strong>24 horas hábiles</strong>. Si es urgente, llámanos directamente.
+                    Revisaremos tu solicitud y nos pondremos en contacto contigo durante nuestro horario de atención.
                   </p>
                 </Card>
               </motion.div>
@@ -414,10 +428,10 @@ export default function AgendarPage() {
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <Users className="h-5 w-5" style={{ color: colors.primary }} />
-                    <p className="text-sm font-bold" style={{ color: colors.text }}>Para grupos de cualquier tamaño</p>
+                    <p className="text-sm font-bold" style={{ color: colors.text }}>Capacitación para tu equipo</p>
                   </div>
                   <p className="text-sm" style={{ color: colors.muted }}>
-                    Trabajamos con empresas desde 5 hasta más de 500 participantes. Siempre con la misma calidad y dedicación.
+                    Conversemos sobre las necesidades de tu organización y la cantidad de personas que deseas capacitar.
                   </p>
                 </Card>
               </motion.div>
@@ -440,7 +454,7 @@ export default function AgendarPage() {
               ¿Por qué agendar una reunión?
             </h2>
             <p className="text-base" style={{ color: colors.muted }}>
-              Una conversación de 30 minutos puede transformar el plan de capacitación de tu empresa.
+              Una conversación para conocer tus necesidades y revisar alternativas de capacitación para tu organización.
             </p>
           </motion.div>
 

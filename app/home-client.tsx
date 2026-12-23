@@ -70,44 +70,44 @@ function GalleryCarousel() {
     {
       type: 'image',
       url: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=600&fit=crop',
-      title: 'Capacitación en Liderazgo Estratégico',
-      description: 'Programa ejecutivo para mandos medios - Ministerio de Agricultura',
-      category: 'Liderazgo'
-    },
-    {
-      type: 'image',
-      url: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&h=600&fit=crop',
-      title: 'Taller de Innovación Digital',
-      description: 'Transformación digital para equipos públicos - DGAC',
-      category: 'Tecnología'
-    },
-    {
-      type: 'image',
-      url: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&h=600&fit=crop',
-      title: 'Programa de Trabajo en Equipo',
-      description: 'Fortalecimiento de equipos de alto rendimiento - SERNAMEG',
-      category: 'Soft Skills'
-    },
-    {
-      type: 'image',
-      url: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1200&h=600&fit=crop',
-      title: 'Gestión de Proyectos',
-      description: 'Metodologías ágiles aplicadas al sector público - Senado de Chile',
+      title: 'Clínicas Contables',
+      description: 'Formalización, obligaciones tributarias y gestión básica para emprendimientos.',
       category: 'Gestión'
     },
     {
       type: 'image',
+      url: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&h=600&fit=crop',
+      title: 'Construyendo Espacios Seguros',
+      description: 'Prevención del acoso y la violencia en el entorno laboral.',
+      category: 'Prevención'
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&h=600&fit=crop',
+      title: 'Promoción de Ambientes Laborales Saludables',
+      description: 'Bienestar organizacional, convivencia y gestión de riesgos psicosociales.',
+      category: 'Bienestar'
+    },
+    {
+      type: 'image',
+      url: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1200&h=600&fit=crop',
+      title: 'Elaboración y Comercialización de Agroprocesados',
+      description: 'Producción, normativa sanitaria y comercialización de alimentos.',
+      category: 'Oficios'
+    },
+    {
+      type: 'image',
       url: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&h=600&fit=crop',
-      title: 'Campus Virtual en Acción',
-      description: 'Plataforma e-learning implementada - Programa Familias',
-      category: 'E-Learning'
+      title: 'Técnicas Básicas de Repostería',
+      description: 'Elaboración y decoración de tortas y masas.',
+      category: 'Oficios'
     },
     {
       type: 'image',
       url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200&h=600&fit=crop',
-      title: 'Certificación de Participantes',
-      description: 'Entrega de certificados SENCE - Municipalidad de Santa Bárbara',
-      category: 'Certificación'
+      title: 'Eficiencia Energética y Energías Renovables',
+      description: 'Uso eficiente de recursos y prácticas sostenibles en organizaciones.',
+      category: 'Sostenibilidad'
     }
   ];
 
@@ -179,7 +179,7 @@ function GalleryCarousel() {
             className="text-lg md:text-xl max-w-3xl mx-auto"
             style={{ color: CorporateColors.textSecondary }}
           >
-            Conoce algunos de los programas de capacitación que hemos ejecutado exitosamente para instituciones públicas y empresas privadas
+            Conozca algunas de las temáticas de capacitación desarrolladas por nuestro equipo.
           </p>
         </motion.div>
 
@@ -407,32 +407,32 @@ function InstructorsSection() {
   const requirements = [
     {
       icon: GraduationCap,
-      title: 'Formación Académica Formal',
-      description: 'Título profesional acreditado, complementado con diplomados, magíster y/o doctorado según el área de especialización.',
+      title: 'Formación académica',
+      description: 'Título profesional y estudios de especialización acordes al área de formación, según corresponda.',
       color: CorporateColors.primary
     },
     {
       icon: TrendingUp,
-      title: 'Especialización Técnica Actualizada',
-      description: 'Formación continua en cursos, seminarios y certificaciones que aseguran dominio técnico vigente en su disciplina.',
+      title: 'Actualización técnica',
+      description: 'Formación continua y actualización de conocimientos en su área de especialización.',
       color: CorporateColors.secondary
     },
     {
       icon: Users,
-      title: 'Competencias Transversales',
-      description: 'Habilidades comunicacionales, liderazgo pedagógico y capacidad de trabajo colaborativo, fundamentales para procesos formativos efectivos.',
+      title: 'Competencias pedagógicas',
+      description: 'Habilidades para facilitar aprendizaje claro y participativo.',
       color: CorporateColors.accent
     },
     {
       icon: Award,
-      title: 'Experiencia Profesional Comprobable',
-      description: 'Trayectoria laboral demostrable en el área de desempeño, garantizando enfoque práctico y aplicado.',
+      title: 'Experiencia profesional',
+      description: 'Trayectoria laboral vinculada al área de desempeño, que aporta una perspectiva práctica a la formación.',
       color: '#4A90E2'
     },
     {
       icon: BookOpen,
-      title: 'Experiencia en Relatoría',
-      description: 'Experiencia acreditable en ejecución de cursos de capacitación, con enfoque en resultados de aprendizaje y transferencia al puesto de trabajo.',
+      title: 'Experiencia en relatoría',
+      description: 'Experiencia en la ejecución de actividades de capacitación, orientadas al aprendizaje y a la aplicación de contenidos en el contexto laboral.',
       color: '#E63E96'
     }
   ];
@@ -441,19 +441,19 @@ function InstructorsSection() {
     {
       icon: Award,
       title: 'OTEC acreditada',
-      description: 'Procesos respaldados por Sistema de Gestión de Calidad certificado NCh 2728:2015.',
+      description: 'Procesos respaldados por un sistema de gestión de calidad certificado bajo NCh 2728:2015.',
       color: CorporateColors.primary
     },
     {
       icon: Star,
-      title: 'Relatores expertos',
-      description: 'Facilitadores con experiencia comprobable y enfoque práctico.',
+      title: 'Relatores especializados',
+      description: 'Facilitadores con experiencia profesional y enfoque aplicado.',
       color: CorporateColors.accent
     },
     {
       icon: Smile,
-      title: 'Alta satisfacción',
-      description: 'Valoración consistentemente positiva de participantes en nuestras capacitaciones.',
+      title: 'Capacitación pertinente',
+      description: 'Programas ajustados a objetivos, participantes y contexto de cada requerimiento.',
       color: CorporateColors.secondary
     }
   ];
@@ -484,16 +484,7 @@ function InstructorsSection() {
           className="text-center mb-16"
           variants={fadeInUp}
         >
-          <Badge
-            className="mb-4 text-sm px-4 py-2"
-            style={{
-              background: `linear-gradient(135deg, ${CorporateColors.gradientStart} 0%, ${CorporateColors.accent} 100%)`,
-              color: 'white',
-              border: 'none'
-            }}
-          >
-            Excelencia Académica
-          </Badge>
+
 
           <h2
             className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
@@ -506,7 +497,7 @@ function InstructorsSection() {
             className="text-lg md:text-xl max-w-3xl mx-auto"
             style={{ color: CorporateColors.textSecondary }}
           >
-            En OTEC El Poder de Crear contamos con un cuerpo académico seleccionado bajo criterios técnicos y de calidad, garantizando una experiencia formativa rigurosa y alineada con la normativa vigente.
+            Nuestros relatores son profesionales seleccionados según criterios técnicos y de calidad, que aportan su experiencia y conocimientos para acompañar el aprendizaje en cada actividad de capacitación.
           </p>
         </motion.div>
 
@@ -672,14 +663,14 @@ function InstructorsSection() {
               className="text-2xl md:text-3xl font-bold mb-3"
               style={{ color: CorporateColors.primary }}
             >
-              ¿Por qué confiar en nuestro equipo?
+              Respaldo y experiencia para su próxima capacitación
             </h3>
 
             <p
               className="text-base md:text-lg"
               style={{ color: CorporateColors.textSecondary }}
             >
-              Respaldo, experiencia y resultados para su próxima capacitación.
+              Una propuesta orientada a acompañar el aprendizaje desde la planificación hasta el cierre de cada actividad.
             </p>
           </div>
 
@@ -906,13 +897,7 @@ export default function NewHomePageDynamic() {
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.5, duration: 0.6 }}
                 >
-                  Somos un Organismo Técnico de Capacitación
-                  (OTEC) certificado bajo la Norma Chilena NCh
-                  2728:2015, especializado en el desarrollo de
-                  competencias laborales para empresas y
-                  personas, mediante programas de capacitación
-                  alineados a la normativa vigente y a las
-                  necesidades reales del entorno laboral.
+                  Somos un Organismo Técnico de Capacitación (OTEC) certificado bajo la Norma Chilena NCh 2728:2015, especializado en el desarrollo de competencias laborales para empresas y personas, mediante experiencias formativas claras, prácticas y pertinentes.
                 </motion.p>
 
                 {/* CTA Buttons */}
@@ -977,9 +962,9 @@ export default function NewHomePageDynamic() {
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-2 mx-auto" style={{ backgroundColor: "rgba(255, 107, 53, 0.3)" }}>
                       <Star className="w-5 h-5" style={{ color: "#FF6B35" }} />
                     </div>
-                    <div className="text-base font-bold text-white text-center mb-0.5 leading-tight">Alta Satisfacción</div>
-                    <div className="text-xs text-white/80 text-center leading-tight mb-1">Valoración positiva</div>
-                    <div className="text-xs text-white/70 text-center leading-tight">Relatores especializados</div>
+                    <div className="text-base font-bold text-white text-center mb-0.5 leading-tight">Capacitación pertinente</div>
+                    <div className="text-xs text-white/80 text-center leading-tight mb-1">Programas ajustados</div>
+                    <div className="text-xs text-white/70 text-center leading-tight">A cada requerimiento</div>
                   </motion.div>
 
                   <motion.div className="flex-1 p-4 rounded-2xl shadow-xl"
@@ -990,8 +975,8 @@ export default function NewHomePageDynamic() {
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-2 mx-auto" style={{ backgroundColor: "rgba(107, 92, 231, 0.3)" }}>
                       <Users className="w-5 h-5" style={{ color: "#111298" }} />
                     </div>
-                    <div className="text-base font-bold text-white text-center mb-0.5 leading-tight">Soporte Continuo</div>
-                    <div className="text-xs text-white/80 text-center leading-tight">Acompañamiento permanente</div>
+                    <div className="text-base font-bold text-white text-center mb-0.5 leading-tight">Acompañamiento</div>
+                    <div className="text-xs text-white/80 text-center leading-tight">Comunicación clara</div>
                   </motion.div>
                 </div>
 
@@ -1073,19 +1058,13 @@ export default function NewHomePageDynamic() {
                 className="text-4xl md:text-5xl font-bold mb-4"
                 style={{ color: CorporateColors.textPrimary }}
               >
-                Capacitación Diseñada para{" "}
-                <span
-                  style={{ color: CorporateColors.primary }}
-                >
-                  Tu Éxito
-                </span>
+                Capacitación diseñada para sus necesidades
               </h2>
               <p
                 className="text-xl max-w-3xl mx-auto"
                 style={{ color: CorporateColors.textSecondary }}
               >
-                Programas flexibles que se adaptan a tus
-                necesidades
+                Programas flexibles que se adaptan a los objetivos y características de cada grupo.
               </p>
             </motion.div>
           </div>
@@ -1152,49 +1131,49 @@ export default function NewHomePageDynamic() {
                   {[
                     {
                       icon: Target,
-                      title: "Diagnóstico y Planificación",
+                      title: "Diagnóstico y planificación",
                       description:
-                        "Analizamos las necesidades de tu equipo y diseñamos un plan de capacitación a medida.",
+                        "Revisamos las necesidades de capacitación y definimos una propuesta acorde al requerimiento.",
                       color: CorporateColors.purple,
                       bgColor: "rgba(155, 109, 255, 0.1)",
                     },
                     {
                       icon: GraduationCap,
-                      title: "Ejecución de Programas",
+                      title: "Ejecución de programas",
                       description:
-                        "Implementamos cursos con relatores expertos en modalidad presencial, online o blended.",
+                        "Implementamos cursos presenciales, online o híbridos, según cada programa.",
                       color: CorporateColors.accent,
                       bgColor: "rgba(255, 140, 66, 0.1)",
                     },
                     {
                       icon: Shield,
-                      title: "Acompañamiento en procesos SENCE",
+                      title: "Orientación en procesos SENCE",
                       description:
-                        "Orientamos y acompañamos a empresas y personas en los requisitos y etapas del proceso SENCE, conforme a la normativa vigente.",
+                        "Entregamos orientación sobre requisitos y etapas aplicables, cuando corresponda.",
                       color: CorporateColors.blue,
                       bgColor: "rgba(74, 144, 226, 0.1)",
                     },
                     {
                       icon: TrendingUp,
-                      title: "Medición de Resultados",
+                      title: "Evaluación del proceso",
                       description:
-                        "Evaluamos el impacto de la capacitación con indicadores claros y reportes detallados.",
+                        "Consideramos instancias de evaluación de acuerdo con los objetivos definidos.",
                       color: CorporateColors.pink,
                       bgColor: "rgba(230, 62, 150, 0.1)",
                     },
                     {
                       icon: Users,
-                      title: "Acompañamiento Continuo",
+                      title: "Acompañamiento",
                       description:
-                        "Equipo dedicado disponible para resolver dudas y apoyar en todo momento.",
+                        "Mantenemos una comunicación clara durante las etapas de la capacitación.",
                       color: CorporateColors.purple,
                       bgColor: "rgba(155, 109, 255, 0.1)",
                     },
                     {
                       icon: CheckCircle,
-                      title: "Certificación Oficial",
+                      title: "Certificación",
                       description:
-                        "Entrega de certificados con validez nacional avalados por SENCE.",
+                        "Se entrega certificado de participación o aprobación, según corresponda a cada programa.",
                       color: CorporateColors.accent,
                       bgColor: "rgba(255, 140, 66, 0.1)",
                     },
@@ -1318,9 +1297,9 @@ export default function NewHomePageDynamic() {
                       {[
                         "Inscripción flexible",
                         "Horarios adaptables",
-                        "Certificación oficial",
+                        "Certificado de participación o aprobación, según corresponda.",
                         "Metodología práctica",
-                        "Acceso a plataforma 24/7",
+                        "Acceso a plataforma según las condiciones de cada curso",
                       ].map((item, i) => (
                         <li
                           key={i}
@@ -1449,21 +1428,6 @@ export default function NewHomePageDynamic() {
         </div>
       </motion.section>
 
-      {/* INSTITUCIONES QUE HAN CONFIADO EN NOSOTROS */}
-      <section className="py-16 overflow-hidden" style={{ backgroundColor: 'white', borderTop: '1px solid #E5E7EB', borderBottom: '1px solid #E5E7EB' }}>
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="text-center mb-10">
-            <span className="inline-block px-4 py-1.5 rounded-full text-sm font-semibold mb-3" style={{ backgroundColor: CorporateColors.primaryLight, color: CorporateColors.primary }}>Instituciones que confían en nosotros</span>
-            <h2 className="text-2xl font-bold" style={{ color: CorporateColors.textPrimary }}>Presencia en todo Chile</h2>
-          </div>
-          <div className="flex flex-wrap justify-center gap-4">
-            {['Min. Bienes Nacionales','Min. Agricultura','Min. Transportes','Senado de Chile','DGAC Chile','SERNAMEG','M. Santa Bárbara','M. Navidad','Dipreca','Aduanas','FFAA','SEREMI','Punta Arenas','Programa Familias'].map((name) => (
-              <div key={name} className="px-5 py-3 rounded-xl text-sm font-medium border" style={{ backgroundColor: CorporateColors.bgLight, color: CorporateColors.textSecondary, borderColor: CorporateColors.border }}>{name}</div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* SOMOS PROVEEDORES DEL ESTADO */}
       <motion.section
         className="py-16 border-y"
@@ -1505,7 +1469,7 @@ export default function NewHomePageDynamic() {
                 className="text-lg md:text-xl mb-6"
                 style={{ color: CorporateColors.textSecondary }}
               >
-                Organismo Técnico de Capacitación certificado y acreditado para brindar servicios de formación a instituciones públicas y organismos estatales en Chile.
+                Organismo Técnico de Capacitación que ofrece procesos formativos para instituciones y organismos públicos, según sus requerimientos.
               </p>
               <div className="flex flex-wrap justify-center gap-6 mt-8">
                 <div className="flex items-center gap-2">
@@ -1518,7 +1482,11 @@ export default function NewHomePageDynamic() {
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-5 h-5" style={{ color: CorporateColors.accent }} />
-                  <span style={{ color: CorporateColors.textSecondary }}>Experiencia en sector público</span>
+                  <span style={{ color: CorporateColors.textSecondary }}>Experiencia en el sector público</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="w-5 h-5" style={{ color: CorporateColors.accent }} />
+                  <span style={{ color: CorporateColors.textSecondary }}>Programas que se adaptan a requerimientos institucionales</span>
                 </div>
               </div>
             </motion.div>

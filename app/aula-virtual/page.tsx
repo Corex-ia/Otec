@@ -355,7 +355,6 @@ export default function LumenDashboard() {
         </section>
       )}
     </div>
-    </div>
       <MobileBottomNav type="aula" />
     </div>
   );

@@ -309,7 +309,11 @@ export function CorporateHeader() {
                 <Phone className="h-3 w-3" />
                 +56 9 5522 2430
               </a>
-              <a href="mailto:contacto@elpoderdecrear.cl" className="flex items-center gap-1.5 hover:text-white transition-colors">
+              <a href="tel:+56933801355" className="flex items-center gap-1.5 hover:text-white transition-colors">
+                <Phone className="h-3 w-3" />
+                +56 9 3380 1355
+              </a>
+              <a href="mailto:contacto@elpoderdecrear.cl" className="hidden sm:flex items-center gap-1.5 hover:text-white transition-colors">
                 <Mail className="h-3 w-3" />
                 contacto@elpoderdecrear.cl
               </a>

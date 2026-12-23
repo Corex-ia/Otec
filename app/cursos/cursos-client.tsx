@@ -8,8 +8,6 @@ import { getPublishedCourses, CourseDoc } from '@/lib/supabase/data';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Clock, Users, ArrowRight, Search, SlidersHorizontal, X, Building2, User } from 'lucide-react';
-import { useCartStore } from '@/lib/stores/cart-store';
-import { toast } from 'sonner';
 
 type Audience = 'todos' | 'b2c' | 'b2b';
 type Modality = 'todos' | 'online' | 'presencial' | 'hibrido';
@@ -25,38 +23,6 @@ const MODALITY_LABELS: Record<string, string> = {
 };
 
 function CourseCard({ course, audience }: { course: CourseDoc; audience: Audience }) {
-  const addCourse = useCartStore((state) => state.addCourse);
-
-  const handleAddToCart = () => {
-    addCourse({
-      id: course.id,
-      title: course.title,
-      price: course.price,
-    });
-    toast.success(`"${course.title}" agregado al carrito`);
-  };
-
-  const modalityColor: Record<string, string> = {
-    online: '#1E2E8C',
-    Online: '#1E2E8C',
-    presencial: '#FE6E02',
-    Presencial: '#FE6E02',
-    hibrido: '#059669',
-    Híbrido: '#059669',
-  };
-
-  const modalityBg: Record<string, string> = {
-    online: '#EBF0FF',
-    Online: '#EBF0FF',
-    presencial: '#FFF3E8',
-    Presencial: '#FFF3E8',
-    hibrido: '#ECFDF5',
-    Híbrido: '#ECFDF5',
-  };
-
-  const color = modalityColor[course.modality] ?? '#1E2E8C';
-  const bg = modalityBg[course.modality] ?? '#EBF0FF';
-
   return (
     <div
       className="rounded-2xl border overflow-hidden hover:shadow-lg transition-all group flex flex-col"
@@ -84,23 +50,6 @@ function CourseCard({ course, audience }: { course: CourseDoc; audience: Audienc
       )}
 
       <div className="p-5 flex flex-col flex-1">
-        <div className="flex items-center gap-2 mb-3">
-          {course.is_sence && (
-            <span
-              className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"
-              style={{ background: '#ECFDF5', color: '#059669' }}
-            >
-              SENCE
-            </span>
-          )}
-          <span
-            className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"
-            style={{ background: bg, color }}
-          >
-            {MODALITY_LABELS[course.modality] ?? course.modality}
-          </span>
-        </div>
-
         <h3 className="font-bold text-sm leading-snug mb-2 line-clamp-2 flex-1" style={{ color: '#0D1A4A' }}>
           {course.title}
         </h3>
@@ -111,43 +60,17 @@ function CourseCard({ course, audience }: { course: CourseDoc; audience: Audienc
           </p>
         )}
 
-        <div className="flex items-center gap-3 mb-4" style={{ color: '#7A8AB0' }}>
-          <div className="flex items-center gap-1 text-xs">
-            <Clock className="h-3.5 w-3.5" />
-            <span>{course.duration_hours}h</span>
-          </div>
+        <div className="flex items-center gap-1 mb-4 text-xs" style={{ color: '#7A8AB0' }}>
+          <Clock className="h-3.5 w-3.5" />
+          <span>Consultar modalidad y duración</span>
         </div>
 
-        <div className="border-t pt-4 flex items-center justify-between" style={{ borderColor: '#C8D3EE' }}>
-          <div>
-            {course.price > 0 ? (
-              <span className="text-base font-bold" style={{ color: '#0D1A4A' }}>
-                ${course.price.toLocaleString('es-CL')}
-              </span>
-            ) : (
-              <span className="text-sm font-semibold" style={{ color: '#059669' }}>Consultar precio</span>
-            )}
-          </div>
-          {audience === 'b2b' ? (
-            <Link href="/contacto">
-              <Button
-                size="sm"
-                className="text-xs font-semibold text-white"
-                style={{ background: '#FE6E02', boxShadow: '0 2px 8px rgba(255,140,66,0.3)' }}
-              >
-                Cotizar
-              </Button>
-            </Link>
-          ) : (
-            <Button
-              size="sm"
-              onClick={handleAddToCart}
-              className="text-xs font-semibold text-white"
-              style={{ background: '#1E2E8C', boxShadow: '0 2px 8px rgba(93,63,211,0.3)' }}
-            >
-              Inscribirme
+        <div className="border-t pt-4 flex justify-end" style={{ borderColor: '#C8D3EE' }}>
+          <Link href="/contacto">
+            <Button size="sm" className="text-xs font-semibold text-white" style={{ background: audience === 'b2b' ? '#FE6E02' : '#1E2E8C' }}>
+              {audience === 'b2b' ? 'Cotizar' : 'Solicitar información'}
             </Button>
-          )}
+          </Link>
         </div>
       </div>
     </div>
@@ -163,7 +86,7 @@ function CursosContent() {
   // Read filters from URL — persists across navigation
   const audience = (searchParams.get('audiencia') as Audience) ?? 'todos';
   const modality = (searchParams.get('modalidad') as Modality) ?? 'todos';
-  const senceOnly = searchParams.get('sence') === '1';
+  const senceOnly = false;
   const search = searchParams.get('q') ?? '';
 
   const setParam = (key: string, value: string | null) => {
@@ -178,7 +101,6 @@ function CursosContent() {
 
   const setAudience = (v: Audience) => setParam('audiencia', v);
   const setModality = (v: Modality) => setParam('modalidad', v);
-  const setSenceOnly = (v: boolean) => setParam('sence', v ? '1' : null);
   const setSearch = (v: string) => setParam('q', v);
 
   const clearFilters = () => {
@@ -234,8 +156,7 @@ function CursosContent() {
               <span style={{ color: '#FE6E02' }}>próximo curso</span>
             </h1>
             <p className="text-base text-white/80 leading-relaxed max-w-2xl">
-              Más de 70 cursos certificados SENCE en modalidades presencial, online e híbrida.
-              Para personas y empresas.
+              Revisa las actividades formativas disponibles y conoce sus principales características. Para personas y empresas.
             </p>
           </div>
         </div>
@@ -297,17 +218,6 @@ function CursosContent() {
                   {m === 'todos' ? 'Todas las modalidades' : m === 'hibrido' ? 'Híbrido' : m.charAt(0).toUpperCase() + m.slice(1)}
                 </button>
               ))}
-              <button
-                onClick={() => setSenceOnly(!senceOnly)}
-                className="text-xs font-medium px-3 py-1.5 rounded-full border transition-all"
-                style={{
-                  background: senceOnly ? '#059669' : '#fff',
-                  borderColor: senceOnly ? '#059669' : '#C8D3EE',
-                  color: senceOnly ? '#fff' : '#3A4A7A',
-                }}
-              >
-                Solo SENCE
-              </button>
             </div>
           </div>
         </div>
@@ -327,7 +237,7 @@ function CursosContent() {
                 </p>
                 <p className="text-xs" style={{ color: '#3A4A7A' }}>
                   Los cursos se cotizarán para grupos. Los precios y condiciones se personalizan según tu equipo y necesidades.
-                  Hacemos click en "Cotizar" para solicitar una propuesta con beneficios SENCE incluidos.
+                  Hacemos click en "Cotizar" para solicitar una propuesta.
                 </p>
               </div>
               <Link href="/empresas">
@@ -407,7 +317,7 @@ function CursosContent() {
               ¿Buscas capacitación para tu empresa?
             </h2>
             <p className="text-white/80 mb-6 max-w-xl mx-auto">
-              Programas a medida, descuentos por volumen y gestión completa de franquicia SENCE.
+              Diseñamos programas de capacitación según las necesidades de tu organización, con gestión integral y procesos respaldados por un sistema de gestión de calidad certificado bajo la norma NCh 2728:2015.
             </p>
             <Button
               size="lg"

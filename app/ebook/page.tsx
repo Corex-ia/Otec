@@ -7,15 +7,15 @@ import Link from 'next/link';
 /* ─── Datos del folleto ─────────────────────────────────── */
 
 const casos = [
-  { titulo: 'Educación Ambiental', entidad: 'Subsecretaría FF.AA. / Estado Verde', participantes: 60, horas: 4 },
-  { titulo: 'Eficiencia Energética', entidad: 'Senado de Chile', participantes: 26, horas: 12 },
-  { titulo: 'Elaboración Agroprocesados', entidad: 'Municipalidad de Santa Bárbara', participantes: 15, horas: 16 },
-  { titulo: 'Gestión y Marketing', entidad: 'Municipalidad de Nacimiento', participantes: 16, horas: 16 },
-  { titulo: 'Bienestar Socioemocional', entidad: 'DAEM Santa Bárbara', participantes: 40, horas: 8 },
-  { titulo: 'Primeros Auxilios y RCP', entidad: 'Municipalidad Los Ángeles', participantes: 8, horas: 6 },
-  { titulo: 'Gestión Ambiental', entidad: 'Serv. Local Puerto Cordillera', participantes: 20, horas: 8 },
-  { titulo: 'Mosaico y Muralismo', entidad: 'Municipalidad de Nacimiento', participantes: 16, horas: 8 },
-  { titulo: 'Manejo del Duelo', entidad: 'Municipalidad de Yungay', participantes: 9, horas: 8 },
+  { titulo: 'Educación Ambiental', horas: 4 },
+  { titulo: 'Eficiencia Energética', horas: 12 },
+  { titulo: 'Elaboración Agroprocesados', horas: 16 },
+  { titulo: 'Gestión y Marketing', horas: 16 },
+  { titulo: 'Bienestar Socioemocional', horas: 8 },
+  { titulo: 'Primeros Auxilios y RCP', horas: 6 },
+  { titulo: 'Gestión Ambiental', horas: 8 },
+  { titulo: 'Mosaico y Muralismo', horas: 8 },
+  { titulo: 'Manejo del Duelo', horas: 8 },
 ];
 
 const slides = [
@@ -33,7 +33,7 @@ const slides = [
   },
   {
     id: 'casos',
-    label: 'Casos de Éxito',
+    label: 'Experiencias',
     bgColor: '#F8F7FF',
     textColor: '#0D1A4A',
   },
@@ -117,19 +117,15 @@ function PageCasos() {
   return (
     <div className="flex flex-col h-full p-8">
       <div className="mb-4">
-        <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#FE6E02' }}>Casos de</span>
-        <h2 className="text-2xl font-bold" style={{ color: '#111298' }}>Éxito</h2>
-        <p className="text-xs mt-1" style={{ color: '#7A8AB0' }}>Instituciones que confían en nosotros</p>
+        <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#FE6E02' }}>Experiencias de</span>
+        <h2 className="text-2xl font-bold" style={{ color: '#111298' }}>Capacitación</h2>
+        <p className="text-xs mt-1" style={{ color: '#7A8AB0' }}>Temáticas desarrolladas por nuestro equipo</p>
       </div>
       <div className="flex flex-col gap-2 overflow-auto flex-1 pr-1">
         {casos.map((c, i) => (
           <div key={i} className="flex items-center gap-3 p-2.5 rounded-xl" style={{ background: i % 2 === 0 ? '#EBF0FF' : '#FFF4EE', border: `1px solid ${i % 2 === 0 ? '#C8D3EE' : '#FFD5B0'}` }}>
-            <div className="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold" style={{ background: i % 2 === 0 ? '#111298' : '#FE6E02' }}>
-              {c.participantes}
-            </div>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold truncate" style={{ color: '#0D1A4A' }}>{c.titulo}</p>
-              <p className="text-xs truncate" style={{ color: '#7A8AB0' }}>{c.entidad}</p>
             </div>
             <div className="flex-shrink-0">
               <span className="text-xs font-bold px-2 py-0.5 rounded-full" style={{ background: '#111298', color: '#fff' }}>{c.horas}h</span>
