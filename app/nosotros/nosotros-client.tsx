@@ -490,6 +490,19 @@ export default function NosotrosPage() {
                   <p className="text-sm" style={{ color: CorporateColors.textSecondary }}>
                     {cert.description}
                   </p>
+                  <div className="mt-5 flex flex-col gap-2">
+                    {[
+                      { href: '/certificados/certificado-nch2728.pdf', label: 'Certificado NCh 2728:2015' },
+                      { href: '/certificados/certificado-vigencia-sence.pdf', label: 'Certificado de vigencia SENCE' },
+                    ].map((doc) => (
+                      <Button key={doc.href} asChild variant="outline">
+                        <a href={doc.href} target="_blank" rel="noopener noreferrer">
+                          <Award className="w-4 h-4 mr-2" />
+                          {doc.label}
+                        </a>
+                      </Button>
+                    ))}
+                  </div>
                 </Card>
               );
             })}

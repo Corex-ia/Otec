@@ -947,6 +947,15 @@ export default function NewHomePageDynamic() {
                     </Button>
                   </motion.div>
                 </motion.div>
+                <a
+                  href="/certificados/certificado-nch2728.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-white underline underline-offset-4"
+                >
+                  <Award className="w-4 h-4" />
+                  Ver certificado NCh 2728:2015
+                </a>
               </div>
 
               {/* Cards Flotantes — flex 3 filas: [top row] [logo] [bottom row] */}
@@ -1489,6 +1498,16 @@ export default function NewHomePageDynamic() {
                   <span style={{ color: CorporateColors.textSecondary }}>Programas que se adaptan a requerimientos institucionales</span>
                 </div>
               </div>
+              <a
+                href="/certificados/certificado-habilidad-proveedor.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 mt-6 text-sm font-semibold underline underline-offset-4"
+                style={{ color: CorporateColors.primary }}
+              >
+                <Shield className="w-4 h-4" />
+                Ver certificado de habilidad en el Registro de Proveedores
+              </a>
             </motion.div>
           </div>
         </div>
