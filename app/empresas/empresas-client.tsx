@@ -1,5 +1,7 @@
 'use client';
 import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { createClient } from '@/lib/supabase/client';
 import { motion } from 'motion/react';
 import {
   Building2, Target, Users, FileText, CheckCircle,
@@ -37,6 +39,28 @@ const CorporateShadow = {
 
 export default function EmpresasPage() {
   const router = useRouter();
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [sendError, setSendError] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const get = (k: string) => String(data.get(k) || '').trim();
+    setSending(true);
+    setSendError(false);
+    const { error } = await createClient().from('contact_requests').insert({
+      name: get('nombre'),
+      company: get('empresa'),
+      email: get('email'),
+      phone: get('telefono'),
+      message: [get('participantes') && `Participantes aprox.: ${get('participantes')}`, get('mensaje')].filter(Boolean).join('\n'),
+      type: 'empresas',
+    });
+    setSending(false);
+    if (error) setSendError(true);
+    else setSent(true);
+  };
   const fadeInUp = {
     hidden: { opacity: 0, y: 30 },
     visible: {
@@ -576,19 +600,26 @@ export default function EmpresasPage() {
               viewport={{ once: true }}
             >
               <Card className="p-8 border-2">
-                <form className="space-y-6">
+                {sent ? (
+                  <div className="text-center py-10" role="status">
+                    <CheckCircle className="w-14 h-14 mx-auto mb-4" style={{ color: CorporateColors.success }} />
+                    <p className="text-xl font-bold mb-2" style={{ color: CorporateColors.primary }}>Solicitud enviada</p>
+                    <p style={{ color: CorporateColors.textSecondary }}>Nos comunicaremos dentro del horario hábil.</p>
+                  </div>
+                ) : (
+                <form className="space-y-6" onSubmit={handleSubmit}>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <label className="block text-sm font-medium mb-2" style={{ color: CorporateColors.textPrimary }}>
                         Nombre Completo *
                       </label>
-                      <Input placeholder="Juan Pérez" />
+                      <Input name="nombre" required placeholder="Juan Pérez" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium mb-2" style={{ color: CorporateColors.textPrimary }}>
                         Empresa *
                       </label>
-                      <Input placeholder="Mi Empresa S.A." />
+                      <Input name="empresa" required placeholder="Mi Empresa S.A." />
                     </div>
                   </div>
 
@@ -597,13 +628,13 @@ export default function EmpresasPage() {
                       <label className="block text-sm font-medium mb-2" style={{ color: CorporateColors.textPrimary }}>
                         Email Corporativo *
                       </label>
-                      <Input type="email" placeholder="jperez@empresa.cl" />
+                      <Input name="email" type="email" required placeholder="jperez@empresa.cl" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium mb-2" style={{ color: CorporateColors.textPrimary }}>
                         Teléfono *
                       </label>
-                      <Input type="tel" placeholder="+56 9 1234 5678" />
+                      <Input name="telefono" type="tel" required placeholder="+56 9 1234 5678" />
                     </div>
                   </div>
 
@@ -611,7 +642,7 @@ export default function EmpresasPage() {
                     <label className="block text-sm font-medium mb-2" style={{ color: CorporateColors.textPrimary }}>
                       Número de Participantes (aprox.)
                     </label>
-                    <Input type="number" placeholder="10" />
+                    <Input name="participantes" type="number" min="1" placeholder="10" />
                   </div>
 
                   <div>
@@ -619,6 +650,8 @@ export default function EmpresasPage() {
                       Cuéntanos sobre tus necesidades de capacitación *
                     </label>
                     <Textarea
+                      name="mensaje"
+                      required
                       placeholder="Describe las áreas de capacitación, objetivos, fechas tentativas, etc."
                       rows={5}
                     />
@@ -627,6 +660,7 @@ export default function EmpresasPage() {
                   <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                     <Button
                       type="submit"
+                      disabled={sending}
                       size="lg"
                       className="w-full"
                       style={{
@@ -634,15 +668,22 @@ export default function EmpresasPage() {
                         color: 'white'
                       }}
                     >
-                      Enviar Solicitud
+                      {sending ? 'Enviando…' : 'Enviar Solicitud'}
                       <ArrowRight className="ml-2 w-5 h-5" />
                     </Button>
                   </motion.div>
+
+                  {sendError && (
+                    <p role="alert" className="text-sm text-center" style={{ color: CorporateColors.error }}>
+                      No pudimos enviar su solicitud. Intente nuevamente o escríbanos a contacto@elpoderdecrear.cl.
+                    </p>
+                  )}
 
                   <p className="text-xs text-center" style={{ color: CorporateColors.textSecondary }}>
                     * Campos obligatorios. Nos comunicaremos dentro del horario hábil.
                   </p>
                 </form>
+                )}
               </Card>
             </motion.div>
           </div>

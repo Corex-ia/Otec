@@ -79,13 +79,12 @@ export default function AgendarPage() {
     try {
       const supabase = createClient();
       const { error } = await supabase.from('contact_requests').insert({
-        nombre: form.nombre,
-        empresa: form.empresa,
-        telefono: form.telefono,
+        name: form.nombre,
+        company: form.empresa,
+        phone: form.telefono,
         email: form.email,
-        modalidad: form.modalidad,
-        mensaje: form.mensaje,
-        tipo: 'agendamiento',
+        message: [form.modalidad && `Modalidad: ${form.modalidad}`, form.mensaje].filter(Boolean).join('\n'),
+        type: 'agendar',
       });
       if (error) throw error;
       setSubmitted(true);

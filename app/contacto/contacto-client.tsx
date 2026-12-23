@@ -46,17 +46,29 @@ export default function ContactoPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const form = e.currentTarget as HTMLFormElement;
+    const data = new FormData(form);
+    const get = (k: string) => String(data.get(k) || '').trim();
+    const select = (k: string) => {
+      const el = form.elements.namedItem(k) as HTMLSelectElement;
+      return el.value ? el.options[el.selectedIndex].text : '';
+    };
     setFormLoading(true);
     setFormError(null);
     try {
       const supabase = createClient();
       const { error } = await supabase.from('contact_requests').insert({
-        nombre: formData.nombre,
+        name: `${formData.nombre} ${get('apellido')}`.trim(),
         email: formData.email,
-        telefono: formData.telefono,
-        empresa: formData.empresa,
-        mensaje: formData.mensaje,
-        tipo: 'contacto',
+        phone: formData.telefono,
+        company: formData.empresa,
+        message: [
+          get('cargo') && `Cargo: ${get('cargo')}`,
+          select('interes') && `Interés: ${select('interes')}`,
+          select('colaboradores') && `Colaboradores: ${select('colaboradores')}`,
+          formData.mensaje,
+        ].filter(Boolean).join('\n'),
+        type: 'contacto',
       });
       if (error) throw error;
       setFormSubmitted(true);
@@ -230,6 +242,7 @@ export default function ContactoPage() {
                         backgroundColor: CorporateColors.bgLight
                       }}
                       placeholder="Pérez"
+                      name="apellido"
                       required
                     />
                   </div>
@@ -307,6 +320,7 @@ export default function ContactoPage() {
                         backgroundColor: CorporateColors.bgLight
                       }}
                       placeholder="Gerente de RRHH"
+                      name="cargo"
                     />
                   </div>
                 </div>
@@ -317,6 +331,7 @@ export default function ContactoPage() {
                     ¿Qué te interesa? *
                   </label>
                   <select
+                    name="interes"
                     className="w-full px-4 py-3 md:py-3 rounded-lg min-h-[48px] text-base"
                     style={{
                       border: `2px solid ${CorporateColors.border}`,
@@ -339,6 +354,7 @@ export default function ContactoPage() {
                     Número de colaboradores a capacitar
                   </label>
                   <select
+                    name="colaboradores"
                     className="w-full px-4 py-3 md:py-3 rounded-lg min-h-[48px] text-base"
                     style={{
                       border: `2px solid ${CorporateColors.border}`,
