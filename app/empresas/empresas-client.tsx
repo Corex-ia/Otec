@@ -1,7 +1,6 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { createClient } from '@/lib/supabase/client';
 import { motion } from 'motion/react';
 import {
   Building2, Target, Users, FileText, CheckCircle,
@@ -49,16 +48,20 @@ export default function EmpresasPage() {
     const get = (k: string) => String(data.get(k) || '').trim();
     setSending(true);
     setSendError(false);
-    const { error } = await createClient().from('contact_requests').insert({
+    const { ok } = await fetch('/api/leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
       name: get('nombre'),
       company: get('empresa'),
       email: get('email'),
       phone: get('telefono'),
       message: [get('participantes') && `Participantes aprox.: ${get('participantes')}`, get('mensaje')].filter(Boolean).join('\n'),
       type: 'empresas',
-    });
+      }),
+    }).catch(() => ({ ok: false }));
     setSending(false);
-    if (error) setSendError(true);
+    if (!ok) setSendError(true);
     else setSent(true);
   };
   const fadeInUp = {

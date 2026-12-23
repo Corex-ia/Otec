@@ -5,7 +5,6 @@ import { Mail, Phone, MapPin, Calendar, Clock, MessageSquare, Send, CheckCircle,
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { createClient } from '@/lib/supabase/client';
 
 const CorporateColors = {
   primary: '#111298',
@@ -56,8 +55,10 @@ export default function ContactoPage() {
     setFormLoading(true);
     setFormError(null);
     try {
-      const supabase = createClient();
-      const { error } = await supabase.from('contact_requests').insert({
+      const { ok } = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
         name: `${formData.nombre} ${get('apellido')}`.trim(),
         email: formData.email,
         phone: formData.telefono,
@@ -69,8 +70,9 @@ export default function ContactoPage() {
           formData.mensaje,
         ].filter(Boolean).join('\n'),
         type: 'contacto',
-      });
-      if (error) throw error;
+        }),
+      }).catch(() => ({ ok: false }));
+      if (!ok) throw new Error('No pudimos enviar su solicitud. Intente nuevamente.');
       setFormSubmitted(true);
     } catch (err: any) {
       setFormError(err?.message || 'Ocurrió un error al enviar. Por favor intenta de nuevo.');

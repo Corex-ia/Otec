@@ -10,7 +10,6 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { createClient } from '@/lib/supabase/client';
 
 const colors = {
   primary: '#1E2E8C',
@@ -77,16 +76,19 @@ export default function AgendarPage() {
     setLoading(true);
     setSubmitError(null);
     try {
-      const supabase = createClient();
-      const { error } = await supabase.from('contact_requests').insert({
+      const { ok } = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
         name: form.nombre,
         company: form.empresa,
         phone: form.telefono,
         email: form.email,
         message: [form.modalidad && `Modalidad: ${form.modalidad}`, form.mensaje].filter(Boolean).join('\n'),
         type: 'agendar',
-      });
-      if (error) throw error;
+        }),
+      }).catch(() => ({ ok: false }));
+      if (!ok) throw new Error('No pudimos enviar su solicitud. Intente nuevamente.');
       setSubmitted(true);
     } catch (err: any) {
       setSubmitError(err?.message || 'Ocurrió un error al enviar. Por favor intenta de nuevo.');
