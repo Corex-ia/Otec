@@ -7,6 +7,7 @@ import { getProfile } from '@/lib/supabase/data';
 import { useAuthStore } from '@/lib/stores/auth-store';
 import { CorporateHeader } from './header';
 import { CorporateFooter } from './footer';
+import { MobileActionBar } from './mobile-action-bar';
 
 const INTERNAL_ROUTES = ['/crm', '/aula-virtual', '/dashboard', '/auth'];
 
@@ -55,9 +56,12 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <CorporateHeader />
-      <main className="min-h-screen">{children}</main>
-      <CorporateFooter />
+      <div className="site-public">
+        <CorporateHeader />
+        <main className="min-h-screen">{children}</main>
+        <CorporateFooter />
+      </div>
+      <MobileActionBar />
     </>
   );
 }

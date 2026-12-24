@@ -209,7 +209,7 @@ export default function EmpresasPage() {
           </motion.div>
 
           <motion.div
-            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+            className="m-swipe grid md:grid-cols-2 lg:grid-cols-4 gap-6"
             variants={staggerChildren}
             initial="hidden"
             whileInView="visible"
@@ -425,7 +425,6 @@ export default function EmpresasPage() {
                   transition={{ duration: 0.4 }}
                   style={{
                     boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
-                    minHeight: '400px'
                   }}
                 >
                   <img
@@ -484,7 +483,7 @@ export default function EmpresasPage() {
           </motion.div>
 
           <motion.div
-            className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 max-w-6xl mx-auto"
+            className="m-swipe grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 max-w-6xl mx-auto"
             variants={staggerChildren}
             initial="hidden"
             whileInView="visible"

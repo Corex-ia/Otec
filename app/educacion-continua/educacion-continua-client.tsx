@@ -201,7 +201,7 @@ export default function EducacionContinuaPage() {
           </motion.div>
 
           <motion.div
-            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+            className="m-swipe grid md:grid-cols-2 lg:grid-cols-4 gap-6"
             variants={staggerChildren}
             initial="hidden"
             whileInView="visible"
@@ -289,7 +289,7 @@ export default function EducacionContinuaPage() {
           </motion.div>
 
           <motion.div
-            className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto"
+            className="m-swipe grid md:grid-cols-3 gap-6 max-w-6xl mx-auto"
             variants={staggerChildren}
             initial="hidden"
             whileInView="visible"
@@ -396,7 +396,7 @@ export default function EducacionContinuaPage() {
           </motion.div>
 
           <motion.div
-            className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto"
+            className="m-swipe grid md:grid-cols-3 gap-8 max-w-4xl mx-auto"
             variants={staggerChildren}
             initial="hidden"
             whileInView="visible"

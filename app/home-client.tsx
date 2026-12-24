@@ -185,9 +185,13 @@ function GalleryCarousel() {
 
         <motion.div className="relative max-w-6xl mx-auto" variants={fadeInUp}>
           <div
-            className="relative rounded-2xl overflow-hidden"
+            className="relative rounded-2xl overflow-hidden h-[380px] md:h-[500px] touch-pan-y"
+            onTouchStart={(e) => { e.currentTarget.dataset.x = String(e.touches[0].clientX); }}
+            onTouchEnd={(e) => {
+              const dx = e.changedTouches[0].clientX - Number(e.currentTarget.dataset.x);
+              if (Math.abs(dx) > 50) (dx < 0 ? goToNext : goToPrevious)();
+            }}
             style={{
-              height: '500px',
               boxShadow: '0 20px 50px rgba(0, 0, 0, 0.15)'
             }}
           >
@@ -259,7 +263,7 @@ function GalleryCarousel() {
 
             <button
               onClick={goToPrevious}
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110"
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full hidden md:flex items-center justify-center transition-all duration-300 hover:scale-110"
               style={{
                 backgroundColor: 'rgba(255, 255, 255, 0.9)',
                 boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)'
@@ -281,7 +285,7 @@ function GalleryCarousel() {
 
             <button
               onClick={goToNext}
-              className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110"
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full hidden md:flex items-center justify-center transition-all duration-300 hover:scale-110"
               style={{
                 backgroundColor: 'rgba(255, 255, 255, 0.9)',
                 boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)'
@@ -319,7 +323,7 @@ function GalleryCarousel() {
             ))}
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 mt-8">
+          <div className="hidden md:grid md:grid-cols-6 gap-4 mt-8">
             {galleryItems.map((item, index) => (
               <button
                 key={index}
@@ -351,8 +355,9 @@ function GalleryCarousel() {
         </motion.div>
 
         <motion.div className="text-center mt-8" variants={fadeInUp}>
+          <p className="md:hidden mt-3 text-center text-sm" style={{ color: CorporateColors.textSecondary }}>Desliza la foto para ver más cursos</p>
           <p
-            className="text-sm"
+            className="hidden md:block text-sm"
             style={{ color: CorporateColors.textSecondary }}
           >
             {isAutoPlaying
@@ -674,7 +679,7 @@ function InstructorsSection() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="m-swipe grid grid-cols-1 md:grid-cols-3 gap-6">
             {trustReasons.map((reason, index) => (
               <motion.div
                 key={index}
@@ -1087,7 +1092,7 @@ export default function NewHomePageDynamic() {
           >
             <div className="flex justify-center mb-12">
               <TabsList
-                className="p-2 rounded-2xl"
+                className="p-2 rounded-2xl grid grid-cols-2 w-full h-auto md:inline-flex md:w-auto"
                 style={{
                   backgroundColor: "rgba(255, 255, 255, 0.9)",
                   border: `2px solid ${CorporateColors.border}`,
@@ -1095,7 +1100,7 @@ export default function NewHomePageDynamic() {
               >
                 <TabsTrigger
                   value="empresas"
-                  className="px-8 py-3 rounded-xl font-semibold transition-all"
+                  className="px-2 md:px-8 py-3 rounded-xl font-semibold transition-all whitespace-normal md:whitespace-nowrap text-sm leading-tight [&>svg]:shrink-0"
                   style={{
                     backgroundColor:
                       activeTab === "empresas"
@@ -1112,7 +1117,7 @@ export default function NewHomePageDynamic() {
                 </TabsTrigger>
                 <TabsTrigger
                   value="personas"
-                  className="px-8 py-3 rounded-xl font-semibold transition-all"
+                  className="px-2 md:px-8 py-3 rounded-xl font-semibold transition-all whitespace-normal md:whitespace-nowrap text-sm leading-tight [&>svg]:shrink-0"
                   style={{
                     backgroundColor:
                       activeTab === "personas"
@@ -1136,7 +1141,7 @@ export default function NewHomePageDynamic() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
               >
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="m-swipe grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {[
                     {
                       icon: Target,
@@ -1262,7 +1267,7 @@ export default function NewHomePageDynamic() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
               >
-                <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div className="m-swipe grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
                   <Card
                     className="p-8 hover:shadow-xl transition-all"
                     style={{
@@ -1481,19 +1486,19 @@ export default function NewHomePageDynamic() {
                 Organismo Técnico de Capacitación que ofrece procesos formativos para instituciones y organismos públicos, según sus requerimientos.
               </p>
               <div className="flex flex-wrap justify-center gap-6 mt-8">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 max-md:w-full max-md:text-left [&>svg]:shrink-0">
                   <CheckCircle className="w-5 h-5" style={{ color: CorporateColors.accent }} />
                   <span style={{ color: CorporateColors.textSecondary }}>Certificación NCh 2728:2015</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 max-md:w-full max-md:text-left [&>svg]:shrink-0">
                   <CheckCircle className="w-5 h-5" style={{ color: CorporateColors.accent }} />
                   <span style={{ color: CorporateColors.textSecondary }}>Acreditación SENCE</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 max-md:w-full max-md:text-left [&>svg]:shrink-0">
                   <CheckCircle className="w-5 h-5" style={{ color: CorporateColors.accent }} />
                   <span style={{ color: CorporateColors.textSecondary }}>Experiencia en el sector público</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 max-md:w-full max-md:text-left [&>svg]:shrink-0">
                   <CheckCircle className="w-5 h-5" style={{ color: CorporateColors.accent }} />
                   <span style={{ color: CorporateColors.textSecondary }}>Programas que se adaptan a requerimientos institucionales</span>
                 </div>

@@ -126,3 +126,42 @@
     to { transform: translateY(0); opacity: 1; }
   }
 }
+
+/* ───────── Sitio público en celular (no afecta computador) ───────── */
+@media (max-width: 767px) {
+  .site-public footer { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
+
+  /* Ritmo vertical más corto */
+  .site-public section:is(.py-16, .py-20, .py-24) { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+  .site-public section.pt-32 { padding-top: 3rem; padding-bottom: 3rem; }
+  .site-public .mb-16 { margin-bottom: 2rem; }
+
+  /* Lectura: sin justificado (deja huecos en columnas angostas) */
+  .site-public .text-justify,
+  .site-public [style*='text-align:justify'],
+  .site-public [style*='text-align: justify'] { text-align: left !important; }
+
+  /* Botones largos: que bajen de línea en vez de cortarse */
+  .site-public :is(a, button).whitespace-nowrap { white-space: normal; height: auto; min-height: 48px; max-width: 100%; text-align: center; }
+  .site-public input, .site-public select, .site-public textarea { font-size: 16px; min-height: 48px; }
+
+  /* Tarjetas deslizables con el dedo; la siguiente asoma */
+  .site-public .m-swipe {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-left: -1rem;
+    margin-right: -1rem;
+    padding: 0.25rem 1rem 1rem;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+  }
+  .site-public .m-swipe::-webkit-scrollbar { display: none; }
+  .site-public .m-swipe > * { flex: 0 0 82%; scroll-snap-align: start; min-width: 0; }
+
+  /* Cuadrícula compacta de dos columnas */
+  .site-public .m-grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; }
+  .site-public .m-grid2 > * { min-width: 0; overflow-wrap: anywhere; }
+  .site-public .m-grid2 :is(.p-6, .p-8) { padding: 0.875rem; }
+}

@@ -344,7 +344,7 @@ export default function NosotrosPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="m-swipe grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {values.map((value, index) => (
               <Card
                 key={index}
@@ -396,7 +396,7 @@ export default function NosotrosPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="m-grid2 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {team.map((member, index) => (
               <Card
                 key={index}

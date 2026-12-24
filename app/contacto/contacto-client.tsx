@@ -161,7 +161,7 @@ export default function ContactoPage() {
       {/* Métodos de contacto */}
       <section className="py-20" style={{ backgroundColor: CorporateColors.bgLight }}>
         <div className="container mx-auto px-4 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+          <div className="m-grid2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {contactMethods.map((method, index) => (
               <Card
                 key={index}
@@ -616,7 +616,7 @@ export default function ContactoPage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="m-swipe grid md:grid-cols-3 gap-6">
             {[
               { zone: 'Zona Norte', regions: 'Arica a Coquimbo' },
               { zone: 'Zona Centro', regions: 'Valparaíso a Maule' },

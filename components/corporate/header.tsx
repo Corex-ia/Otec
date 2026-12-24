@@ -206,7 +206,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   if (!open || loading) return null;
 
   return (
-    <div className="md:hidden border-t border-[#C8D3EE] py-4">
+    <div className="md:hidden border-t border-[#C8D3EE] py-4 max-h-[calc(100dvh-160px)] overflow-y-auto">
       <nav className="flex flex-col gap-1 px-1">
         {NAV_LINKS.map((item) => {
           const active = isActive(item.href);
@@ -215,7 +215,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
               key={item.name}
               href={item.href}
               aria-current={active ? 'page' : undefined}
-              className="text-sm px-3 py-2.5 rounded-lg transition-colors"
+              className="text-base px-3 py-3.5 rounded-lg transition-colors"
               style={{
                 color: active ? '#1E2E8C' : '#3A4A7A',
                 background: active ? '#EBF0FF' : 'transparent',
@@ -351,7 +351,7 @@ export function CorporateHeader() {
                 alt="OTEC El Poder de Crear"
                 width={160}
                 height={52}
-                className="h-10 w-auto object-contain"
+                className="h-12 md:h-10 w-auto object-contain"
                 priority
               />
             </Link>
@@ -389,7 +389,7 @@ export function CorporateHeader() {
             )}
 
             <button
-              className="md:hidden p-2 rounded-lg text-[#3A4A7A] hover:text-[#1E2E8C] hover:bg-[#EBF0FF] transition-colors"
+              className="md:hidden p-3 rounded-lg text-[#3A4A7A] hover:text-[#1E2E8C] hover:bg-[#EBF0FF] transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
               aria-expanded={mobileMenuOpen}
